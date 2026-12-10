@@ -2,7 +2,7 @@
 [![AI](https://img.shields.io/badge/AI-Image%20Generation-purple)](README.md)
 [![Prompt Engineering](https://img.shields.io/badge/Prompt-Engineering-blue)](README.md)
 [![Skill](https://img.shields.io/badge/Type-AI%20Skill-orange)](README.md)
-
+<img width="2720" height="1530" alt="Gemini_Generated_Image_7wj4au7wj4au7wj4" src="https://github.com/user-attachments/assets/92a744f1-5072-4e0b-a93e-0fa8c1358c4b" />
 # 🍬 Tongseoi Machine
 
 ### Sugar Water Machine · 糖水机
