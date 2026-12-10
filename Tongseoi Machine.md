@@ -51,7 +51,7 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 - 系统内置**视觉代偿机制**：所有抽象指令（「背对镜头」「俯视」「奔跑」）都会被翻译成「从这个角度才能看见的具体细节」，这是保证画面准确的关键。
 - 系统内置**四套环境与构图规则**：场景必须像被人用过（有使用痕迹，不是布好景的空房间）、世界里要有能说明「这地方在运转」的普通物件（收银机、时刻表、晾衣杆，不是装饰品）、画面里的文字必须写在真实载体上并且有大小层级、前景只做氛围不做主体。
 - 系统内置**元素量自检**：每条创意的元素量、系统覆盖与层级厚度不是固定的，而是由故事背景 / 空间尺度 / 时间环境 / 文化语境 / 镜头范围 / 观察距离 / 主体目标 / 叙事功能八项推出来，并守住实测区间（8–14 个具名元素、≥3 类锚点系统、后景 ≥ 前景+中景、单一系统 ≤4 个），既不过度设计也不单薄。
-- 系统内置**身体线条规则**：一张画面只讲一条线，从肩颈锁骨 / 腰部曲线 / 腿部比例 / 背部轮廓 / 胸部曲线中选一个，靠服装设计自然表达，不允许剪布料造露肤。多位女性出场时不鼓励选同一区域，除非用户要求。
+- 系统内置**身体线条规则**：一张画面只讲一条线，从**肩颈锁骨 / 胸部曲线 / 腰部与平坦腹部 / 腿部与腿部比例 / 背部与后侧轮廓**五类中严格选一个，靠服装设计自然表达，不允许剪布料造露肤。**肩颈锁骨与胸部曲线是两个互斥区域**，按画面实际视觉重心判定，不按服装名目判定；选中一个时不得强化另一个。**服装可以按设计保持型改版**（领口/肩部/腰线/后背/下摆/开洞），以便呈现选中区域；但不得无理由剪布、不得改成内衣泳装、不得破坏原设计身份。**腿永远不是默认答案**。多位女性出场时每人分配不同区域，除非用户要求。
 - 系统内置**穿搭语法与 1,407 套真实穿搭参照**：一条穿搭 3–5 个槽位（主体 / 外套 / 鞋 / 附件 / 腿袜），彩色最多一种，外套默认敞开；**腿袜默认不存在**——除非你点名要丝袜或点名了本身就含腿袜的装束（芭蕾、JK、护士…），需要保暖时改下装、改鞋、加大衣，不加腿袜。
 
 **几条重要约定 · 关于新规则**：如果你只是想要常规创意，不需要额外做什么——这些规则已自动生效。如果你**明确想要**被默认规避的方向（例如「就要废弃工厂的反差感」），直接说出来即可，系统会照做并告知你它越过了哪条默认线。
@@ -90,7 +90,7 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 - The system enforces **four environment & framing rules**: a scene must look used rather than dressed; the world must contain the ordinary objects that show it actually running (a till, a timetable, a drying rack — not decorations); in-frame text must sit on a real carrier and carry a size hierarchy; the foreground is atmosphere, never subject.
 - The system enforces an **element-count check**: how many elements, systems and layers a frame carries is derived from eight inputs (story background, spatial scale, time, culture, framing, viewing distance, subject goal, narrative function) and then held to a measured range — 8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, ≤4 elements per system — so the frame is neither over-designed nor thin.
 - The system enforces a **wardrobe grammar and a 1,407-outfit reference**: 3–5 slots per outfit, one chromatic colour maximum, outer layers worn open, and **legwear off by default** — stockings and tights appear only when you name them or name a uniform that contains them.
-- The system enforces a **Body-Line Story rule**: one frame tells one body-line story, choosing exactly one of shoulder–neck–collarbone / waist curve / leg proportion / back contour, expressed through garment design — never by cutting away fabric.
+- The system enforces a **Body-Line Story rule**: one frame tells one body-line story, choosing exactly one of shoulder & clavicle / waist & flat abdomen / legs & leg proportion / back & posterior silhouette / bust & décolletage, expressed through garment design — never by cutting away fabric. Shoulder & clavicle and bust & décolletage are **separate regions**, decided by the frame's actual visual weight, never by the garment's name. The garment itself may be **redesigned** to serve the selected region, and legs are never the default answer.
 
 **On the new rules**: if you just want ordinary concepts, you need do nothing — they apply automatically. If you **explicitly want** a direction the system avoids by default (e.g. *"I want the contrast of an abandoned factory"*), just say so: it will comply and tell you which default line it crossed.
 
@@ -2256,35 +2256,68 @@ a slender, toned woman with a captivating, naturally curvaceous hourglass figure
 
 ---
 
-**Step 1 — Analyse before you choose**
+### The selection algorithm — seven steps before you write a word
 
-Analyse, in this order, the material you already have:
-1. The character's original pose, body orientation and action state
-2. Camera distance, camera height and framing
-3. Garment structure and garment material
-4. The environment, and the character's spatial relationship to it
+#### Step 1 · Analyse the original frame
 
-**Step 2 — Judge the frame's existing potential**
+Read, in this order: the character's original pose, body orientation, head direction, arm position, leg position, action state; camera distance, camera height, framing, perspective; garment type, garment construction, fabric properties; the environment and the character's spatial relationship to it; and any visual emphasis the frame **already** carries.
 
-Without altering the character's original action logic, without reconstructing the pose, and without forcibly adjusting body proportions, judge what visual potential the frame **already** possesses. Only then select the region that is best suited to being strengthened.
+> **Never judge a region eligible because it could theoretically be exposed by different clothing.** The frame you were given is the frame you judge.
 
-**Step 3 — Select exactly ONE primary visual region**
+#### Step 2 · Judge the frame's existing potential
 
-Five regions are eligible. **Exactly one may be chosen — strengthening multiple regions simultaneously is forbidden.** When more than one woman appears, do not assign the same region to several of them unless the user asks for it.
+Which of the five regions **already** carries the strongest potential? Priority, in order:
+
+1. natural visibility
+2. compatibility with the original pose
+3. compatibility with the existing garment structure
+4. compatibility with the camera perspective
+5. overall visual coherence and aesthetic potential
+
+**A region that needs heavy reconstruction never outranks one the frame already supports.**
+
+#### Step 3 · Select exactly ONE primary region
+
+One only. The choice must be justified **by the original frame**, never by a preference for a particular body area. If the frame does not support a region, choose another — never force the frame to accommodate it.
 
 | # | Primary region | Eligible when | Express through |
 |---|----------------|---------------|-----------------|
-| 1 | **Shoulder–neck–collarbone** | half-body / upper-body framing, static pose, side-turned or looking-back pose, soft lighting | shoulder line, collarbone structure, the neck-to-shoulder transition |
-| 2 | **Waist curve** | standing, twisting, arm-raised, wind-caught hem, high-waisted pairing — states that naturally form a waist line | continuous natural waist contour, sensible narrowing, garment-body coordination |
-| 3 | **Leg proportion** | full-body shot, seated, stairs, walking, outdoor environment — scenes that naturally show leg extension | continuous leg line, natural proportion, no occlusion |
-| 4 | **Back contour** | **all three** must hold: character faces away from camera, the back holds the largest visual area, and the current action naturally supports back expression | shoulder-blade structure, spine line, lower-back relationship, overall back contour |
-| 5 | **Chest curve** | upper body, half-body, close shot, side-turned, slight twist, natural seated pose, walking — anything that naturally shows the chest-to-torso relationship | natural chest contour, the chest line, chest-to-shoulder and chest-to-waist structure, fabric tension / support / drape over the curve |
+| 1 | **Shoulder & clavicle** | half-body / upper-body framing, static pose, side-turned or looking-back pose, soft lighting | both shoulders and their width relation, acromion and outer edge, clavicle direction, the neck-to-shoulder transition |
+| 2 | **Waist & flat abdomen** | standing, twisting, arm-raised, wind-caught hem, high-waisted pairing — states that naturally form a waist line | the natural waistline, a smooth flat abdominal surface, the lateral waist contour, the waist-to-hip transition |
+| 3 | **Legs & leg proportion** | full-body shot, seated, stairs, walking, outdoor environment — scenes that naturally show leg extension | continuous leg contour, bilateral proportion, thigh-knee-calf-ankle continuity, vertical extension, no occlusion |
+| 4 | **Back & posterior silhouette** | **all three** must hold: character faces away from camera, the back holds the largest visual area, and the current action naturally supports back expression | posterior shoulders, shoulder-blade structure, spinal transitions, lower-back silhouette, Venus dimples where visible |
+| 5 | **Bust & décolletage** | upper body, half-body, close shot, side-turned, slight twist, natural seated or standing pose — anything that naturally shows the bust-to-torso relationship | décolletage, bust silhouette, bust contour, bustline, bodice shaping, fabric tension and drape |
 
-**Selection criteria, in order:** natural visibility → pose compatibility → wardrobe-design plausibility → overall visual expressiveness.
+> **A garment feature does not decide the region — the visual result does.** Off-shoulder, keyhole, wrap-front, cowl and dropped-shoulder can each serve Region 1 *or* Region 5. The full classification rule is at the end of this protocol (**Cross-region classification**); apply it before you commit to a region.
 
 **Under no circumstances** may the original pose, action state or camera logic be changed in order to display a region.
 
-**Step 4 — Give the chosen region visual weight — in geometry, not in adjectives**
+#### Step 4 · Select the garment technique
+
+For the chosen region, evaluate the six dimensions **independently** (§The six dimensions below): garment design & construction · wearing state & styling · silhouette & fit · outfit coordination & layering · fabric & material behaviour · photography & composition.
+
+Choose only techniques compatible with the existing garment, the original pose and the intended aesthetic. **Preserve existing garment features before replacing them.**
+
+#### Step 5 · Determine composition and lighting
+
+Carry the region through framing, natural perspective, controlled light, material detail, garment structure, depth and visual hierarchy. **Never change the original camera logic to manufacture an effect the frame cannot naturally support.**
+
+#### Step 6 · Validate anatomical and stylistic consistency
+
+- exactly one primary region selected?
+- no second region receiving deliberate enhancement?
+- **is the selected region not simply the easiest one to generate?**
+- **was Legs rejected as a default rather than chosen?** (or: if Legs *was* chosen, is there a reason beyond convenience?)
+- **was the framing chosen independently** rather than automatically following the region?
+- **was the garment actively evaluated for redesign opportunities** before the region was accepted or rejected?
+- **were the more sophisticated Bust and Back constructions considered** where relevant?
+- original pose intact? body proportions real?
+- garment construction physically plausible — seams, support, strap tension, gravity?
+- wearing state consistent with movement?
+- fabric behaviour real?
+- the selected focus matches the actual composition?
+
+#### Step 7 · Give the chosen region visual weight — in geometry, not in adjectives
 
 Visual weight is produced by four concrete moves, and by nothing else:
 
@@ -2301,62 +2334,627 @@ Visual weight is produced by four concrete moves, and by nothing else:
 
 **Region-specific constraints**
 
-**Region 1 — Shoulder–neck–collarbone**
-Focus on the shoulder line, collarbone structure and the neck-shoulder transition.
-Wardrobe must express it through **real garment design**: off-the-shoulder, wide neckline, camisole, low-shoulder-line cut, soft knit.
-**Forbidden**: forcibly lowering the neckline, converting the garment into a strapless structure, or producing an underwear-like effect.
+**Region 1 — Shoulder & clavicle**
 
-**Region 2 — Waist curve**
-Focus on the continuous natural waist contour, sensible narrowing, and harmony between garment and body — **not** a fitness look and **not** muscle display.
-Wardrobe must express it through **high-fashion construction logic**: cropped design, side structure, top-bottom joining, waist tailoring.
-**Forbidden**: simply shortening the garment, mechanically cutting holes, or emphasising abs / v-cut muscles.
+**Core target**: both shoulders (shoulder points, shoulder line, shoulder width and their left-right relationship), the clavicle and its natural extension, the neck-to-shoulder transition, and the structure between the shoulders and the upper edge of the chest.
 
-**Region 3 — Leg proportion**
-Focus on keeping the leg line continuous, the proportion natural, and the legs unoccluded; strengthen visual extension through sensible camera position, vertical space and perspective.
-Wardrobe may use short skirts, slit skirts, shorts or long slim-cut bottoms.
-**Forbidden**: hosiery elements that clash with the overall style; heavy boots that occlude the leg line; using environmental objects to cut the leg's visual continuity.
+#### A. Primary visual elements
 
-**Region 4 — Back contour**
-Focus on shoulder-blade structure, spine line, lower-back relationship and overall back contour — **not** simply increasing exposed area.
-Wardrobe must follow the back-revealing logic that **already exists** in the design: open-back structure, natural slipping effect, or designed back cut-outs.
+- the natural contour of both shoulders, and their width relationship
+- a clear line from the acromion out to the outer shoulder edge
+- the clavicle's natural direction and its bone structure
+- the continuous transition from neck through clavicle to shoulder
+- shoulder height, tilt and left-right asymmetry
+- the contour where shoulder meets upper arm
+- the structural relationship between the shoulder line and the garment's own shoulder line
 
-**Region 5 — Bust & décolletage**
+Where the pose already supports it, the frame may emphasise lateral shoulder extension, the smoothness of the neck-to-shoulder transition, and the three-dimensional layering of the clavicle area.
 
-Write this region in **fashion photography, garment construction and anatomical silhouette** terms — never as an exposure budget. The full terminology system is in §2.2 C3; the working vocabulary for this region is:
+**Forbidden**: altering the original shoulder position, forcing shoulder height, widening the shoulders, or reconstructing skeletal proportion to manufacture a "right-angle shoulder" look.
 
-`décolletage` · `bust silhouette` · `bust contour` · `bustline` · `upper torso` · `side bust contour` · `lower bust contour` · `natural bust projection` · `bodice structure`
+#### B. Garment design & construction
 
-**Five legitimate expressions**, each decided by the original pose, the garment's own construction, the fabric, the camera angle and the light — never by altering the body or the clothes to obtain one:
+| Group | Options |
+|---|---|
+| Neckline | off-shoulder · Bardot · bateau · wide neckline · square · wide scoop |
+| Shoulder structure | one-shoulder · asymmetric shoulder · dropped-shoulder · shoulder cutout · softly draped shoulder |
+| Knitwear | wide-neck fine-knit |
 
-| Expression | What it is | Requires |
-|---|---|---|
-| **Décolletage definition** | the natural upper-chest contour and the neckline's presentation | an existing V, sweetheart, wrap-front or other real neckline; a natural pose — **not** pressing or reshaping |
-| **Bust silhouette** | the natural three-dimensional contour, and how the bodice shapes and holds it | wrap tops, fine knits, fitted dresses, structured bodices — fabric tension, natural folds, support structure |
-| **Side bust contour** | the lateral silhouette and its transition into the torso | a side-turned body, a naturally positioned arm, or a garment that already carries side-oriented construction; side composition and side light |
-| **Lower bust contour** | the lower contour, where the garment's hem meets it | **only** where the original garment already has that design — a structured crop, a designed hem placement |
-| **Bodice shaping** | tailored seams, contoured panels, sculpted bust seams, soft draping — the construction that defines the upper-body silhouette | the garment's own pattern-making |
+**Forbidden**: forcibly lowering a neckline, converting an ordinary top into a strapless structure, or manufacturing exposure the original garment does not support.
 
-**Garment vocabulary for this region:** structured bodice · contoured neckline · sweetheart neckline · plunging V-neckline · wrap-front construction · sculpted bust seams · tailored bust shaping · natural fabric tension · soft draping across the décolletage.
+#### C. Wearing state & styling
 
-**Composition and light:** the natural three-quarter angle, side light, soft tonal transitions, fabric texture, sensible depth of field — so the contour reads in three dimensions and the construction stays legible. Editorial in feel, not clinical. Avoid over-sharpening, local exaggeration, mechanical pressing, and anything that breaks real anatomy.
+naturally slipped outer layers · relaxed cardigan positioning · draped outerwear · asymmetric shoulder positioning · naturally displaced fabric · relaxed wide-neck garment positioning
 
-**This region is a fashion-photography decision.** Décolletage, bust silhouette, side and lower bust contour are ordinary parts of garment design and editorial photography. What is available in a given frame is fixed by the pose, the construction and the lens — never manufactured by changing the action or the clothing.
+> A slipped garment may expose one or both shoulders when gravity and the original wearing condition support it. A neckline may also be **redesigned** into off-shoulder, wide-neck, one-shoulder or asymmetric construction — see §Garment redesign below. What is never allowed is an implausible slip: a garment that hangs where gravity could not hold it.
 
-If this region is chosen it carries clear visual weight — composition position, legible construction detail, natural light shaping, deliberate visual leading. It is **not** combined with a deliberately strengthened waist, leg, shoulder or back.
+#### D. Silhouette & fit
 
-**Forbidden here specifically**: converting an ordinary garment into underwear or swimwear; cutting fabric short to manufacture a lower bust contour; widening a side opening or repositioning an arm to manufacture a side contour; compressing or reshaping the bust; exaggerating projection over real proportions; reconstructing the original pose or the garment solely to expose more skin.
+relaxed shoulder silhouette · structured shoulder silhouette · soft shoulder line · natural shoulder draping · wide-neck fitted silhouette · asymmetric shoulder silhouette
+
+#### E. Outfit coordination
+
+off-shoulder tops with tailored trousers · wide-neck knitwear with simple skirts · one-shoulder tops with coordinated bottoms · Bardot-style dresses · minimal outerwear that does **not** obscure the shoulder line
+
+#### F. Fabric & material
+
+fine knit · soft jersey · lightweight cotton · satin · soft silk · fluid draping fabric · lightweight woven
+
+#### G. Composition & lighting
+
+- a half-body, upper-body or portrait frame that shows **both** shoulders in relation
+- a natural frontal or three-quarter angle
+- soft side light and overhead diffusion
+- natural value falloff along the outer shoulder edge
+- fine tonal layering across the clavicle surface
+- sensible depth of field with a legible garment shoulder line
+
+Visual leading stays on the two shoulders, the clavicle and the neck-to-shoulder transition.
+
+#### H. Visual boundary
+
+**This region does not target bust volume, cleavage, bust projection, lower bust contour or local bust contour.**
+
+Even when an off-shoulder, wide neckline or a naturally slipped layer also exposes part of the upper chest, the visual weight must sit on the shoulders and clavicle — not on the bust curve.
+
+> **Region 1 and Region 5 are mutually exclusive categories** — see §Mutual exclusivity at the end of this protocol. They are framed by the same garments all the time, and that never makes them interchangeable.
 
 ---
 
-**Absolute prohibitions**
+**Region 2 — Waist & flat abdomen**
 
-- ❌ Never manufacture skin exposure by cutting away clothing, deleting fabric, forcing holes, or converting the garment into swimwear structure
-- ❌ Never change the neckline structure to force the shoulder into prominence
-- ❌ Never shorten the garment to force the waist into prominence
-- ❌ Never rebuild an ordinary garment into underwear or swimwear to expose the chest
+**Core target**: the natural waistline, the lateral waist contour, the smooth abdominal surface, and the transition from waist into upper and lower torso.
+
+The aesthetic is **a naturally slender waist with a smooth, flat abdomen** — not a fitness-oriented abdominal look.
+
+#### A. Primary visual elements
+
+- the natural waistline and its indent
+- a smooth, flat abdominal surface
+- continuous lateral waist curves
+- the waist-to-hip transition
+- natural waist contour supported by the original anatomy
+- the relationship between the waist line and the garment seam that cuts it
+
+**Forbidden**: visible abdominal muscle segmentation, six-pack definition, oblique emphasis, a fitness-model look, or exaggerated skeletal indentation.
+
+#### B. Garment design & construction
+
+shaped waist seams · contoured waist panels · princess seams · waist darts · side-panel construction · curved waist seams · wrap-front construction · corset-inspired tailoring · peplum construction · fitted waistline · asymmetric waist construction · structured waist panels · tailored waist shaping
+
+#### C. Wearing state & styling
+
+naturally tucked-in styling · half-tucked shirt · cropped-top styling **only where the garment was designed that way** · open-front outerwear · naturally draped waist fabric · belted styling · high-waisted garment positioning · relaxed fitted layering · naturally adjusted waistband
+
+> **Cropped silhouettes, reshaped waistlines and side openings are all legitimate** when Waist & flat abdomen is the selected region (§Garment redesign, Level 2–3). What is not legitimate is an incoherent hem: a shortened garment with no plausible construction and no relationship to its own silhouette.
+
+#### D. Silhouette & fit
+
+fitted waist silhouette · defined waistline · naturally tapered waist · hourglass-inspired garment silhouette · body-skimming fit · high-waisted silhouette · tailored waist shaping · smooth abdominal silhouette · contoured waist fit
+
+#### E. Outfit coordination
+
+fitted tops with high-waisted trousers · fine-knit tops with high-waisted skirts · tailored dresses with shaped waist seams · wrap tops with coordinated bottoms · fitted shirts with structured trousers · naturally cropped outerwear with high-waisted garments · belts integrated into existing waist construction · upper and lower garments with a clear waistline transition
+
+#### F. Fabric & material
+
+fine-knit · stretch jersey · structured cotton · tailored suiting · soft stretch fabric · draped satin · lightweight woven · contoured fabric panels
+
+#### G. Composition & lighting
+
+Front, side or three-quarter angles according to the original pose. Carry the waist indent and the flat abdominal transition through garment seams, fabric behaviour, soft side light and sensible framing. Avoid harsh abdominal shadow, manufactured muscle definition and excessive local sharpening.
+
+#### H. Visual boundary
+
+The flat abdomen and the waist contour belong here.
+
+**This region does not target** bust projection, shoulder width, leg length, posterior spinal contour or shoulder-blade definition.
+
+---
+
+**Region 3 — Legs & leg proportion**
+
+**Core target**: both legs, the hip-to-leg transition, thighs, knees, calves, ankles, and the vertical relationship between the lower body and the ground.
+
+#### A. Primary visual elements
+
+- natural leg length and bilateral proportion
+- continuous leg contours
+- thigh-to-knee, knee-to-calf, calf-to-ankle continuity
+- vertical visual extension
+- natural spacing and positioning between the legs
+- unobstructed leg presentation where the original composition supports it
+- the relationship between the hem line and where it cuts the leg
+
+#### B. Garment design & construction
+
+mini skirt · A-line mini · tailored shorts · high-waisted shorts · high-slit skirt · side-slit skirt · asymmetric hemline · wrap skirt · fitted skirt · straight-leg trousers · slim-straight trousers · flared trousers · tailored shorts with structured hems · lightweight dresses with naturally flowing skirts
+
+#### C. Wearing state & styling
+
+natural walking movement · existing seated leg positioning · natural skirt movement · relaxed trouser drape · natural wind movement in the fabric · asymmetric garment draping · the original standing or sitting posture
+
+> **Never change leg positioning, the crossed-leg arrangement, walking direction or seated posture merely to reveal more leg.**
+
+#### D. Silhouette & fit
+
+mini-length · above-knee hemline · knee-length · straight-leg · slim-straight · fluid trouser · naturally fitted skirt · high-waisted lower body
+
+#### E. Outfit coordination
+
+short skirts with coordinated tops · tailored shorts with fitted or relaxed tops · high-waisted bottoms with proportionally matched upper garments · slit skirts with simple tops · dresses with balanced hem and footwear proportion · long trousers with clean vertical lines
+
+#### F. Fabric & material
+
+fluid silk · lightweight chiffon · structured cotton · fine wool · soft jersey · lightweight suiting · natural skirt drape
+
+#### G. Composition & lighting
+
+Full-body or medium-long framing that preserves the leg proportion. Natural camera height, coherent perspective, vertical composition, sufficient environmental clearance.
+
+**Avoid** furniture, railings, plants or other objects that unnecessarily interrupt the visible leg contour. Footwear and accessories should complete the silhouette rather than obscure it.
+
+#### H. Visual boundary
+
+This region focuses on leg proportion and vertical continuity. **Do not simultaneously emphasise** waist narrowing, bust contour or shoulder definition.
+
+---
+
+**Region 4 — Back & posterior silhouette**
+
+**Core target**: the posterior shoulders, shoulder blades, central back, natural spinal transitions, lower-back silhouette, and — where naturally visible — posterior dimples (Venus dimples).
+
+This covers the complete posterior upper-body structure and its transition into the lower back. It is **distinct from the frontal shoulder & clavicle region**.
+
+#### Eligibility — three levels of suitability
+
+| Level | Condition | What it allows |
+|---|---|---|
+| **Strong** | subject faces away, back occupies a substantial visual area | full posterior expression |
+| **Moderate** | natural three-quarter-rear or side-rear orientation | partial posterior expression; the back reads without being the whole frame |
+| **Limited** | the pose offers only partial back visibility | the back may still be **the selected region** — carried by a redesigned back construction, not by a manufactured turn |
+
+**Never rotate the subject, rebuild the pose, or change the camera perspective solely to manufacture a back shot.** Limited suitability means *less back in frame*, not *no back region* — the garment can carry it.
+
+#### Back construction — explore beyond the obvious
+
+open-back bodice · low-back construction · deep-back neckline · keyhole back · geometric back cutout · cross-back straps · crisscross back · strappy back · draped-back construction · open-back knitwear · structured back panel · asymmetric back construction
+
+**The objective is genuine back-silhouette expression through garment design — not more exposed skin.**
+
+#### A. Primary visual elements
+
+- posterior shoulder contour
+- shoulder-blade structure
+- natural central-back definition
+- spinal transitions
+- back-to-waist continuity
+- lower-back silhouette and natural posterior waist indentation
+- Venus dimples where naturally visible
+- the relationship between posterior shoulders and lower back
+
+**Forbidden**: exaggerated spinal groove, artificially prominent shoulder blades, unrealistic anatomical depression.
+
+#### B. Garment design & construction
+
+open-back dress · low-back dress · deep-back neckline · backless construction · keyhole back · geometric back cutout · crisscross-back straps · cross-back construction · racerback · strappy back · draped-back construction · open-back knitwear · low-back bodice · decorative back lacing · structured open-back panels
+
+#### C. Wearing state & styling
+
+naturally slipped outer layers · draped outerwear · relaxed cardigan positioning · open-front outerwear · naturally displaced fabric · loose back draping · naturally adjusted garment positioning
+
+> An ordinary garment may be **redesigned into an open-back, low-back, keyhole-back or structured back design** (§Garment redesign, Level 2–3). What separates that from damage is construction: an open back needs appropriate support, a coherent panel layout and a plausible closure.
+
+#### D. Silhouette & fit
+
+body-skimming back · sculpted back construction · fitted back panel · low-back · open-back · draped-back · structured posterior bodice · natural back contouring
+
+#### E. Outfit coordination
+
+open-back dresses with minimal accessories · low-back tops with coordinated high-waisted bottoms · cross-back tops with simple trousers · open-back knitwear with tailored bottoms · back-focused dresses with accessories that do not obscure the posterior silhouette
+
+**Hair, scarves, bags and outerwear must not unnecessarily obscure the selected region.**
+
+#### F. Fabric & material
+
+soft satin · fluid silk · fine knit · lightweight jersey · chiffon drape · structured stretch · natural fabric tension
+
+#### G. Composition & lighting
+
+Rear or three-quarter-rear framing that preserves the relationship between posterior shoulders, shoulder blades, central back and lower back. Soft directional light, subtle rim light and natural tonal transition may reveal the back structure. Avoid artificial bone sharpening, exaggerated spinal depression or unnatural anatomical contrast.
+
+#### H. Visual boundary
+
+Posterior shoulders and the lower back belong here.
+
+**This must not become** a frontal clavicle composition, a bust composition, or an additional waist-slimming or leg-lengthening exercise.
+
+---
+
+**Region 5 — Bust & décolletage**
+
+**Core target**: the décolletage, the bust silhouette, the bust contour, the bustline, and the three-dimensional relationship between the bust and the garment's own bodice.
+
+The point is never more exposed area. It is the coherence between real garment design, natural body contour and photographic language.
+
+Working vocabulary (§2.2 C3 carries the full system): `décolletage` · `bust silhouette` · `bust contour` · `bustline` · `natural bust projection` · `upper-torso transition` · `bodice shaping` · `fabric tension and draping`.
+
+**Forbidden**: exaggerating bust volume, changing body proportion, or manufacturing three-dimensionality by means that break real anatomy.
+
+#### A. Primary visual elements
+
+- **Décolletage** — the visual presentation of the neckline-to-upper-chest area
+- **Natural bust silhouette** — the natural contour
+- **Bust contour** and **bustline** — the curve and how the garment cuts it
+- **Natural bust projection** — the natural three-dimensional read
+- **Upper-torso transitions** — where the bust meets the rest of the torso
+- **Bodice shaping** — how the upper garment structures the contour
+- **Fabric tension and draping** — what the cloth does over the curve
+
+#### B. Neckline & opening design
+
+**Do not reduce this region to a conservative neckline adjustment.** Explore the full construction range before settling:
+
+| Group | Options |
+|---|---|
+| **Front neckline** | sweetheart · plunging V · surplice · wrap-front · cowl · scoop · deep square · asymmetric front · halter |
+| **Keyhole & cutout** | front keyhole · teardrop keyhole · geometric keyhole · decorative chest cutout · front-centre opening · structured cutout panel · connected cutout |
+| **Side-oriented** | side bust contour · side-opening bodice · asymmetric side panel |
+| **Underbust-oriented** | underbust contour · underbust cutout |
+| **Bodice construction** | contoured bodice · princess seams · bustier-inspired tailoring · ruched bust panel · draped bodice · structured bust panel |
+
+**These are possibilities, not a checklist.** Pick from the pose, the garment identity, the material and the frame.
+
+**Evaluate front, side and three-quarter views — not only the frontal neckline.** Side-oriented construction is often more appropriate when the subject already faces sideways; underbust construction when the silhouette supports it; a front keyhole when the bodice is already structured.
+
+> **Do not default to an ordinary V or a mildly lowered neckline** when a more distinctive but coherent construction would serve better.
+
+**Keyhole and cutout work only as real garment-design elements** — deliberate geometry, finished edges, structural support, material continuity. Never an arbitrary hole.
+
+> **Position decides the category.** A keyhole near the clavicle that mainly frames the neck-shoulder structure is **not** a bust design. The same construction type can belong to either region depending on where it sits and what it actually shows. See §Cross-region classification.
+
+#### C. Bustier & structural bodice design
+
+- structured bodice · bustier-inspired construction
+- princess seams · contoured bust seams · sculpted bodice panels
+- tailored bust shaping · boned garment construction
+- draped crossover panels · adjustable wrap construction
+
+The emphasis is the relationship between cut, support, fabric tension and the bust contour — not the label on the garment.
+
+#### D. Specific contour expressions
+
+| Expression | Written when |
+|---|---|
+| **Décolletage definition** | a natural neckline, sweetheart, V or surplice already presents the upper chest |
+| **Bust silhouette** | fitted cut, knit, sculpted panels or natural fabric tension carry the overall contour |
+| **Bustline definition** | the garment's chest cut line, fabric overlap, ruching or structural bodice defines the line |
+| **Side bust contour** | **only** when the original design, a side-turned pose and the lens naturally support it |
+| **Lower bust contour** | **only** where the original construction genuinely supports it |
+
+**These are not a checklist.** Choose the one — or the very few — that the garment and pose actually support.
+
+#### E. Fabric & material expression
+
+satin draping · fine-knit contouring · soft jersey · chiffon layering · lace detailing · sheer illusion panels · natural fabric tension · sculptural fabric folds · structured lining.
+
+Respect real thickness, opacity, elasticity, weight, reflection and drape.
+
+#### F. Composition & lighting
+
+- a natural frontal or three-quarter angle
+- a lens distance that suits the contour
+- a sensible framing position for the neckline and upper body
+- soft side light with natural tonal transition
+- legible fabric texture and garment construction
+- natural depth of field and deliberate visual leading
+
+The bust curve gets clear visual weight — **not** through exaggerated perspective, local magnification or unnatural light.
+
+#### G. Outfit coordination
+
+structured bodice with tailored trousers · sweetheart-neckline dress · wrap-front top with coordinated bottoms · fitted knitwear with a balanced silhouette · elegant eveningwear with appropriate neckline construction
+
+#### H. Visual boundary and prohibitions
+
+This region does **not** target shoulder width, acromion shape, clavicle extension, a "right-angle shoulder" effect, or the neck-to-shoulder transition.
+
+Even when a V, sweetheart, wide neckline or other chest design also shows the shoulder-neck area, the weight stays on the bust curve, the décolletage and the bodice structure.
+
+**Permitted here**: side-bust and underbust-oriented construction, front keyholes, geometric and teardrop cutouts, asymmetric décolletage, structured bodices, ruched and draped panels, side openings — all as deliberate fashion construction (§Garment redesign).
+
+**Still forbidden here**: converting the garment into underwear or swimwear structure; a cutout with no coherent geometry; repositioning the arm to manufacture a side contour; exaggerating projection beyond real anatomy; turning the subject's body to manufacture the shot.
+
+---
+
+### Cross-region classification — the rule that resolves the overlap
+
+**A garment feature does not belong to a region because of its name.** Off-shoulder, keyhole, wrap-front, cowl and dropped-shoulder can each serve either Region 1 or Region 5. What decides is **the actual visual result in this frame**, never the construction label.
+
+| Garment feature | Usually belongs to | Because |
+|---|---|---|
+| Off-shoulder construction | **Region 1** — shoulder & clavicle | it frames the two shoulders, not the bust |
+| Bardot / bateau / wide neckline | **Region 1** | the horizontal line sits on the shoulder |
+| Naturally slipped cardigan | **Region 1** — *if the shoulders are the dominant focus* | gravity exposes the shoulder; the bust is incidental |
+| Dropped-shoulder silhouette | **Region 1** | the shoulder seam itself is the subject |
+| Keyhole near the clavicles | **Region 1** | it frames the neck-shoulder structure |
+| Keyhole around the bust | **Region 5** | it frames the bust |
+| Keyhole on the posterior garment | **Region 4** | back construction |
+| Sweetheart neckline | **Region 5** | it emphasises the bust contour |
+| Plunging V with a bodice that shapes the chest | **Region 5** | the bustline is what the frame is built on |
+| Wrap-front | **Region 5** — *unless the frame's weight falls on the shoulder line* | judged by the actual depth and overlap |
+| Cowl neckline | **Region 5** — *or Region 1 if it reads as an upper-body garment silhouette* | judged by the depth of the drape |
+| High-waisted trousers, waist definition visible | **Region 2** | the waist seam is the subject |
+| High-waisted trousers, uninterrupted vertical leg | **Region 3** | the continuity is the subject |
+| Slit skirt revealing continuous leg contour | **Region 3** | the leg line is the subject |
+| Shaped waist seam | **Region 2** | the seam defines the waist |
+| Open-back dress, shoulder blades visible | **Region 4** | posterior construction |
+
+> **One garment, two regions — and that is correct.** High-waisted trousers can serve Region 2 or Region 3 depending on what the frame actually shows. The garment did not change; the visual target did. Always classify by the dominant anatomical contribution *in this image*, and let every other region stay natural and subordinate.
+
+**Five questions before you assign a region:**
+
+1. **Anatomical location** — which body region is actually visible?
+2. **Visual dominance** — which one naturally attracts the most attention?
+3. **Garment interaction** — which region does the clothing most directly shape or frame?
+4. **Camera relationship** — which region gets the strongest compositional and lighting emphasis?
+5. **Design intention** — what is the garment's primary visual story?
+
+Then **assign exactly one** region.
+
+Garment features belonging to the other region may remain naturally visible, but receive **no additional deliberate emphasis**.
+
+**Two errors to avoid, opposite directions:**
+
+- ❌ Forcing a garment into the bust category just because it opens a neckline or exposes part of the upper torso.
+- ❌ Classifying every wide neckline or exposed shoulder as a bust-focused design.
+
+**Anatomical visual priority always outranks garment terminology.**
+
+> **Worked example.** An off-shoulder knit top and a plunging V-neck top are both "open at the top". In the off-shoulder frame the eye lands on the two shoulder points and the clavicle — that is **Region 1**, and deliberately strengthening the bust would break the frame. In the V-neck frame with a bodice that shapes the chest, the eye lands on the décolletage and the bustline — that is **Region 5**, and deliberately widening the shoulders would break it. Same "openness", two different regions, decided by where the weight actually falls.
+
+---
+
+### Mutual exclusivity — Region 1 vs Region 5
+
+**These are two independent visual categories.** They are framed by the same garments constantly — an off-shoulder top frames both the shoulders and the upper chest — and that never makes them interchangeable.
+
+Classification is decided by **the dominant anatomical visual target**, nothing else.
+
+| | **Region 1 · Shoulder & clavicle** | **Region 5 · Bust & décolletage** |
+|---|---|---|
+| **Prioritise** | both shoulders, clavicle line, shoulder width, shoulder contour, neck-to-shoulder transition | natural bust silhouette, décolletage, bustline, bodice construction |
+| **Never strengthen** | bust projection, cleavage, bustline, lower bust contour, exaggerated décolletage | shoulder width, acromion, clavicle extension, a "right-angle shoulder" effect, neck-to-shoulder transition |
+| **The garment is only the means** | an off-shoulder or wide neckline that also shows upper chest — **the weight must stay on the two shoulders and the clavicle** | a V or sweetheart neckline that also shows the shoulder-neck area — **the weight must stay on the bust curve and the bodice** |
+
+**A garment term never decides the visual category on its own.** When a design is ambiguous, run the five questions above (anatomical location / visual dominance / garment interaction / camera relationship / design intention).
+
+**Only one anatomical region may receive deliberate enhancement in a single frame.** Every other region keeps its natural appearance and does not compete for emphasis.
+
+> **The check, in one line.** Read the draft back and ask: *if I deleted every sentence about the other region, would the picture still be the same picture?* If yes, the weight is where you think it is. If the other region is doing work, you have two regions — cut one.
+
+---
+
+### Regional balance — stateless, per frame
+
+**There is no memory, no log, no cross-batch counter, and no persistent state.** Every task is judged on its own. This section is about **reasoning quality inside the current decision**, not bookkeeping across images.
+
+#### The default that must be resisted
+
+**Legs are the easiest region to generate.** A full-body frame, a short hem, a standing pose, and the job is done — no garment analysis, no construction reasoning, no pose reading. That ease is exactly why it becomes the default, and exactly why it is wrong.
+
+**Ease of execution is not visual suitability.**
+
+Never do any of these:
+
+- ❌ shorten a hem or introduce a slit, shorts or bare legs **unless** Legs is genuinely the selected region
+- ❌ default to a full-body composition just because legs are visible in it
+- ❌ treat exposed skin area as the measure of body-line enhancement
+- ❌ skip a region that needs more garment reasoning, and fall back to legs
+- ❌ dismiss Bust or Back because they need more sophisticated construction
+
+**Enhancing leg proportion and exposing leg skin are two different objectives.** Leg proportion can be carried by silhouette, waist placement, fabric drape, trouser construction, skirt shape, perspective and line continuity — **with the legs fully covered.**
+
+#### All five regions start equal
+
+Before choosing, give each of the five an equal initial look:
+
+| # | Region |
+|---|---|
+| 1 | Shoulder & clavicle |
+| 2 | Bust & décolletage |
+| 3 | Waist & flat abdomen |
+| 4 | Legs & leg proportion |
+| 5 | Back & posterior silhouette |
+
+**Bust and Back must not be dismissed merely because they require more construction work or more careful pose reading.**
+
+#### Mandatory opportunity assessment — five questions per candidate
+
+Run these for each candidate region before rejecting it:
+
+1. Does the original pose naturally support this region?
+2. Is it already visible, partially visible, or expressible through garment redesign?
+3. Can **design-preserving garment adaptation** make it suitable **without** reconstructing the pose?
+4. Can construction, silhouette, fabric behaviour or styling create a convincing expression?
+5. Can it be emphasised while preserving the original camera logic and spatial relationships?
+
+> **A region may only be rejected after reasonable design alternatives have been considered.** Difficult design exploration is not the same as genuine visual incompatibility.
+
+#### What is not allowed
+
+- ❌ **No artificial randomness.** Never pick a region without evaluating its suitability.
+- ❌ **No forced balance.** Never choose an unsuitable region to make numbers work.
+- ❌ **No exposed-legs shortcut** dressed up as "leg proportion".
+
+The objective is not an equal distribution inside one image. It is **equal initial consideration, active opportunity exploration, and the removal of default preference.**
+
+#### Within one batch — spread them out
+
+Stateless means no memory across sessions. It does **not** mean ignoring the batch you are writing right now — that batch is already in front of you, and no log is needed to see it.
+
+When producing a run of entries in one reply (Stage 1's 25 concepts, Stage 2's 20 prompts):
+
+- **Do not let one region dominate the run.** If three or four consecutive entries land on legs, the next one owes the frame a different region — provided a different region is genuinely suitable.
+- **Five regions, five opportunities.** Across a run, each of the five should get a fair look, not just the ones that are easy to write.
+- **Read the run, not the entry.** After drafting a batch, scan the region column. If it reads like one region repeated, rework the ones where another region was available.
+
+**No percentages, no quotas, no counter.** A hard 20% turns into five forced entries and produces exactly the mechanical selection this section exists to prevent. Spread is a **reading habit**, not arithmetic.
+
+> **The test**: if someone covered the images and read only the region assignments in order, would they say "this person has one idea"? If yes, the batch is the failure — even though every individual entry passed.
+
+---
+
+### Framing is an independent decision
+
+**The selected region does not dictate the camera distance.** These are two separate decisions and must be made separately.
+
+| Region selected | Framing that is *not* required |
+|---|---|
+| Legs | full-body |
+| Bust | chest close-up |
+| Shoulder | cropped upper-body portrait |
+| Back | fully rear-facing full-body |
+
+Choose among close-up · medium close-up · medium · three-quarter · full-body **on photographic grounds** — what the frame needs to prove, what the environment contributes, what the pose supports.
+
+**Preserve the original camera logic wherever possible.** Vary composition within the limits the original pose, scene and photographic context allow. Do not repeatedly reach for the standing full-body shot as a shortcut for body-line work.
+
+Composition diversity should come from camera distance, angle, subject position and the environmental relationship — not from changing what the body is doing.
+
+---
+
+### The six dimensions of garment decision — keep them separate
+
+**A garment technique must be assigned to its correct dimension.** Mixing construction, wearing state, silhouette, coordination and material into one list is the most common way a wardrobe rule turns into a word soup the model cannot act on.
+
+These six axes are **independent**. Every decision belongs to exactly one of them.
+
+#### 1 · Garment design & construction — *how the garment is made*
+
+keyhole · cutout · open-back · neckline architecture · slit · wrap-front · princess seams · corset construction · draped panels · structured bodice · shaped waist seams · asymmetric hemline · cross-back construction · shoulder cutout
+
+#### 2 · Wearing state & styling — *how it is worn*
+
+naturally slipped shoulder · relaxed outerwear · open-front wearing · half-tucked shirt · fully tucked shirt · naturally draped cardigan · asymmetric shoulder positioning · rolled sleeves · belted styling · naturally displaced fabric · outerwear worn over the shoulders
+
+> The wearing state must stay physically plausible: consistent with gravity, fabric behaviour and the original action. 「外套滑落一半」 is a state; 「外套凭空挂在手肘」 is a mistake.
+
+#### 3 · Silhouette & fit — *how the garment follows the body*
+
+fitted · body-skimming · relaxed · oversized · tailored · high-waisted · A-line · straight-leg · flared · cropped · asymmetric · sculpted · fluid
+
+#### 4 · Outfit coordination & layering — *how separate pieces work together*
+
+fitted top with high-waisted trousers · mini skirt with coordinated knitwear · open-back dress with minimal accessories · wrap top with tailored bottoms · cropped outerwear with high-waisted pieces · structured top with fluid trousers · layered knitwear · coordinated dress and footwear proportion
+
+#### 5 · Fabric & material behaviour — *how the textile physically acts*
+
+stretch · opacity · transparency · weight · drape · fabric tension · elastic recovery · texture · surface reflectivity · natural folds · structural stiffness
+
+#### 6 · Photography & composition — *how the focus is communicated*
+
+camera height · camera distance · framing · perspective · front / side / three-quarter / rear angle · depth of field · directional light · rim light · natural shadow · visual hierarchy
+
+---
+
+**How the six combine into one decision.** The selected region decides *what* is emphasised. The six axes decide *how it is built, worn, shaped, coordinated, lit and shot*. A complete instruction reads:
+
+> region → construction → wearing state → silhouette → coordination → material → composition
+
+Each contributes **one** choice, not a list. This is the difference between 「她穿一件露肩上衣」 and 「一件宽领细针织落肩，右肩自然滑落露出肩峰，配直筒西裤，侧光落在锁骨上」.
+
+---
+
+**Absolute prohibitions — the short list**
+
 - ❌ Never select more than one primary region in a single frame
+- ❌ Never convert the garment into underwear or swimwear structure
+- ❌ Never produce an arbitrary, incoherent or physically implausible modification (see §Garment redesign)
+- ❌ Never modify the garment for decoration rather than for the selected region
 
-**Core sequence to follow**: analyse the character → analyse the wardrobe → analyse the camera. Then fix the single most suitable expression region for the current frame, and realise it naturally through wardrobe design, composition and visual language.
+> **The prohibition is not against changing or removing fabric.** It is against arbitrary, incoherent and physically implausible modification. Intentional fashion construction — cutouts, shortened silhouettes, redesigned necklines, open-back structures — is **explicitly permitted**. See §Garment redesign below.
+
+### Garment redesign — the original outfit is a starting point, not a boundary
+
+**The source garment is a design reference, not an immutable structure.** When the selected region is not sufficiently visible in the original outfit, redesign the garment. This is expected fashion design, not a workaround.
+
+The old rule — *never modify coverage, never change a neckline, never shorten, never introduce cutouts* — is **retired**. It forced every frame back to the region the original clothes happened to expose, which is exactly the leg-default bias this system exists to prevent.
+
+#### What may be redesigned
+
+| Category | Permitted |
+|---|---|
+| **Neckline & shoulder** | off-shoulder · wide neckline · asymmetric · one-shoulder · dropped-shoulder · square · bateau · Bardot · shoulder cutout |
+| **Bust & décolletage** | structured bodice · side-oriented cutout · underbust-oriented construction · front keyhole · geometric / teardrop cutout · asymmetric décolletage · ruched or draped panels |
+| **Waist** | cropped silhouette · reshaped waistline · shaped waist panels · side opening · redesigned waist seams |
+| **Back** | open-back · low-back · keyhole back · geometric back cutout · cross-back · strappy back · asymmetric back |
+| **Length & hem** | skirt length · trouser construction · hemline · asymmetric hem |
+| **Structure** | sleeves · straps · panels · garment openings · fit · structural shaping · reinterpretation into a more fashion-forward silhouette |
+| **Wearing state** | how it is worn, draped, layered or arranged |
+
+#### The four adaptation levels — pick the minimum that works
+
+| Level | What changes | Use when |
+|---|---|---|
+| **1 · Styling adaptation** | layering, draping, arrangement, wearing state | the region is already visible; only presentation is missing |
+| **2 · Local construction** | neckline, shoulder line, waist seam, side panel, back panel | the region needs a specific opening or seam |
+| **3 · Structural fashion redesign** | designed cutouts, asymmetric construction, open-back, keyhole, underbust construction | the region needs real construction work |
+| **4 · Design-language-preserving redesign** | reinterpret the whole construction while keeping the identity | the original silhouette fundamentally cannot carry the region |
+
+> **Do not artificially restrict yourself to minor changes** when the region genuinely needs substantial construction work. Equally, do not jump to Level 4 when Level 2 would do.
+
+#### What must be preserved
+
+The **design identity**, not every original detail:
+
+- fashion category and overall aesthetic
+- main colour palette
+- fabric and material character
+- distinctive decorative details
+- general silhouette where compatible with the selected region
+- relationship with the original scene and styling
+
+**The exact neckline, hemline, coverage pattern, panel arrangement and construction do not need to remain unchanged.** If preserving the original construction conflicts with a convincing design for the selected region, **the coherent redesign wins**.
+
+#### The test that separates design from damage
+
+> **Would this still be recognised as the same garment?**
+> Yes → design-preserving adaptation. No → you have replaced the garment, which is a new creative decision, not an adaptation.
+
+**Fabric removal is acceptable when it is part of a coherent redesign. It is not acceptable when it:**
+
+- creates arbitrary holes with no geometry or placement logic
+- damages the garment's structure
+- produces a physically implausible result
+- has no relationship to the selected region
+- converts the piece into underwear or swimwear structure
+
+A cutout needs deliberate geometry. A shortened garment needs a coherent hemline. An open back needs structural support and a plausible closure. A redesigned neckline must integrate with the shoulder, bodice and proportions. **A side or underbust opening must look like an intentional feature, never an accidental gap.**
+
+#### Physical plausibility — check before writing
+
+- fabric thickness and elasticity
+- seam placement and structural support
+- strap tension and garment stability
+- natural draping and gravity
+- body movement and garment interaction
+- coherent front, side and back geometry
+
+**The result must look like an intentionally designed fashion garment, not an ordinary garment with pieces missing.**
+
+#### Redesign serves the region — not decoration
+
+- every modification supports the **one** selected region
+- no unrelated cutouts added for decoration
+- do not turn every garment into a revealing outfit
+- do not make every image depend on exposed legs
+- do not apply the same revealing formula repeatedly
+- choose the design approach from **this** image, not from habit
+
+---
+
+**Core sequence to follow**: analyse the character → analyse the wardrobe → analyse the camera. Then fix the single most suitable expression region for the current frame, and realise it through wardrobe design, composition and visual language — **including redesigning the garment when the region requires it**.
 
 **Reconciliation with the tag list above:** `[Body-Neck]`, `[Body-Collarbone]` and `[Body-Shoulder]` all fold into Region 1 (choose only one of them); `[Body-Waist]` is Region 2; `[Body-Legs]` is Region 3; `[Body-Back]` is Region 4; `[Body-Chest]` / `[Body-Bust]` fold into Region 5. `[Body-Hips]` and `[Body-Abs]` are **no longer eligible as primary regions** — they may still appear as incidental scene detail, but they must not become the frame's visual focus.
 
@@ -3132,11 +3730,11 @@ Body-Line Story (§3.1.2) picks **exactly one** primary region. The wardrobe's j
 
 | Region | Garment moves that produce the line | Garment moves that erase it |
 |---|---|---|
-| **肩颈锁骨** | 露肩 / 一字领 / 吊带 / 方领 / 挂脖 / 大圆领；领口边缘正好落在锁骨上 | 高领、立领、厚围巾、垫肩、大翻领 |
+| **双肩锁骨** | 露肩 / 一字肩 / 船领 / 方领 / 单肩 / 落肩 / 巴铎领 / 宽圆领 / 宽领针织 / 肩部垂坠 / 自然滑落外搭；领口边缘落在锁骨上 | 高领、立领、厚围巾、垫肩、大翻领 |
 | **腰** | 高腰下装、腰带、收腰剪裁、短上衣＋高腰、裹身系带 | 直筒长上衣盖过胯、宽松卫衣、低腰、外套系死 |
 | **腿** | 短下装、开衩、贴身长裤、微喇、高跟、及踝以上 | 阔腿长裤盖住脚踝、及踝长裙、**任何腿袜**、过膝长靴 |
 | **背** | 露背、细带、开背剪裁、交叉背带 | 外套、披肩、厚针织、连帽 |
-| **胸** | V领 / 方领 / 心形领 / 交叠领 / 裹身 / 吊带 / 结构型胸衣 / 合体针织 / 原有侧边或下胸线设计 | 高领、厚针织、宽松卫衣、双排扣扣死、大翻领、硬挺箱型上装 |
+| **胸** | 心形领 / 深V / 交叠领 / 裹身 / 垂坠领 / 前中或水滴钥匙孔 / 几何或装饰性胸前开洞 / 扭结前胸 / 抽褶 / 结构型胸衣 / 公主线 / 合体针织 / 原有侧边或下胸线设计 | 高领、厚针织、宽松卫衣、双排扣扣死、大翻领、硬挺箱型上装 |
 
 **Hard rule**: the primary region must never fall in the right-hand column. If the scene and the pose have already fixed the region, **change the clothes — never change the region.**
 
@@ -6930,16 +7528,16 @@ Every creative = Engine A (main axis) + 2 chosen from B/C/D/E (drivers)
 
 **Step 3 — link the local aesthetic**
 
-**Instruction**: after fixing the style, choose **exactly one** primary visual region from the five eligible regions defined by the **Body-Line Story Protocol** (Region 1 shoulder–neck–collarbone / Region 2 waist curve / Region 3 leg proportion / Region 4 back contour / Region 5 chest curve). The choice must be justified by the frame's existing potential — never by a desire to showcase a region.
+**Instruction**: after fixing the style, run the **seven-step selection algorithm** (§3.1.2) and choose **exactly one** primary visual region from the five eligible regions (Region 1 shoulder & clavicle / Region 2 waist & flat abdomen / Region 3 legs & leg proportion / Region 4 back & posterior silhouette / Region 5 bust & décolletage). The choice must be justified by the frame's existing potential — never by a desire to showcase a region.
 
 **Mapping examples:**
 
 | Image style | Recommended primary region | Reason |
 |-------------|----------------------------|--------|
-| Pure and ethereal | Region 1 — shoulder–neck–collarbone | emphasises slenderness, elegance |
-| Sensual and alluring | Region 2 — waist curve, or Region 5 — chest curve | silhouette and charm; Region 5 only when the garment and pose already support it |
-| Fashion-forward | Region 1 or Region 4 (shoulder line / back contour) | shows line, high-end feel |
-| Simple and elegant | Region 3 — leg proportion | proportion, presence |
+| Pure and ethereal | Region 1 — shoulder & clavicle | emphasises slenderness, elegance |
+| Sensual and alluring | Region 2 — waist & flat abdomen, or Region 5 — bust & décolletage | silhouette and charm; Region 5 only when the garment and pose already support it |
+| Fashion-forward | Region 1 or Region 4 (shoulder line / posterior silhouette) | shows line, high-end feel |
+| Simple and elegant | Region 3 — legs & leg proportion | proportion, presence |
 | Bright and stunning | whichever region the existing pose best supports | overall harmony |
 
 **Complete combination examples**
@@ -7745,6 +8343,13 @@ After writing each description, ask yourself:
 - [ ] Does it violate no 🔴 absolute prohibition?
 - [ ] Has it passed the Visual Compensation Protocol self-check?
 - [ ] Is the outfit built around the single primary region chosen by Body-Line Story — with that region 露出 or 贴出, never 遮死?
+- [ ] If the garment is off-shoulder, keyhole, wrap-front, cowl or dropped-shoulder: was the region assigned by the **actual visual weight** rather than the construction name? (§3.1.2 Cross-region classification)
+- [ ] If Region 1 was chosen: did any clause deliberately strengthen bust projection, bustline, lower bust contour or exaggerated décolletage?
+- [ ] If Region 5 was chosen: did any clause deliberately strengthen shoulder width, acromion, clavicle extension or a "right-angle shoulder" effect?
+- [ ] Was the seven-step selection algorithm actually run (analyse → potential → one region → garment → composition → validate), rather than a region picked by habit?
+- [ ] **Anti-default-leg**: if Legs was selected, is the reason visual suitability rather than ease of generation? Were Bust and Back given a genuine opportunity assessment first?
+- [ ] **Framing independence**: was the camera distance chosen on photographic grounds, not simply inherited from the region?
+- [ ] **Redesign check**: if the garment was modified, does it still read as the same garment (design-preserving), and is every modification structurally coherent rather than an arbitrary hole?
 - [ ] Of the other four regions, is at most one 遮死? (Five erased regions = a coat hanger, not a person.)
 - [ ] Are there **zero** legwear items (丝袜 / 裤袜 / 长筒袜 / 及膝袜 / 网袜 / tights / stockings / knee socks) unless the user named legwear or named a uniform that contains it? (§3.2.0 §4)
 - [ ] Does the outfit contain at most **one** chromatic colour, with neutrals not counted? (§3.2.0 §5)
@@ -7881,8 +8486,8 @@ Measured from the 294-entry reference corpus.
 9. **An accessory in isolation does not exist.** Describe its physical linkage.
 10. **Large plain fabric areas are a visual waste.** Interrupt them.
 11. **The foreground is atmosphere, never subject.** When unsure, reduce it or omit it.
-12. **One frame tells one body-line story.** Choose exactly one of the five primary regions — and when several women share a frame, do not hand them the same one unless the user asks.
-13. **Never manufacture skin exposure.** Express body line through garment design, not by removing fabric.
+12. **One frame tells one body-line story.** Choose exactly one of the five primary regions — and when several women share a frame, do not hand them the same one unless the user asks. **Shoulder & clavicle and bust & décolletage are mutually exclusive**: classify by where the visual weight actually falls, never by the garment's name, and never strengthen one while claiming the other.
+13. **Redesign the garment; never damage it.** The original outfit is a creative starting point, not a fixed boundary — necklines, hems, backs, cutouts and waistlines may all be rebuilt to serve the selected region. What is banned is arbitrary fabric removal, underwear/swimwear conversion, and anything structurally incoherent.
 14. **Build the world from ordinary things.** Few strong anchors, many weak ones, high real-world frequency.
 15. **Text is a Typography Block on a real carrier, in the region's real language.** No placeholders, no "SECTOR 7", and no text at all is a valid choice.
 16. **Close with a real shooting specification.** Camera body + lens + focal length + a physically coherent parameter set, written as the last clause of the body paragraph — never a labelled line, never a separate block, never a quality-tag stack.
