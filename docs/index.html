@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>糖水机 Tongseoi Machine v3.1 · 2.5D 视差美学展</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. 设计变量与重置 (严禁在 html / body 上设置 overflow: hidden)
+       ========================================================================== */
+    :root {
+      --bg-espresso: #14110f;
+      --bg-darkroom: #1c1613;
+      --amber-core: #d98a3c;
+      --amber-glow: #f0b36a;
+      --ivory-ink: #f6efe6;
+      --ivory-soft: #d6c8b8;
+      --ivory-muted: rgba(214, 200, 184, 0.64);
+      --jade-glass: #4a6b65;
+      --safelight-red: #b84339;
+      --border-hairline: rgba(246, 239, 230, 0.16);
+      --surface-dialog: #181310;
+      --font-display: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+      --font-sans: 'Inter', 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-espresso);
+      color: var(--ivory-ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       2. 滚动轨道与固定视口舞台 (杜绝空白帧 BUG)
+       ========================================================================== */
+    #scroll-track {
+      position: relative;
+      height: 640vh;
+      pointer-events: none;
+    }
+
+    #viewport-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      z-index: 1;
+      background-color: var(--bg-espresso);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .scene.is-active {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* 三层独立景深平面，四周预留 9% 出血边避免视差位移露边 */
+    .layer {
+      position: absolute;
+      inset: -9%;
+      width: 118%;
+      height: 118%;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .z-scene { z-index: 1; }
+    .z-mid   { z-index: 3; }
+    .z-near  { z-index: 4; }
+
+    /* 柔和羽化遮罩层：保障留白区文字自然达到 WCAG AA 对比度 */
+    .copy-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .copy-scrim--left {
+      background: radial-gradient(circle at 22% 52%, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.36) 42%, rgba(20, 17, 15, 0) 74%);
+    }
+
+    .copy-scrim--right {
+      background: radial-gradient(circle at 78% 52%, rgba(20, 17, 15, 0.74) 0%, rgba(20, 17, 15, 0.38) 42%, rgba(20, 17, 15, 0) 74%);
+    }
+
+    .copy-scrim--center {
+      background: radial-gradient(circle at 50% 42%, rgba(20, 17, 15, 0.68) 0%, rgba(20, 17, 15, 0.32) 45%, rgba(20, 17, 15, 0) 78%);
+    }
+
+    /* ==========================================================================
+       3. 无底栏角落导航 (p = 0 严格隐藏，滚动后渐显)
+       ========================================================================== */
+    .corner-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: clamp(1rem, 2.6vw, 1.9rem) clamp(1.3rem, 3.8vw, 3.2rem);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -10px, 0);
+      transition: opacity 0.45s var(--ease-cinema), visibility 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .corner-header.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .brand-mark {
+      background: none;
+      border: none;
+      color: var(--ivory-ink);
+      font-family: var(--font-display);
+      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.2rem;
+      transition: opacity 0.25s ease;
+    }
+
+    .brand-mark:hover {
+      opacity: 0.8;
+    }
+
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--amber-glow);
+      font-weight: 400;
+      letter-spacing: 0.06em;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.5rem, 1.2vw, 0.85rem);
+    }
+
+    .pill-btn {
+      appearance: none;
+      background: rgba(20, 17, 15, 0.58);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ivory-ink);
+      border: 1px solid rgba(240, 179, 106, 0.36);
+      border-radius: 999px;
+      padding: 0.52rem 1.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-cinema), color 0.25s ease;
+    }
+
+    .pill-btn:hover, .pill-btn:focus-visible {
+      background: rgba(217, 138, 60, 0.22);
+      border-color: var(--amber-glow);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .pill-btn--primary {
+      background: var(--amber-glow);
+      color: #16110d;
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    .pill-btn--primary:hover, .pill-btn--primary:focus-visible {
+      background: #f8c98a;
+      color: #110d0a;
+    }
+
+    /* ==========================================================================
+       4. 右侧极简章节进度条 (带悬浮提示与点击跳转)
+       ========================================================================== */
+    .progress-rail {
+      position: fixed;
+      right: clamp(0.85rem, 2vw, 1.85rem);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      opacity: 0.45;
+      transition: opacity 0.35s ease;
+    }
+
+    .progress-rail.is-prominent,
+    .progress-rail:hover {
+      opacity: 1;
+    }
+
+    .rail-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--amber-glow);
+    }
+
+    .rail-track {
+      width: 1px;
+      height: 82px;
+      background: rgba(246, 239, 230, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--amber-glow);
+      transform-origin: top center;
+      transform: scaleY(0.05);
+    }
+
+    .rail-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .rail-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 239, 230, 0.52);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .rail-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      white-space: nowrap;
+      font-size: 0.75rem;
+      color: var(--ivory-ink);
+      background: rgba(20, 17, 15, 0.9);
+      border: 1px solid rgba(240, 179, 106, 0.28);
+      padding: 0.26rem 0.62rem;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .rail-dot:hover::after,
+    .rail-dot:focus-visible::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .rail-dot.is-active {
+      background: var(--amber-glow);
+      border-color: var(--amber-glow);
+      transform: scale(1.35);
+    }
+
+    /* ==========================================================================
+       5. 首屏夹层巨幅标题 (Scene 0)
+       ========================================================================== */
+    .cover-title-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2; /* 严格夹在 z-scene(1) 与 z-mid(3)/z-near(4) 之间 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform;
+      padding-bottom: 10vh;
+    }
+
+    .cover-monumental {
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, min(14vw, 22dvh), 13rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: var(--ivory-ink);
+      line-height: 1.02;
+      user-select: none;
+    }
+
+    .cover-sub-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(0.75rem, 1.15vw, 0.95rem);
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--amber-glow);
+      margin-top: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .cover-quote-pocket {
+      position: absolute;
+      bottom: clamp(4.4rem, 10.5dvh, 7.2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      text-align: center;
+      width: min(90vw, 720px);
+      pointer-events: none;
+    }
+
+    .cover-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.02rem, 1.55vw, 1.3rem);
+      color: var(--ivory-ink);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+
+    .cover-desc {
+      font-size: clamp(0.84rem, 1.08vw, 0.96rem);
+      color: var(--ivory-soft);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: clamp(1.1rem, 2.8dvh, 2rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--ivory-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      pointer-events: none;
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 22px;
+      background: linear-gradient(to bottom, var(--amber-glow), rgba(240, 179, 106, 0));
+      animation: cuePulse 2.1s infinite ease-in-out;
+    }
+
+    @keyframes cuePulse {
+      0%, 100% { transform: scaleY(0.35); opacity: 0.35; transform-origin: top; }
+      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
+    }
+
+    /* ==========================================================================
+       6. 留白区文案排版 (Negative-Space Copy Pockets)
+       ========================================================================== */
+    .copy-pocket {
+      position: absolute;
+      z-index: 6;
+      width: min(44vw, 530px);
+      max-width: calc(100vw - 3rem);
+    }
+
+    .copy-pocket--left {
+      left: clamp(1.75rem, 6.5vw, 6.2rem);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .copy-pocket--right {
+      right: clamp(3.4rem, 7.5vw, 7.2rem);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .copy-pocket--center {
+      left: 50%;
+      top: 44%;
+      transform: translate(-50%, -50%);
+      width: min(86vw, 680px);
+      text-align: center;
+    }
+
+    .scene-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--amber-glow);
+      margin-bottom: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .scene-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .copy-pocket--center .scene-eyebrow::after {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .scene-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.4vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: 0.03em;
+      color: var(--ivory-ink);
+      margin-bottom: 1.15rem;
+    }
+
+    .scene-body {
+      font-size: clamp(0.93rem, 1.12vw, 1.03rem);
+      line-height: 1.84;
+      color: var(--ivory-soft);
+      font-weight: 300;
+      margin-bottom: 1.35rem;
+    }
+
+    .scene-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .scene-meta-row strong {
+      color: var(--ivory-ink);
+      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.6rem;
+    }
+
+    .finale-actions .pill-btn {
+      padding: 0.72rem 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    .license-note {
+      margin-top: 1.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ==========================================================================
+       7. 原生 <dialog> 弹窗样式与交互
+       ========================================================================== */
+    dialog.spec-dialog {
+      margin: auto;
+      width: min(92vw, 940px);
+      max-height: 86dvh;
+      background: var(--surface-dialog);
+      color: var(--ivory-ink);
+      border: 1px solid rgba(240, 179, 106, 0.25);
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78);
+    }
+
+    dialog.spec-dialog::backdrop {
+      background: rgba(12, 9, 8, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .dialog-shell {
+      display: flex;
+      flex-direction: column;
+      max-height: 86dvh;
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.3rem 1.7rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(240, 179, 106, 0.04);
+    }
+
+    .dialog-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .dialog-sub {
+      font-size: 0.8rem;
+      color: var(--ivory-muted);
+      margin-top: 0.2rem;
+    }
+
+    .dialog-close {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(246, 239, 230, 0.22);
+      background: rgba(246, 239, 230, 0.05);
+      color: var(--ivory-ink);
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dialog-close:hover {
+      background: rgba(240, 179, 106, 0.22);
+      border-color: var(--amber-glow);
+    }
+
+    .dialog-body {
+      padding: 1.35rem 1.7rem 1.85rem;
+      overflow-y: auto;
+    }
+
+    /* 筛选标签 */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-tab {
+      appearance: none;
+      background: rgba(246, 239, 230, 0.04);
+      border: 1px solid rgba(246, 239, 230, 0.14);
+      color: var(--ivory-soft);
+      border-radius: 999px;
+      padding: 0.38rem 0.95rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover {
+      background: rgba(246, 239, 230, 0.1);
+      color: var(--ivory-ink);
+    }
+
+    .filter-tab.is-active {
+      background: rgba(217, 138, 60, 0.22);
+      border-color: var(--amber-glow);
+      color: var(--amber-glow);
+      font-weight: 500;
+    }
+
+    .spec-section {
+      margin-bottom: 1.4rem;
+      padding: 1.2rem 1.3rem;
+      border-radius: 14px;
+      background: rgba(246, 239, 230, 0.025);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .spec-section.is-hidden {
+      display: none;
+    }
+
+    .spec-section-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber-glow);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .spec-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 560px;
+    }
+
+    .spec-table th {
+      text-align: left;
+      padding: 0.65rem 0.7rem;
+      color: var(--ivory-muted);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(246, 239, 230, 0.16);
+    }
+
+    .spec-table td {
+      padding: 0.72rem 0.7rem;
+      border-bottom: 1px solid rgba(246, 239, 230, 0.07);
+      color: var(--ivory-soft);
+      vertical-align: top;
+    }
+
+    .spec-table td:first-child {
+      color: var(--ivory-ink);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .metric-box {
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: rgba(20, 17, 15, 0.65);
+      border: 1px solid rgba(240, 179, 106, 0.18);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--amber-glow);
+      margin-bottom: 0.25rem;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ivory-soft);
+    }
+
+    .gate-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .gate-item {
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: rgba(20, 17, 15, 0.6);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.83rem;
+      color: var(--ivory-soft);
+    }
+
+    .gate-item strong {
+      display: block;
+      color: var(--ivory-ink);
+      margin-bottom: 0.25rem;
+    }
+
+    /* 快速上手步骤与复制指令按钮 */
+    .step-list {
+      display: grid;
+      gap: 0.95rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .step-card {
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: rgba(246, 239, 230, 0.03);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--amber-glow);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ivory-ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .step-desc {
+      font-size: 0.84rem;
+      color: var(--ivory-soft);
+    }
+
+    .prompt-starters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+    }
+
+    .copy-chip {
+      appearance: none;
+      background: rgba(217, 138, 60, 0.14);
+      border: 1px solid rgba(240, 179, 106, 0.38);
+      color: var(--ivory-ink);
+      border-radius: 8px;
+      padding: 0.5rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-chip:hover {
+      background: rgba(217, 138, 60, 0.28);
+      border-color: var(--amber-glow);
+    }
+
+    .ref-note {
+      margin-top: 1.15rem;
+      padding: 0.95rem 1.15rem;
+      border-radius: 10px;
+      background: rgba(74, 107, 101, 0.16);
+      border: 1px solid rgba(74, 107, 101, 0.45);
+      font-size: 0.83rem;
+      color: var(--ivory-soft);
+    }
+
+    .ref-note strong {
+      color: #a6d4cb;
+    }
+
+    /* 复制成功轻提示 Toast */
+    .copy-toast {
+      position: fixed;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 200;
+      background: var(--amber-glow);
+      color: #16110d;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-cinema);
+    }
+
+    .copy-toast.is-shown {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       8. 响应式适配与减弱动态效果偏好
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .copy-pocket,
+      .copy-pocket--left,
+      .copy-pocket--right {
+        left: 1.2rem;
+        right: 2.4rem;
+        width: auto;
+        top: auto;
+        bottom: clamp(2rem, 6dvh, 3.8rem);
+        transform: none;
+        padding: 1.05rem 1.15rem;
+        border-radius: 14px;
+        background: rgba(20, 17, 15, 0.72);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .copy-pocket--center {
+        top: 50%;
+        width: calc(100vw - 3.2rem);
+        padding: 1.2rem;
+        border-radius: 14px;
+        background: rgba(20, 17, 15, 0.72);
+      }
+
+      .scene-headline {
+        font-size: clamp(1.42rem, 5.8vw, 2.05rem);
+        margin-bottom: 0.7rem;
+      }
+
+      .scene-body {
+        font-size: 0.87rem;
+        line-height: 1.65;
+        margin-bottom: 0.85rem;
+      }
+
+      .progress-rail {
+        right: 0.5rem;
+      }
+
+      .rail-track {
+        height: 54px;
+      }
+
+      .corner-header {
+        padding: 0.9rem 1.1rem;
+      }
+
+      .pill-btn {
+        padding: 0.44rem 0.85rem;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-cue-line {
+        animation: none;
+      }
+      .layer,
+      .cover-title-layer {
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 原生纵向滚动轨道 (640vh 提供充裕平滑的 6 幕叙事行程) -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- 无底栏角落导航 (p = 0 严格隐藏，滚动后渐显) -->
+  <header class="corner-header" id="cornerHeader" inert>
+    <button type="button" class="brand-mark" id="scrollTopBtn" aria-label="返回顶部">
+      <span>🍬 Tongseoi Machine</span>
+      <span class="brand-ver">v3.1</span>
+    </button>
+    <div class="header-actions">
+      <button type="button" class="pill-btn" data-open-dialog="specs-dialog">系统规格</button>
+      <button type="button" class="pill-btn pill-btn--primary" data-open-dialog="guide-dialog">快速上手</button>
+    </div>
+  </header>
+
+  <!-- 右侧极简章节进度条 -->
+  <nav class="progress-rail" id="progressRail" aria-label="章节导航">
+    <span class="rail-index" id="railIndex">01</span>
+    <div class="rail-track">
+      <div class="rail-fill" id="railFill"></div>
+    </div>
+    <div class="rail-dots" id="railDots">
+      <button type="button" class="rail-dot is-active" data-scene-target="0" data-label="01 封面 · 糖水机" aria-label="第 1 幕：封面"></button>
+      <button type="button" class="rail-dot" data-scene-target="1" data-label="02 世界先于人存在" aria-label="第 2 幕：世界先于人存在"></button>
+      <button type="button" class="rail-dot" data-scene-target="2" data-label="03 两阶段流水线" aria-label="第 3 幕：两阶段流水线"></button>
+      <button type="button" class="rail-dot" data-scene-target="3" data-label="04 克制的秩序" aria-label="第 4 幕：克制的秩序"></button>
+      <button type="button" class="rail-dot" data-scene-target="4" data-label="05 151万字参照库" aria-label="第 5 幕：151万字参照库"></button>
+      <button type="button" class="rail-dot" data-scene-target="5" data-label="06 零安装上手" aria-label="第 6 幕：零安装上手"></button>
+    </div>
+  </nav>
+
+  <!-- 固定视口舞台：承载 6 幕叠放的 2.5D 多景深场景 -->
+  <main id="viewport-stage">
+
+    <!-- ====================================================================
+         SCENE 0: 封面（甜而不腻，美得有来处）
+         ==================================================================== -->
+    <section class="scene is-active" data-scene="0" aria-label="第 1 幕：糖水机封面">
+      <!-- z-scene: 广式骑楼暮色与暖钨丝光晕 -->
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="s0Twilight" cx="50%" cy="42%" r="72%">
+              <stop offset="0%" stop-color="#4a2e1d"/>
+              <stop offset="42%" stop-color="#231914"/>
+              <stop offset="100%" stop-color="#110d0b"/>
+            </radialGradient>
+            <linearGradient id="s0Haze" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d98a3c" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#d98a3c" stop-opacity="0.22"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#s0Twilight)"/>
+          <rect x="0" y="560" width="1920" height="520" fill="url(#s0Haze)"/>
+          <!-- 远景骑楼连续拱廊剪影 -->
+          <path d="M0,1080 L0,440 L260,440 L260,1080 M310,1080 L310,480 Q440,390 570,480 L570,1080 M620,1080 L620,480 Q750,390 880,480 L880,1080 M1040,1080 L1040,480 Q1170,390 1300,480 L1300,1080 M1350,1080 L1350,480 Q1480,390 1610,480 L1610,1080 M1660,1080 L1660,440 L1920,440 L1920,1080"
+                fill="#17120f" fill-opacity="0.72"/>
+          <!-- 远景骑楼暖光窗格 -->
+          <g fill="#f0b36a" opacity="0.34">
+            <rect x="395" y="530" width="90" height="110" rx="4"/>
+            <rect x="705" y="530" width="90" height="110" rx="4"/>
+            <rect x="1125" y="530" width="90" height="110" rx="4"/>
+            <rect x="1435" y="530" width="90" height="110" rx="4"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Z-Sandwiched 夹层巨幅标题 -->
+      <div class="cover-title-layer" data-speed="0.65" data-plane="mid">
+        <h1 class="cover-monumental">糖水机</h1>
+        <div class="cover-sub-tag">TONGSEOI MACHINE · v3.1</div>
+      </div>
+
+      <!-- z-mid: 半透明琥珀糖水玻璃器皿与定焦镜头轮廓，轻度叠压巨幅标题下缘 -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="amberGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.24"/>
+              <stop offset="50%" stop-color="#2a1e17" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#14100d" stop-opacity="0.96"/>
+            </linearGradient>
+            <radialGradient id="lensCoating" cx="45%" cy="38%" r="55%">
+              <stop offset="0%" stop-color="#4a6b65" stop-opacity="0.45"/>
+              <stop offset="55%" stop-color="#d98a3c" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#14110f" stop-opacity="0.92"/>
+            </radialGradient>
+          </defs>
+          <!-- 镜头/玻璃碗底座上升轮廓 -->
+          <path d="M680,1080 L725,650 Q960,575 1195,650 L1240,1080 Z" fill="url(#amberGlass)" stroke="#f0b36a" stroke-opacity="0.42" stroke-width="1.5"/>
+          <ellipse cx="960" cy="650" rx="235" ry="42" fill="url(#lensCoating)" stroke="#f0b36a" stroke-opacity="0.55" stroke-width="1.5"/>
+          <ellipse cx="960" cy="650" rx="175" ry="26" fill="none" stroke="#4a6b65" stroke-opacity="0.55" stroke-width="1.2"/>
+          <!-- 镜头刻度环 -->
+          <line x1="770" y1="735" x2="1150" y2="735" stroke="#f0b36a" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="6 10"/>
+          <text x="960" y="724" text-anchor="middle" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.65" letter-spacing="4">50mm · f/1.4 · TONGSEOI OPTICS</text>
+        </svg>
+      </div>
+
+      <!-- z-near: 近镜失焦木质满洲窗格与暖光灯笼边缘 -->
+      <div class="layer z-near" data-speed="2.4" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <filter id="s0Bokeh"><feGaussianBlur stdDeviation="3.5"/></filter>
+            <radialGradient id="lanternWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.82"/>
+              <stop offset="60%" stop-color="#b84339" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#14110f" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g filter="url(#s0Bokeh)">
+            <rect x="0" y="0" width="165" height="1080" fill="#0d0a08" fill-opacity="0.92"/>
+            <rect x="1755" y="0" width="165" height="1080" fill="#0d0a08" fill-opacity="0.92"/>
+            <line x1="165" y1="0" x2="165" y2="1080" stroke="#d98a3c" stroke-opacity="0.25" stroke-width="2"/>
+            <line x1="1755" y1="0" x2="1755" y2="1080" stroke="#d98a3c" stroke-opacity="0.25" stroke-width="2"/>
+            <circle cx="170" cy="210" r="95" fill="url(#lanternWarm)"/>
+            <circle cx="1750" cy="240" r="85" fill="url(#lanternWarm)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="cover-quote-pocket">
+        <p class="cover-quote">「把人从画面里抽走，背后依然应该是一个正常运作的世界。」</p>
+        <p class="cover-desc">一套面向 AI 生图的影像美学与叙事判断系统 · 甜而不腻，美得有来处</p>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue">
+        <span>向下滚动探索糖水机架构</span>
+        <div class="scroll-cue-line"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 1: 世界先于人存在（四套环境与构图协议）
+         ==================================================================== -->
+    <section class="scene" data-scene="1" aria-label="第 2 幕：世界先于人存在">
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="s1Night" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#171412"/>
+              <stop offset="58%" stop-color="#241c17"/>
+              <stop offset="100%" stop-color="#120f0d"/>
+            </linearGradient>
+            <linearGradient id="wetRoad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#d98a3c" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#14110f" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#s1Night)"/>
+          <!-- 雨后微湿路面反光 -->
+          <rect x="0" y="760" width="1920" height="320" fill="url(#wetRoad)"/>
+          <!-- 远景街灯暖光倒影 -->
+          <ellipse cx="1220" cy="860" rx="220" ry="22" fill="#f0b36a" opacity="0.18"/>
+          <ellipse cx="1560" cy="890" rx="180" ry="18" fill="#4a6b65" opacity="0.22"/>
+        </svg>
+      </div>
+
+      <!-- z-mid: 日常运转世界锚点（木质柜台、晾衣绳、公交站牌、发光招牌） -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <!-- 晾衣绳与微风轮廓 -->
+          <path d="M960,210 Q1380,295 1860,180" fill="none" stroke="#d6c8b8" stroke-opacity="0.35" stroke-width="1.5"/>
+          <polygon points="1180,248 1245,254 1238,340 1175,332" fill="#2c231d" stroke="#d6c8b8" stroke-opacity="0.2"/>
+          <polygon points="1310,255 1370,256 1365,335 1306,330" fill="#4a6b65" fill-opacity="0.45" stroke="#d6c8b8" stroke-opacity="0.22"/>
+          <!-- 真实文字载体：暖光糖水铺招牌 -->
+          <g transform="translate(1080, 390)">
+            <rect x="0" y="0" width="320" height="92" rx="6" fill="#2a1912" stroke="#f0b36a" stroke-opacity="0.7" stroke-width="1.5"/>
+            <text x="160" y="54" text-anchor="middle" fill="#f6efe6" font-family="Noto Serif SC, serif" font-size="30" letter-spacing="8">老街炖品 · 糖水</text>
+            <text x="160" y="78" text-anchor="middle" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="3">OPEN 14:00 - 01:00</text>
+          </g>
+          <!-- 公交站牌 -->
+          <g transform="translate(1520, 440)">
+            <rect x="34" y="0" width="6" height="360" fill="#4a403a"/>
+            <rect x="0" y="20" width="74" height="120" rx="4" fill="#1f2c2a" stroke="#f6efe6" stroke-opacity="0.45"/>
+            <text x="37" y="56" text-anchor="middle" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">BUS 18</text>
+            <line x1="14" y1="74" x2="60" y2="74" stroke="#f0b36a" stroke-opacity="0.6"/>
+            <line x1="14" y1="92" x2="54" y2="92" stroke="#d6c8b8" stroke-opacity="0.4"/>
+            <line x1="14" y1="108" x2="58" y2="108" stroke="#d6c8b8" stroke-opacity="0.4"/>
+          </g>
+          <!-- 木质柜台与暖光桌面 -->
+          <rect x="980" y="650" width="640" height="150" rx="4" fill="#221914" stroke="#d98a3c" stroke-opacity="0.32"/>
+          <rect x="1010" y="622" width="120" height="28" rx="3" fill="#3a2920"/>
+        </svg>
+      </div>
+
+      <!-- z-near: 弱前景暗色拱门边缘与咖啡馆磨砂玻璃隔断 -->
+      <div class="layer z-near" data-speed="2.4" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <path d="M1680,0 L1920,0 L1920,1080 L1760,1080 Q1710,540 1680,0 Z" fill="#0c0a08" fill-opacity="0.88"/>
+          <rect x="0" y="780" width="240" height="300" fill="#4a6b65" fill-opacity="0.14" stroke="#f6efe6" stroke-opacity="0.15"/>
+        </svg>
+      </div>
+
+      <div class="copy-scrim copy-scrim--left"></div>
+      <div class="copy-pocket copy-pocket--left">
+        <div class="scene-eyebrow">02 · 四套环境与构图协议</div>
+        <h2 class="scene-headline">世界不是为了拍照才开始运转</h2>
+        <p class="scene-body">
+          拒绝悬浮失重的真空糖水片。内置四套环境与构图协议：场景必须留有使用痕迹，世界锚点覆盖 8–14 个具名元素与 3 类以上运转系统（后景 ≥ 前景 + 中景），文字附着于真实载体，前景只做氛围不抢主体。
+        </p>
+        <div class="scene-meta-row">
+          <span>具名元素 <strong>8–14 个</strong></span>
+          <span>运转系统 <strong>≥ 3 类</strong></span>
+          <span>景深配比 <strong>后景 ≥ 前景+中景</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 2: 两阶段流水线（创意菜单 → 完整配方）
+         ==================================================================== -->
+    <section class="scene" data-scene="2" aria-label="第 3 幕：两阶段流水线">
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="safelight" cx="30%" cy="46%" r="58%">
+              <stop offset="0%" stop-color="#b84339" stop-opacity="0.34"/>
+              <stop offset="52%" stop-color="#2a1714" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#14110f"/>
+            </radialGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="#14110f"/>
+          <rect width="1920" height="1080" fill="url(#safelight)"/>
+          <!-- 暗房观片灯箱网格 -->
+          <g stroke="#f0b36a" stroke-opacity="0.09" stroke-width="1">
+            <line x1="160" y1="0" x2="160" y2="1080"/>
+            <line x1="420" y1="0" x2="420" y2="1080"/>
+            <line x1="680" y1="0" x2="680" y2="1080"/>
+            <line x1="940" y1="0" x2="940" y2="1080"/>
+            <line x1="0" y1="240" x2="1920" y2="240"/>
+            <line x1="0" y1="540" x2="1920" y2="540"/>
+            <line x1="0" y1="840" x2="1920" y2="840"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- z-mid: 胶片取景框与真实器材参数行 -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(160, 210)">
+            <!-- 阶段一：创意菜单卡片 -->
+            <rect x="0" y="0" width="360" height="220" rx="8" fill="#1c1613" fill-opacity="0.9" stroke="#f0b36a" stroke-opacity="0.45"/>
+            <text x="26" y="42" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">STAGE 01 · 创意菜单</text>
+            <text x="26" y="84" fill="#f6efe6" font-size="22" font-weight="600">25 条 / 批 · 50–80 字</text>
+            <text x="26" y="124" fill="#d6c8b8" font-size="14">对齐 7 大必选维度</text>
+            <text x="26" y="156" fill="#d6c8b8" font-size="13" opacity="0.72">光影 · 场景 · 穿搭 · 姿态 · 情绪 · 机位 · 叙事</text>
+
+            <!-- 箭头连接 -->
+            <line x1="180" y1="220" x2="180" y2="288" stroke="#f0b36a" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+            <!-- 阶段二：光学取景框与真实参数行 -->
+            <rect x="0" y="290" width="740" height="330" rx="10" fill="#181310" fill-opacity="0.92" stroke="#f6efe6" stroke-opacity="0.42" stroke-width="1.5"/>
+            <!-- 取景器四角标线 -->
+            <path d="M24,334 L24,314 L44,314 M696,314 L716,314 L716,334 M24,576 L24,596 L44,596 M696,596 L716,596 L716,576"
+                  fill="none" stroke="#f0b36a" stroke-width="2"/>
+            <circle cx="370" cy="445" r="46" fill="none" stroke="#b84339" stroke-opacity="0.6" stroke-width="1.2"/>
+            <line x1="350" y1="445" x2="390" y2="445" stroke="#b84339" stroke-opacity="0.7"/>
+            <line x1="370" y1="425" x2="370" y2="465" stroke="#b84339" stroke-opacity="0.7"/>
+
+            <text x="44" y="356" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">STAGE 02 · 完整配方 (20 条/批 · 900–1400 字)</text>
+            <text x="44" y="544" fill="#d6c8b8" font-size="14" opacity="0.85">纯可拍摄中文正文 · 彻底禁用 masterpiece / 8k 无效标签</text>
+            <rect x="34" y="564" width="672" height="36" rx="4" fill="#261d18"/>
+            <text x="370" y="587" text-anchor="middle" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">Leica SL2-S · 50mm f/1.4 · 1/250s · ISO 400 · 5200K</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- z-near: 暗房放大镜环与胶片齿孔边框 -->
+      <div class="layer z-near" data-speed="2.5" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <circle cx="140" cy="880" r="210" fill="none" stroke="#2d241e" stroke-width="26"/>
+          <circle cx="140" cy="880" r="196" fill="none" stroke="#f0b36a" stroke-opacity="0.24" stroke-width="1.5"/>
+          <!-- 右侧胶片齿孔 -->
+          <rect x="1840" y="0" width="80" height="1080" fill="#0d0a08"/>
+          <g fill="#261e1a">
+            <rect x="1862" y="80" width="32" height="44" rx="5"/>
+            <rect x="1862" y="190" width="32" height="44" rx="5"/>
+            <rect x="1862" y="300" width="32" height="44" rx="5"/>
+            <rect x="1862" y="410" width="32" height="44" rx="5"/>
+            <rect x="1862" y="520" width="32" height="44" rx="5"/>
+            <rect x="1862" y="630" width="32" height="44" rx="5"/>
+            <rect x="1862" y="740" width="32" height="44" rx="5"/>
+            <rect x="1862" y="850" width="32" height="44" rx="5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="copy-scrim copy-scrim--right"></div>
+      <div class="copy-pocket copy-pocket--right">
+        <div class="scene-eyebrow">03 · 两阶段流水线</div>
+        <h2 class="scene-headline">两阶段分离，拒绝盲盒抽卡</h2>
+        <p class="scene-body">
+          阶段一以 25 条/批输出 50–80 字创意菜单，对齐 7 大必选维度；阶段二以 20 条/批扩写为 900–1400 字（上限 2100 字）纯可拍摄中文正文与真实器材参数行。彻底禁用 masterpiece、8k 等无效质量标签。
+        </p>
+        <div class="scene-meta-row">
+          <span>阶段一 <strong>25条/批 · 7维度</strong></span>
+          <span>阶段二 <strong>900–1400字</strong></span>
+          <span>输出格式 <strong>支持 A / B / C</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 3: 克制的秩序与视觉代偿（美学判定引擎）
+         ==================================================================== -->
+    <section class="scene" data-scene="3" aria-label="第 4 幕：克制的秩序与视觉代偿">
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="galleryWall" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#221c18"/>
+              <stop offset="55%" stop-color="#171310"/>
+              <stop offset="100%" stop-color="#110e0c"/>
+            </linearGradient>
+            <linearGradient id="lightBeam" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#f0b36a" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#galleryWall)"/>
+          <!-- 斜向建筑光比光束 -->
+          <polygon points="880,0 1320,0 1920,760 1440,1080" fill="url(#lightBeam)"/>
+          <polygon points="1420,0 1660,0 1920,380 1920,620" fill="url(#lightBeam)" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <!-- z-mid: 几何光学棱镜 + 六维发色与单一主体焦点标尺图 -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(1050, 210)">
+            <!-- 主焦点同心标尺 -->
+            <circle cx="340" cy="320" r="240" fill="none" stroke="#f6efe6" stroke-opacity="0.16" stroke-width="1"/>
+            <circle cx="340" cy="320" r="165" fill="none" stroke="#f0b36a" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="8 6"/>
+            <polygon points="340,130 505,415 175,415" fill="#4a6b65" fill-opacity="0.14" stroke="#f0b36a" stroke-opacity="0.6" stroke-width="1.5"/>
+            <circle cx="340" cy="320" r="10" fill="#f0b36a"/>
+            <!-- 标注节点 -->
+            <text x="340" y="106" text-anchor="middle" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="13">SINGLE PRIMARY BODY-LINE</text>
+            <text x="530" y="425" fill="#d6c8b8" font-size="14">六维发色系统</text>
+            <text x="150" y="425" text-anchor="end" fill="#d6c8b8" font-size="14">视觉代偿翻译</text>
+            <!-- 四级门禁色标 -->
+            <g transform="translate(120, 520)">
+              <rect x="0" y="0" width="440" height="48" rx="24" fill="#14110f" fill-opacity="0.85" stroke="#f6efe6" stroke-opacity="0.18"/>
+              <circle cx="42" cy="24" r="6" fill="#4a89c8"/>
+              <text x="56" y="29" fill="#d6c8b8" font-size="13">方向守卫</text>
+              <circle cx="152" cy="24" r="6" fill="#b84339"/>
+              <text x="166" y="29" fill="#d6c8b8" font-size="13">绝对禁止</text>
+              <circle cx="262" cy="24" r="6" fill="#e0a84b"/>
+              <text x="276" y="29" fill="#d6c8b8" font-size="13">条件豁免</text>
+              <circle cx="368" cy="24" r="6" fill="#4a8a6f"/>
+              <text x="382" y="29" fill="#d6c8b8" font-size="13">优化</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- z-near: 百叶窗光条与近镜遮光罩剪影 -->
+      <div class="layer z-near" data-speed="2.5" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <g fill="#0c0a08" fill-opacity="0.82">
+            <polygon points="0,0 260,0 0,210"/>
+            <polygon points="1920,860 1640,1080 1920,1080"/>
+          </g>
+          <g stroke="#f0b36a" stroke-opacity="0.14" stroke-width="18">
+            <line x1="1580" y1="0" x2="1920" y2="180"/>
+            <line x1="1680" y1="0" x2="1920" y2="120"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="copy-scrim copy-scrim--left"></div>
+      <div class="copy-pocket copy-pocket--left">
+        <div class="scene-eyebrow">04 · 美学判定引擎</div>
+        <h2 class="scene-headline">一帧只成全一种焦点</h2>
+        <p class="scene-body">
+          五类身体线条严格互斥选一，靠服装设计自然呈现；六维发色系统与视觉代偿机制将所有抽象机位翻译为画面可见细节。内置四级禁令门禁（方向守卫 / 绝对禁止 / 有条件豁免 / 优化建议），守住明亮、健康的情绪边界。
+        </p>
+        <div class="scene-meta-row">
+          <span>焦点法则 <strong>五类线条严格互斥</strong></span>
+          <span>发色系统 <strong>6 维度控制</strong></span>
+          <span>门禁体系 <strong>4 级审校</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 4: 大，不等于重（151 万字符结构化参照库）
+         ==================================================================== -->
+    <section class="scene" data-scene="4" aria-label="第 5 幕：151 万字符结构化参照库">
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="atelierBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#261e18"/>
+              <stop offset="55%" stop-color="#1b1511"/>
+              <stop offset="100%" stop-color="#120e0c"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#atelierBg)"/>
+          <!-- 高挑半透明亚麻帘幕 -->
+          <g fill="#f6efe6" fill-opacity="0.035">
+            <rect x="120" y="0" width="140" height="1080"/>
+            <rect x="340" y="0" width="180" height="1080"/>
+            <rect x="610" y="0" width="110" height="1080"/>
+          </g>
+          <!-- 浮动光尘 -->
+          <circle cx="380" cy="260" r="2.2" fill="#f0b36a" opacity="0.5"/>
+          <circle cx="520" cy="410" r="1.6" fill="#f6efe6" opacity="0.4"/>
+          <circle cx="290" cy="640" r="2.5" fill="#f0b36a" opacity="0.35"/>
+          <circle cx="710" cy="310" r="1.8" fill="#f6efe6" opacity="0.45"/>
+        </svg>
+      </div>
+
+      <!-- z-mid: 五槽位穿搭语法卡片 + 参照库体量可视化 -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(150, 195)">
+            <!-- 五槽位语法栈 -->
+            <rect x="0" y="0" width="660" height="86" rx="10" fill="#1e1814" stroke="#f0b36a" stroke-opacity="0.5"/>
+            <text x="28" y="36" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="13">SLOT 01 / 05 · 五槽位穿搭语法</text>
+            <text x="28" y="66" fill="#f6efe6" font-size="18">主体 · 外套 · 鞋 · 附件 · 腿袜门禁（彩色最多一种）</text>
+
+            <rect x="28" y="114" width="660" height="165" rx="10" fill="#181310" stroke="#f6efe6" stroke-opacity="0.22"/>
+            <text x="56" y="158" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13">MAIN FILE · 主文件内置</text>
+            <text x="56" y="214" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="38" font-weight="500">185 穿搭  /  288 姿态</text>
+            <text x="56" y="252" fill="#d6c8b8" font-size="14" opacity="0.8">即插即用，覆盖绝大多数日常与艺术写实场景</text>
+
+            <rect x="56" y="308" width="660" height="190" rx="10" fill="#1a2220" fill-opacity="0.72" stroke="#4a6b65" stroke-width="1.5"/>
+            <text x="84" y="352" fill="#a6d4cb" font-family="JetBrains Mono, monospace" font-size="13">EXTERNAL REFERENCE · 按需翻阅（默认零上下文负担）</text>
+            <text x="84" y="410" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="40" font-weight="500">1,407 套 · 151 万字符</text>
+            <text x="84" y="454" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13">Tongseoi Machine.reference.outfits.md</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- z-near: 近镜黄铜量尺与裁缝剪刀轮廓 -->
+      <div class="layer z-near" data-speed="2.6" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <!-- 顶部黄铜量尺 -->
+          <rect x="0" y="36" width="520" height="28" fill="#3a291a" fill-opacity="0.85" stroke="#f0b36a" stroke-opacity="0.4"/>
+          <g stroke="#f0b36a" stroke-opacity="0.5" stroke-width="1.5">
+            <line x1="60" y1="36" x2="60" y2="52"/>
+            <line x1="120" y1="36" x2="120" y2="58"/>
+            <line x1="180" y1="36" x2="180" y2="52"/>
+            <line x1="240" y1="36" x2="240" y2="58"/>
+            <line x1="300" y1="36" x2="300" y2="52"/>
+            <line x1="360" y1="36" x2="360" y2="58"/>
+            <line x1="420" y1="36" x2="420" y2="52"/>
+          </g>
+          <!-- 右下角暗色遮挡 -->
+          <polygon points="1720,1080 1920,820 1920,1080" fill="#0d0a08" fill-opacity="0.88"/>
+        </svg>
+      </div>
+
+      <div class="copy-scrim copy-scrim--right"></div>
+      <div class="copy-pocket copy-pocket--right">
+        <div class="scene-eyebrow">05 · 大，不等于重</div>
+        <h2 class="scene-headline">1,407 套真实穿搭，按需翻阅</h2>
+        <p class="scene-body">
+          主文件内置 185 套真实穿搭组合与 288 组姿态库，彩色最多一种且腿袜默认门禁。独立附带 151 万字符参照库（Tongseoi Machine.reference.outfits.md），默认零上下文负担，仅在拓展边界时局部读取数行。
+        </p>
+        <div class="scene-meta-row">
+          <span>内置库 <strong>185穿搭 / 288姿态</strong></span>
+          <span>独立参照库 <strong>1,407套 / 151万字</strong></span>
+          <span>加载策略 <strong>按需局部读取</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SCENE 5: 零安装上手（Finale）
+         ==================================================================== -->
+    <section class="scene" data-scene="5" aria-label="第 6 幕：零安装上手">
+      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#171310"/>
+              <stop offset="52%" stop-color="#2c1e16"/>
+              <stop offset="76%" stop-color="#5c3620"/>
+              <stop offset="100%" stop-color="#14100d"/>
+            </linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#dawnSky)"/>
+          <!-- 晨曦琥珀水面反光 -->
+          <line x1="0" y1="740" x2="1920" y2="740" stroke="#f0b36a" stroke-opacity="0.35" stroke-width="1.5"/>
+          <ellipse cx="960" cy="790" rx="520" ry="38" fill="#f0b36a" opacity="0.16"/>
+          <ellipse cx="960" cy="860" rx="340" ry="20" fill="#d98a3c" opacity="0.12"/>
+        </svg>
+      </div>
+
+      <!-- z-mid: 底部居中旁轴相机与定焦镜头轮廓 -->
+      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <g transform="translate(680, 740)">
+            <rect x="0" y="60" width="560" height="240" rx="18" fill="#16120f" stroke="#f0b36a" stroke-opacity="0.45" stroke-width="1.5"/>
+            <rect x="44" y="34" width="110" height="26" rx="6" fill="#211b17" stroke="#f0b36a" stroke-opacity="0.35"/>
+            <rect x="430" y="38" width="76" height="22" rx="4" fill="#211b17" stroke="#f0b36a" stroke-opacity="0.35"/>
+            <circle cx="280" cy="180" r="96" fill="#110e0c" stroke="#f0b36a" stroke-opacity="0.6" stroke-width="2"/>
+            <circle cx="280" cy="180" r="68" fill="#1d2826" fill-opacity="0.65" stroke="#4a6b65" stroke-width="1.5"/>
+            <circle cx="280" cy="180" r="32" fill="#0c0a08"/>
+            <circle cx="262" cy="162" r="9" fill="#f0b36a" opacity="0.45"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- z-near: 近镜光圈叶片与折射玻璃边缘 -->
+      <div class="layer z-near" data-speed="2.4" data-plane="near">
+        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+          <polygon points="0,0 220,0 0,240" fill="#0d0a08" fill-opacity="0.86"/>
+          <polygon points="1920,0 1700,0 1920,240" fill="#0d0a08" fill-opacity="0.86"/>
+          <polygon points="0,1080 200,1080 0,880" fill="#0d0a08" fill-opacity="0.86"/>
+          <polygon points="1920,1080 1720,1080 1920,880" fill="#0d0a08" fill-opacity="0.86"/>
+        </svg>
+      </div>
+
+      <div class="copy-scrim copy-scrim--center"></div>
+      <div class="copy-pocket copy-pocket--center">
+        <div class="scene-eyebrow">06 · 零安装 · 开箱即用</div>
+        <h2 class="scene-headline">零安装，把审美判断编译进你的 AI</h2>
+        <p class="scene-body">
+          无需 API Key。将 Tongseoi Machine.md 作为 Skill 或 System Prompt 导入 Claude、ChatGPT、Gemini，即可为 Midjourney、Stable Diffusion、即梦、可灵、Nano Banana 输出稳定、有呼吸感的影像配方。
+        </p>
+        <div class="finale-actions">
+          <button type="button" class="pill-btn pill-btn--primary" data-open-dialog="specs-dialog">查看系统规格手册</button>
+          <button type="button" class="pill-btn" data-open-dialog="guide-dialog">首次使用指南</button>
+          <a class="pill-btn" href="https://github.com/Slevin-Wong/Tongseoi-Machine" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
+        </div>
+        <p class="license-note">MIT License · Slevin-Wong/Tongseoi-Machine · Take me. Remix me. Build on me. Ship me.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       原生 <dialog> 弹窗 1：系统规格与美学架构
+       ====================================================================== -->
+  <dialog class="spec-dialog" id="specs-dialog" aria-labelledby="specsDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h3 class="dialog-title" id="specsDialogTitle">系统规格与美学架构</h3>
+          <p class="dialog-sub">Tongseoi Machine v3.1 · 基于 README.md 与 Tongseoi Machine.md 实测数据</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="filter-tabs" id="specFilters" role="tablist" aria-label="按模块筛选">
+          <button type="button" class="filter-tab is-active" data-filter="all">全部模块</button>
+          <button type="button" class="filter-tab" data-filter="protocol">核心协议</button>
+          <button type="button" class="filter-tab" data-filter="pipeline">两阶段规格</button>
+          <button type="button" class="filter-tab" data-filter="library">美学库数据</button>
+          <button type="button" class="filter-tab" data-filter="boundary">适用边界</button>
+        </div>
+
+        <!-- 模块 1：两阶段流程对比 -->
+        <div class="spec-section" data-cat="pipeline">
+          <h4 class="spec-section-title">两阶段流程规格对比</h4>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>阶段</th>
+                  <th>单批产量</th>
+                  <th>字数规范</th>
+                  <th>核心要求与输出格式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>阶段一 · 创意菜单</td>
+                  <td>25 条 / 批</td>
+                  <td>50–80 字 / 条</td>
+                  <td>强制对齐 7 大必选维度，快速筛选方向，拒绝盲盒抽卡</td>
+                </tr>
+                <tr>
+                  <td>阶段二 · 完整配方</td>
+                  <td>20 条 / 批</td>
+                  <td>900–1400 字（上限 2100 字）</td>
+                  <td>纯可拍摄中文正文 + 真实器材参数行；支持格式 A / B / C；彻底禁用 masterpiece / 8k 等无效标签</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 模块 2：元素量自检预算 & 四级禁令系统 -->
+        <div class="spec-section" data-cat="protocol">
+          <h4 class="spec-section-title">元素量自检预算与四级禁令门禁</h4>
+          <div class="metrics-grid" style="margin-bottom: 1rem;">
+            <div class="metric-box">
+              <div class="metric-val">8–14 个</div>
+              <div class="metric-label">单帧具名环境元素预算</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">≥ 3 类</div>
+              <div class="metric-label">独立世界运转锚点系统</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">后景 ≥ 前+中</div>
+              <div class="metric-label">景深信息密度配比原则</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">单一 ≤ 4</div>
+              <div class="metric-label">单一系统元素上限防堆砌</div>
+            </div>
+          </div>
+          <div class="gate-list">
+            <div class="gate-item"><strong>🔵 方向守卫</strong>守住明亮、健康、有呼吸感的整体审美基调。</div>
+            <div class="gate-item"><strong>🔴 绝对禁止</strong>阻断无效质量词、悬浮真空背景与破坏叙事真实的要素。</div>
+            <div class="gate-item"><strong>🟡 有条件豁免</strong>特定题材下允许按条件解锁的边界表达。</div>
+            <div class="gate-item"><strong>🟢 优化建议</strong>通过视觉代偿将抽象机位翻译为画面可见细节。</div>
+          </div>
+        </div>
+
+        <!-- 模块 3：穿搭与姿态库数据 -->
+        <div class="spec-section" data-cat="library">
+          <h4 class="spec-section-title">穿搭与姿态参照库</h4>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-val">5 槽位语法</div>
+              <div class="metric-label">主体 / 外套 / 鞋 / 附件 / 腿袜门禁</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">185 套</div>
+              <div class="metric-label">主文件内置真实穿搭组合</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">288 组</div>
+              <div class="metric-label">主文件内置自然姿态库</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">1,407 套</div>
+              <div class="metric-label">独立参照库（151 万字符，按需读取）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 模块 4：适用边界 -->
+        <div class="spec-section" data-cat="boundary">
+          <h4 class="spec-section-title">不适合哪些使用场景？</h4>
+          <div class="gate-list">
+            <div class="gate-item"><strong>只想一句话盲抽</strong>如果你更喜欢输入 10 个词碰运气，糖水机的两阶段审校会显得过于严谨。</div>
+            <div class="gate-item"><strong>偏好极简轻量化</strong>本系统追求真实世界运转与可拍摄细节，不以极短提示词为目标。</div>
+            <div class="gate-item"><strong>「什么样都行」</strong>系统内置明确的美学判断与互斥约束，专为追求稳定质感的创作者设计。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ======================================================================
+       原生 <dialog> 弹窗 2：快速上手与指令示例
+       ====================================================================== -->
+  <dialog class="spec-dialog" id="guide-dialog" aria-labelledby="guideDialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h3 class="dialog-title" id="guideDialogTitle">快速上手与指令示例</h3>
+          <p class="dialog-sub">无需安装环境与 API Key，3 步完成首次创作</p>
+        </div>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">&times;</button>
+      </div>
+      <div class="dialog-body">
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">STEP 01</div>
+            <div class="step-title">导入主文件 Tongseoi Machine.md</div>
+            <div class="step-desc">将仓库中的 <code>Tongseoi Machine.md</code> 作为 Skill、Project 知识库或 System Prompt 导入 Claude、ChatGPT 或 Gemini。</div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 02</div>
+            <div class="step-title">先要一批「创意菜单」（阶段一）</div>
+            <div class="step-desc">直接发一句方向需求，系统会按 25 条/批输出 50–80 字的高密度创意菜单，点击下方按钮一键复制测试指令：</div>
+            <div class="prompt-starters">
+              <button type="button" class="copy-chip" data-copy="给我 25 个创意，主题是雨后老街糖水铺与骑楼傍晚">📋 复制：给我 25 个创意（骑楼傍晚）</button>
+              <button type="button" class="copy-chip" data-copy="给我 25 个创意，冬日暖阳咖啡馆与胶片日常质感">📋 复制：给我 25 个创意（冬日咖啡馆）</button>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">STEP 03</div>
+            <div class="step-title">选号扩写为「完整配方」（阶段二）</div>
+            <div class="step-desc">挑出喜欢的编号让系统展开为 900–1400 字纯可拍摄正文与器材参数行，直接投入 Midjourney、即梦、可灵或 Nano Banana：</div>
+            <div class="prompt-starters">
+              <button type="button" class="copy-chip" data-copy="执行 1-10 号">📋 复制：执行 1-10 号</button>
+              <button type="button" class="copy-chip" data-copy="用格式A输出 3、7、12 号，偏重自然光比与环境层次">📋 复制：用格式A输出 3、7、12 号</button>
+            </div>
+          </div>
+        </div>
+        <div class="ref-note">
+          <strong>关于独立参照库（Tongseoi Machine.reference.outfits.md）：</strong>
+          该文件包含 1,407 套穿搭与 151 万字符，<strong>默认无需导入</strong>，以保持对话零上下文负担；仅当你需要大幅拓展穿搭边界时，再由代理按需局部读取数行即可。
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 复制成功提示 Toast -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. 固定视口舞台 2.5D 视差引擎 (全行程无空白帧 + 反向指针视差)
+         ====================================================================== */
+      function initParallaxEngine() {
+        const scenes = Array.from(document.querySelectorAll('.scene'));
+        const header = document.getElementById('cornerHeader');
+        const scrollCue = document.getElementById('scrollCue');
+        const progressRail = document.getElementById('progressRail');
+        const railIndex = document.getElementById('railIndex');
+        const railFill = document.getElementById('railFill');
+        const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+        const totalScenes = scenes.length;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        let targetP = 0;
+        let currentP = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+        let smoothPointerX = 0;
+        let smoothPointerY = 0;
+
+        function clamp(val, min, max) {
+          return Math.max(min, Math.min(max, val));
+        }
+
+        function getMaxScroll() {
+          return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        }
+
+        function readScrollProgress() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          targetP = clamp(scrollTop / getMaxScroll(), 0, 1);
+        }
+
+        function scrollToScene(index) {
+          const clampedIdx = clamp(index, 0, totalScenes - 1);
+          const targetY = (clampedIdx / (totalScenes - 1)) * getMaxScroll();
+          window.scrollTo({
+            top: targetY,
+            behavior: reducedMotion ? 'auto' : 'smooth'
+          });
+        }
+
+        window.addEventListener('scroll', readScrollProgress, { passive: true });
+        window.addEventListener('resize', readScrollProgress, { passive: true });
+
+        // 桌面端鼠标指针视差
+        window.addEventListener('mousemove', (e) => {
+          if (reducedMotion) return;
+          pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+          pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        // 键盘导航：上下键 / 翻页键 / Home / End
+        window.addEventListener('keydown', (e) => {
+          if (document.querySelector('dialog[open]')) return;
+          const activeIdx = clamp(Math.round(targetP * (totalScenes - 1)), 0, totalScenes - 1);
+          if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+            e.preventDefault();
+            scrollToScene(activeIdx + 1);
+          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            e.preventDefault();
+            scrollToScene(activeIdx - 1);
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            scrollToScene(0);
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            scrollToScene(totalScenes - 1);
+          }
+        });
+
+        document.getElementById('scrollTopBtn').addEventListener('click', () => scrollToScene(0));
+        railDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            scrollToScene(Number(dot.getAttribute('data-scene-target')));
+          });
+        });
+
+        function renderFrame() {
+          const lerp = reducedMotion ? 1 : 0.11;
+          currentP += (targetP - currentP) * lerp;
+          smoothPointerX += (pointerX - smoothPointerX) * 0.08;
+          smoothPointerY += (pointerY - smoothPointerY) * 0.08;
+
+          // 顶栏显隐 (p = 0 严格隐藏，滚动 p > 0.03 后渐显)
+          const showHeader = currentP > 0.03;
+          if (showHeader) {
+            header.classList.add('is-visible');
+            header.removeAttribute('inert');
+            progressRail.classList.add('is-prominent');
+          } else {
+            header.classList.remove('is-visible');
+            header.setAttribute('inert', '');
+            progressRail.classList.remove('is-prominent');
+          }
+
+          if (scrollCue) {
+            scrollCue.style.opacity = clamp(1 - currentP * 24, 0, 1).toFixed(3);
+          }
+
+          const sceneFloat = currentP * (totalScenes - 1);
+          const activeIdx = clamp(Math.round(sceneFloat), 0, totalScenes - 1);
+          railIndex.textContent = String(activeIdx + 1).padStart(2, '0');
+          railFill.style.transform = `scaleY(${clamp(currentP, 0.04, 1).toFixed(4)})`;
+          railDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
+
+          // 6 幕无缝交叉淡入淡出：保证任意滚动位置均有完整画面承接
+          scenes.forEach((scene, idx) => {
+            const local = sceneFloat - idx;
+            const dist = Math.abs(local);
+            let opacity = 0;
+
+            if (dist <= 0.36) {
+              opacity = 1;
+            } else if (dist < 1) {
+              opacity = clamp(1 - (dist - 0.36) / 0.64, 0, 1);
+            }
+
+            scene.style.opacity = opacity.toFixed(4);
+            const isVisible = opacity > 0.01;
+            scene.style.visibility = isVisible ? 'visible' : 'hidden';
+            scene.classList.toggle('is-active', idx === activeIdx);
+
+            if (!isVisible || reducedMotion) return;
+
+            // 3 层独立景深视差 + z-near 与 z-scene 反向指针视差 + 光学虚化自动归零
+            const planes = scene.querySelectorAll('[data-speed]');
+            planes.forEach((el) => {
+              const speed = parseFloat(el.getAttribute('data-speed')) || 1;
+              const planeType = el.getAttribute('data-plane') || 'mid';
+              const dir = planeType === 'scene' ? 1 : -1;
+
+              const yScroll = -local * 62 * speed;
+              const xMouse = dir * smoothPointerX * 15 * speed;
+              const yMouse = dir * smoothPointerY * 10 * speed;
+              const scale = planeType === 'scene'
+                ? 1.01 + Math.abs(local) * 0.03
+                : 1 + Math.abs(local) * 0.016 * speed;
+
+              el.style.transform = `translate3d(${xMouse.toFixed(2)}px, ${(yScroll + yMouse).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+              // 过渡区微弱光学虚化，低于 0.15px 时强制重置为 none
+              const blurPx = planeType === 'near' ? dist * 2.2 : 0;
+              el.style.filter = blurPx < 0.15 ? 'none' : `blur(${blurPx.toFixed(2)}px)`;
+            });
+          });
+
+          requestAnimationFrame(renderFrame);
+        }
+
+        readScrollProgress();
+        currentP = targetP;
+        renderFrame();
+      }
+
+      /* ======================================================================
+         2. 原生 <dialog> 弹窗、规格筛选与一键复制指令
+         ====================================================================== */
+      function initDialogsAndCopy() {
+        document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const dialog = document.getElementById(btn.getAttribute('data-open-dialog'));
+            if (dialog && typeof dialog.showModal === 'function') {
+              dialog.showModal();
+            }
+          });
+        });
+
+        document.querySelectorAll('dialog.spec-dialog').forEach((dialog) => {
+          const closeBtn = dialog.querySelector('[data-close-dialog]');
+          if (closeBtn) {
+            closeBtn.addEventListener('click', () => dialog.close());
+          }
+          dialog.addEventListener('click', (e) => {
+            const rect = dialog.getBoundingClientRect();
+            const inside = (
+              e.clientX >= rect.left && e.clientX <= rect.right &&
+              e.clientY >= rect.top && e.clientY <= rect.bottom
+            );
+            if (!inside) dialog.close();
+          });
+        });
+
+        // 规格弹窗分类筛选
+        const filterBtns = Array.from(document.querySelectorAll('#specFilters .filter-tab'));
+        const sections = Array.from(document.querySelectorAll('#specs-dialog .spec-section'));
+        filterBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter');
+            filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+            sections.forEach((sec) => {
+              const cat = sec.getAttribute('data-cat');
+              sec.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+            });
+          });
+        });
+
+        // 一键复制测试指令 (兼容 iFrame 的 execCommand 方案)
+        const toast = document.getElementById('copyToast');
+        let toastTimer = null;
+
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('is-shown');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2000);
+        }
+
+        document.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const text = btn.getAttribute('data-copy');
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              showToast('已复制指令：' + text.slice(0, 18) + (text.length > 18 ? '…' : ''));
+            } catch (err) {
+              showToast('复制失败，请手动选中复制');
+            }
+            document.body.removeChild(textarea);
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        initParallaxEngine();
+        initDialogsAndCopy();
+      });
+    })();
+  </script>
+</body>
+</html>
