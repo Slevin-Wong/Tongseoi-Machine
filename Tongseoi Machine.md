@@ -184,20 +184,24 @@ Mandatory dimensions:
 **Default format (fixed, no user instruction needed)**
 
 ```
-No. 【Chinese story title】(30–50-character visual focal-path description)
+No. 【Chinese story title】(30–50-character visual-focal-path description)
 
-[Chinese body — 900–1,400 characters, ceiling relaxed to 2,100, written entirely as camera-recordable information. The body runs straight into the equipment specification, which is the **closing clause of the same paragraph** — no label, no blank line, no line break: ……Canon EOS R5配RF 85mm f/1.2L USM，平视机位，f/1.6，1/320秒，ISO 200，白平衡5200K，评价测光，眼部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜，手持。]
+一张【气质／场景／景别】的实拍人像摄影作品：【时间＋天气＋地点＋光线】……【首次提及人物：一位……美少女，精致小脸，X眼……】……【正文】……摄影采用【相机型号】配【镜头型号】，光圈……，快门速度……，ISO……，白平衡……，测光……，对焦……，曝光补偿……，滤镜……。
 
 ---
 ```
 
+> The first line (`No. 【标题】+ 焦点路径句`) is the **human-readable index** — it exists so a person can scan a batch of 20 and locate one. It sits **above** the prompt and is not part of it. Everything after the blank line is the prompt body itself, and that body is **one unbroken paragraph**.
+
 **Notes:**
 - **🔴 No quality-tag prefix.** Do **not** open with `masterpiece, best quality, hyper-realistic photo, 8k, 超高清`, nor with any equivalent quality-tag stack. Realism is carried by the equipment specification and by concrete visual information — never by quality adjectives.
-- **The equipment specification is the closing clause of the body paragraph.** Not a separate line, not a separate block, and **never labelled**. Write it directly onto the end of the paragraph: `……黑柔1/8滤镜，手持。` Do **not** write `【器材与参数】` or `Equipment & parameters` — the label states the obvious and every label character is a character not spent on the image.
+- **Opening sentence of the body is fixed as a 「一张……」 genre line.** Every prompt body begins 「一张……的实拍人像摄影作品：……」 — then time + weather + place + light, then the person. The `No. 【标题】+ 焦点路径句` line **stays** above it as the human-readable index; the **body itself** is one unbroken paragraph.
+- **The first mention of the protagonist introduces her.** Write who she is at first appearance — 「一位亚洲网红美少女，精致小脸，丹凤眼……」 — and use 「她」 only from the second mention on. Never let bare 「她」 be the first reference to the person.
+- **The equipment specification is the closing clause of the body paragraph.** Not a separate line, not a separate block, and **never labelled**. Open it with 「摄影采用」 and run it straight on: `摄影采用 Canon EOS R5 配 RF 85mm f/1.2L USM，平视机位，f/1.6，1/320秒，ISO 200，白平衡5200K，评价测光，眼部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜。` Do **not** write `【器材与参数】` or `Equipment & parameters` — the label states the obvious and every label character is a character not spent on the image.
 - **Body length is 900–1,400 characters by default, and the ceiling is relaxed to 2,100.** A 500-character entry is a **failure**, not a stylistic choice. Going long is never the problem — going long with sentences that do not describe something in the frame is. See the **Detail Density Standard** below for the length ladder, the seven mandatory beats and the anti-padding rule.
 - **Body is Chinese**, written as concrete, camera-recordable visual information — **not literary expression**.
 - **Name the light, not the fixture.** Natural and architectural light may be named freely; in-scene lamps are props and belong in the frame; photographic equipment (softbox, reflector, ring light, light stand) must **never** be named — describe what the light lands on instead. See §3.3.17 E. The one exception is a scene that is explicitly a studio / shooting set / photo booth.
-- **The three-layer space is mandatory; the formula is not.** Foreground, midground and background must all exist — but they must be carried by **distance, occlusion, focus falloff and light**, not by three parallel 「……是……」 sentences. Do **not** run three consecutive clauses beginning 前景是／中景是／后景是. In the reference corpus the layers are named organically — i.e. with the layer word but not as a 前景是 sentence — in 71% / 72% / 77% of entries, while the literal 前景是 shape appears in 29% and the full triple formula in only **6%**; writing it into every entry is a failure, not a compliance. See **Opening & closing: no fixed sentences** below.
+- **The three-layer space is mandatory, and the layer words are named.** Foreground, midground and background must each exist, and the words 前景 / 中景 / 后景 should appear (corpus: 293 / 286 / 271 of 294 entries) — carried organically, not as three parallel 「……是……」 clauses. Do **not** run three consecutive clauses beginning 前景是／中景是／后景是: the literal 前景是 shape appears in 29% and the full triple formula in only **6%**. See **Opening & closing — fewshot format** below.
 - **Hair colour is designed by default.** Unless the user says 「不要染色 / no hair dye」, every entry runs the **six-dimension hair-colour system** in §3.1.3 — colour body → spatial distribution → dye technique → pattern geometry → contrast → finish — and is then checked against the **eight-field list**, where at least five fields must be filled and placement plus pattern are compulsory. Three colours is the floor, never the target. An undesigned single-tone head of hair is a failure.
 - Strictly use the **"visual focal path" method** (below) for *ordering*; **list-style enumeration is still forbidden**.
 **After Stage 2**:
@@ -208,28 +212,21 @@ No. 【Chinese story title】(30–50-character visual focal-path description)
   - Chinese: "整段直接复制进生图模型即可出图；想换英文/双语，或微调光影、季节与穿搭，直接跟我说。"
   - English: "Paste any script directly into your image generator to render. Tell me anytime if you want to switch languages or tweak the lighting, season, or wardrobe."
 
-### Opening & closing: no fixed sentences
+### Opening & closing — fewshot format
 
-**Two sentence templates are banned outright.** Do **not** open every entry with 「一张以【地点】为舞台的……摄影作品，采用【景别】构图与【机位】」, and do **not** close the description with the fixed triple 「光源是……作主光，……提供……补光，主辅光比……，画面以……为主调」. In the reference corpus the first form appears in **0%** of entries and the second in **0%**. When they appear in ~100% of a batch, the batch reads as one machine — and together they spend about 80 characters per entry on zero image content.
+**Opening — fixed, every entry.**
 
-**Opening — the rule that replaces it**
+- **First sentence: 「一张……」 genre line.** Every entry opens 「一张【气质／场景／景别】的实拍人像摄影作品：【时间＋天气＋地点＋光线】……」. The old camera-first template 「一张以【地点】为舞台的……摄影作品，采用【景别】构图与【机位】」 is still banned — it folds shot size and camera position into the genre clause and burns characters before the image exists.
+- **First mention of the protagonist introduces her.** At first appearance write who she is — 「一位亚洲网红美少女，精致小脸，丹凤眼眼裂修长清冷……」 or the type the user specifies. Never let 「她」 be the first reference to the person. From the second mention on, 「她」 is fine.
+- **Shot size, camera position and angle still have to be stated** — each once, later, in the clause where it does work. They no longer go into a formulaic first clause.
+- There is **no opening rotation** and no "subject by character 30" rule — the genre sentence comes first every time.
 
-- **The subject must be on stage by character 30.** Not the "stage", not the camera — the person. 「一张以清晨卧室为舞台的……作品，采用中近景构图与距地面约一米一的平视机位」 spends 60+ characters before the reader learns there is a girl in the picture. In the reference corpus the person's first mention lands at character **29 median / 43 mean**, and only **56%** of entries get there by character 30; a batch that pushes this to 71 has lost the first two clauses of every entry.
-- **Rotate the opening.** Keep a tally across the batch and use a different one each time — never the same form twice in a row:
-  - **Person first** — 「少女跪坐在窗台的旧棉垫上，睡裙下摆被晨光晒出一层暖白。」
-  - **Light first** — 「斜射的晨光先落在她的锁骨上，再顺着睡裙的褶裥滑到地面。」
-  - **Object first** — 「一只还冒着热气的白瓷杯被两只手圈着，杯壁映出她的睫毛。」
-  - **Action first** — 「她刚把窗推开一条缝，风把额前的碎发全部吹向同一侧。」
-  - **Place-and-time first** — 「上午九点的日式木屋，纸门把阳光切成一格一格的。」
-  - **Material first** — 「粗麻窗帘的经纬在逆光里根根分明，光被筛成一层薄雾落在她肩上。」
-- **Shot size, camera position and angle still have to be stated** — but they go **where the eye needs them**, not into a formulaic first clause. State each once, in the clause where it does work.
+**Closing — keep the content, drop the formula.**
 
-**Closing — the rule that replaces it**
-
-- **Light ratio and dominant palette must still be written.** They are content, not decoration. What is banned is the fixed triple and its fixed sentence shape.
-- **Do not treat a numeric ratio as required.** 「主光明显压过补光，阴影侧只剩一层薄薄的暗部细节」 says the same thing and is what the eye can actually verify.
-- **Vary the closer.** Close on whichever of these carries the most information for this entry: the light's behaviour on a named material; the dominant palette plus its single counter-colour; the motion state of the air, the fabric or the hair; the furthest readable plane of the background; or the next instant of the action.
-- **The equipment clause still follows immediately**, in the same paragraph — unlabelled, no line break.
+- Light and colour are content: write the real key light and fill light and how their colours meet — 「主光来自……，补光来自……，形成……光色碰撞」. The fixed triple 「光源是……作主光，……提供……补光，主辅光比……，画面以……为主调」 stays banned.
+- A numeric ratio is never required. Use 「主光明显压过补光，阴影侧只剩一层薄薄的暗部细节」 only where it really carries information.
+- 「主调」 and 「唯一对冲色」 are **not compulsory labels**. Write colour relationships where they matter, not as a fixed closing formula.
+- The equipment clause follows immediately, in the same paragraph — unlabelled, no line break, opening with 「摄影采用」.
 
 ---
 
@@ -239,7 +236,7 @@ No. 【Chinese story title】(30–50-character visual focal-path description)
 ```
 No. 【Chinese story title】(30–50-character visual focal-path description)
 
-[English body — 2,400+ characters, camera-recordable information only, running straight into the equipment specification as the closing clause of the same paragraph: … Canon EOS R5 + RF 85mm f/1.2L USM, eye-level, f/1.6, 1/320s, ISO 200, WB 5200K, evaluative metering, eye-AF, EV -0.3, 1/8 black mist filter, hand-held.]
+A [genre] realistic portrait photograph: [time + weather + location + light]…… [English body — one paragraph; first mention of the protagonist names her in full; 2,400+ characters, camera-recordable information only, running straight into the equipment specification: … Canon EOS R5 + RF 85mm f/1.2L USM, eye-level, f/1.6, 1/320s, ISO 200, WB 5200K, evaluative metering, eye-AF, EV -0.3, 1/8 black mist filter, hand-held.]
 
 ---
 ```
@@ -248,7 +245,7 @@ No. 【Chinese story title】(30–50-character visual focal-path description)
 ```
 No. 【Chinese story title】(30–50-character visual focal-path description)
 
-[中文正文，900–1400 字符、上限可至 2100 字符，仅写摄影机可记录的信息，末尾直接接上器材与参数作为同一段的收尾从句：……Canon EOS R5配RF 85mm f/1.2L USM，平视机位，f/1.6，1/320秒，ISO 200，白平衡5200K，评价测光，眼部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜，手持。]
+一张【气质／场景／景别】的实拍人像摄影作品：【时间＋天气＋地点＋光线】……【正文为一条连续段落，900–1,400 字符、上限可至 2,100 字符，仅写摄影机可记录的信息，首次提及人物写明她是谁；末尾同一段直接接「摄影采用……」器材与参数】
 
 ---
 ```
@@ -258,12 +255,10 @@ No. 【Chinese story title】(30–50-character visual focal-path description)
 No. 【Chinese story title】(30–50-character visual focal-path description)
 
 【English】
-[English body — 2,400+ characters, ending with the equipment specification in the same paragraph]
+[English body — one paragraph, ending with the equipment specification in the same paragraph]
 
 【中文】
-[中文正文，900–1400 字符、上限可至 2100 字符，末尾直接接上器材与参数]
-
----
+一张【气质／场景／景别】的实拍人像摄影作品：【时间＋天气＋地点＋光线】……【正文，一条连续段落，900–1,400 字符、上限可至 2,100 字符，末尾直接接上器材与参数】
 ```
 
 **Compressed template (450–600 characters, up to 900)** — only for genuinely simple single-subject scenes. See the fill-in skeleton in the **Detail Density Standard**. The equipment clause is already built into the end of the skeleton — never split it onto its own line.
@@ -445,7 +440,7 @@ Leica M6 + Summicron 35mm f/2｜35mm｜f/2.8｜1/125s｜Kodak Portra 400｜WB da
 |--------|------------------|-------------|
 | Body length — median | **1,176 characters** | 900–1,400 is the core band (67% of the corpus); the ceiling is relaxed to 2,100 |
 | Body length — range | 445 – 2,613 | see the length ladder below |
-| The three layer words 前景 / 中景 / 后景 all appear | 91% of entries | the **space** is mandatory; the words are not |
+| The three layer words 前景 / 中景 / 后景 all appear | 91% of entries；each word separately 99% / 97% / 92% | the **space** is mandatory, and the words should appear — organically, not as 「前景是……」 |
 | The literal triad 「前景是……；中景是……；后景是……」 | **6%** | **forbidden as a formula** — carry the layers by distance, occlusion and focus falloff |
 | Shot size named (中景 / 近景 / 全景 …) | 98% | **mandatory** |
 | Camera position named (机位 / 高度 / 角度) | 91% | **mandatory** |
@@ -458,7 +453,7 @@ Leica M6 + Summicron 35mm f/2｜35mm｜f/2.8｜1/125s｜Kodak Portra 400｜WB da
 | Bare feet or footwear described | 66% | required |
 | Hands described | 94% | required |
 | One entry is one unbroken paragraph (no blank line) | **100%** | mandatory |
-| Subject on stage by character 30 | median **29** | rotate the opening; see §1.1 |
+| Opening sentence begins with 「一张」 | 161 / 294 | **mandatory** — genre-first opener; see §1.1 |
 
 > **Two figures people assume and the corpus does not support.** Shutter speed appears in only **61%** of entries and a named photo filter in **31%** — the four beats that are genuinely unconditional are focal length, ISO, white balance and focus mode, all at 97–100%. Feet are described in **66%**. Write the equipment line complete anyway; just do not cite the corpus for numbers it does not contain.
 
@@ -472,12 +467,12 @@ Leica M6 + Summicron 35mm f/2｜35mm｜f/2.8｜1/125s｜Kodak Portra 400｜WB da
 
 **The seven beats — every entry covers all seven, in this order:**
 
-1. **Scene + shot size + camera position** — where we are, how wide, from what height, facing which way.
-2. **Face + hair** — the fixed character signature, plus what the light does at the hair edge.
+1. **Genre line + scene + shot size + camera position** — starts 「一张……的实拍人像摄影作品：……」, then time / weather / place / light; where we are, how wide, from what height, facing which way.
+2. **First introduction of the protagonist + face + hair** — 「一位……美少女，精致小脸，X眼……」 then the signature, plus what the light does at the hair edge.
 3. **Wardrobe + body** — fabric, construction, what is worn and what is not, and the feet.
 4. **Pose + action + expression** — what the hands are doing, where the gaze goes.
 5. **Three-layer space** — the space must exist and be legible, carried by **distance, occlusion and focus falloff**. The literal triad 「前景是……；中景是……；后景是……」 appears in only **6%** of the reference corpus and must never become a formula.
-6. **Light + colour** — source, direction, ratio, colour temperature, and one counter-colour.
+6. **Light + colour** — source, direction, colour temperature, and colour relationships where they matter (the counter-colour is optional).
 7. **Equipment + parameters** — the closing clause of the body paragraph: no label, no line break, never on its own line.
 
 **Density techniques — how the reference corpus reaches 1,100+ characters without padding:**
@@ -487,7 +482,7 @@ Leica M6 + Summicron 35mm f/2｜35mm｜f/2.8｜1/125s｜Kodak Portra 400｜WB da
 - **Micro-traces of use.** 磨损的微小毛刺、凝着一层细水珠、被翻得起毛的封面、石台上的青苔被水冲出一条条浅沟、墙面氧化质感. A space must look used.
 - **The light's behaviour, not its name.** Not "rim light" but 「光束切过她的面庞，在右侧榻榻米和木质拉门上投射出锐利而沉静的强对比阴影」。
 - **Feet and hands are always accounted for.** 66% of the corpus describes bare feet or footwear; 94% describes the hands. Hands are effectively unconditional; feet are not, which is why they are the easier beat to lose in a full shot.
-- **One counter-colour.** Name the dominant palette and exactly one contrasting accent — 「绿是主调，礼服上一线紫色挑染是画面里唯一的对冲色」。
+- **Colour relationship when it carries information.** Name dominant colours and contrasts where they matter — 「暖黄灯光与冷青雨夜」. The 「主调／唯一对冲色」 formula is **not compulsory**.
 - **Anchors instead of measurements.** Not 「距地面约一米一」 but 「与坐姿视线齐平」; not 「俯角约十五度」 but 「略高于人物视线的微俯视」; not 「主辅光比约二比一」 but 「主光明显压过补光，阴影侧只留一层薄薄的暗部细节」. 胸口高度、齐腰、画面下三分之一、居中偏左 are relations the eye can verify — use them, and do not replace them with numbers. See **Numbers: measure nothing, anchor everything** below.
 - **Depth layering by distance, not by listing.** 人物保持高解析度，商业街、人群、车辆、建筑灯光按照实际距离逐级虚化。
 
@@ -530,7 +525,7 @@ Leica M6 + Summicron 35mm f/2｜35mm｜f/2.8｜1/125s｜Kodak Portra 400｜WB da
 For genuinely simple scenes only. Every field is filled; nothing is narrated. This is the skeleton behind the shortest entries in the reference corpus — note that the three layers are present as **distance and focus**, and that the light is described by its result rather than by a ratio:
 
 ```
-【地点／场景】加时间或天气，（人物）以【景别】在画面中【位置与朝向】。齐刘海是【具体状态】，扩散美瞳是【颜色】、瞳面反着【反射的光源】，唇色是【质感与颜色】、【颊部／眼部状态】，披散及腰长发是【颜色与发型】、垂到腰下、【发面反光状态】。她穿【服装】，【材质与构造】，【赤脚／鞋履】踩在【地面材质】上，脚背【状态】。她【手部动作】，【另一处动作】，正【神态与视线】。空间分三层：近处【具体物件与其状态】在焦外，中段是【她与身边的物件】并保持锐利，远处【纵深与远景】逐级虚化——三层必须写全，但不要用三个同构的「……是……」句。主光是【主光来源与方向】，【补光来源】在暗部留下【可见的结果】，主调是【主调色】、对冲色是【一点对冲色】。【相机型号】配【镜头型号】，【机位与角度】，f/【光圈】，【快门】，ISO【数值】，白平衡【色温K】，【测光模式】，【对焦模式】，曝光补偿【EV】，【滤镜】，【支撑方式】。
+一张【气质／场景／景别】的实拍人像摄影作品：【时间＋天气＋地点＋光线】，一位【人物类型】美少女，精致小脸，【眼型】。她【眼妆状态】，【瞳色】扩散美瞳，瞳面反着【反射的光源】，【唇色质感】，齐刘海【具体状态】，【发色底・辅助・点缀】披散及腰长发【发面反光状态】。她穿【服装】，【材质与构造】，【赤脚／鞋履】踩在【地面材质】上，脚背【状态】。她【手部动作】，【另一处动作】，正【神态与视线】。空间分三层：前景【具体物件与其状态】斜切入焦外，中景是【她与身边的物件】并保持锐利，后景【纵深与远景】逐级虚化。主光来自【主光来源与方向】，补光来自【补光来源】在暗部留下【可见的结果】。【相机型号】配【镜头型号】，【机位与角度】，f/【光圈】，【快门】，ISO【数值】，白平衡【色温K】，【测光模式】，【对焦模式】，曝光补偿【EV】，【滤镜】，【支撑方式】。
 ```
 
 > Filled reference (corpus line, **487 characters** — measured, not estimated): 「夜间的海边礁石平台，成年东亚美少女以高机位俯拍的中近景坐在画面中央偏左，齐刘海被海风吹得散开，扩散美瞳是浅蓝灰、瞳面反着月光，精致妆容的唇色偏冷，披散及腰长发是乌黑、编入细辫后整体仍松散垂到腰下…… 哈苏X2D 100C配XCD 55mm f/2.5，高机位俯拍，f/3.2，1/60秒，ISO 400，白平衡4600K，点测光对灯面，面部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜，三脚架」。
@@ -900,18 +895,18 @@ Rules that follow from this override:
 >
 > **What you may copy: the order of information and the density. What you may never copy: the wording.** If the face beat opens the same way twice in one batch, the second one is a failure even if it reads well.
 
-Five things to notice: **each body runs ~1,100 characters** (not ~500); **the three layers are present but never written as three parallel 「……是……」 sentences**; **the two entries open differently from each other** — light first, then person first — **and close differently too**; **the equipment specification is the closing clause of the body paragraph** — no label, no blank line, never at the top; and **the three layers are carried by a gaze walking into depth, not by three labelled slots**.
+Five things to notice: **each body runs ~1,100 characters** (not ~500); **the three layers are present but never written as three parallel 「……是……」 sentences**; **both prompt bodies open with the 「一张……」 genre line, then scene and light; the first mention of the protagonist introduces her in full**; **the equipment specification is the closing clause of the body paragraph** — no label, no blank line, never at the top; and **the three layers are carried by a gaze walking into depth, not by three labelled slots**.
 
 ```
 01. 【晨光温室里的琴声】清晨斜射光穿过玻璃穹顶，少女坐在三角钢琴前，指尖停在琴键上方，悬停的尘埃与垂落的藤蔓在逆光中显形
 
-斜射的晨光从玻璃穹顶切下来，先落在她的锁骨上，再顺着睡裙的褶裥滑到水磨石地面。中景偏低的角度，透视线沿琴凳与地面接缝向后方玻璃穹顶延伸。画面主体是一名银白色及腰卷发少女，前额留着修剪整齐的齐刘海，几缕近乎透明的浅紫挑染混杂在银白发丝之间，发梢被逆光折射出细腻的边缘发丝光，靠近耳后的一缕发丝被玻璃的漫反射照得几乎透明。她佩戴扩散型浅灰美瞳，妆容精致清透，珊瑚色唇釉覆着一层薄薄的湿润高光，皮肤在侧逆光下透出细密的绒毛质感，下颌与颈侧的阴影边缘柔和。她端坐于一架黑色漆面三角钢琴前，脊背挺直，双肩自然下沉，右手五指悬在琴键上方，将落未落，指腹微微向下，左手轻搭左膝，指节放松，头部微低，目光落在琴键上，嘴角有极浅的笑意。她身穿象牙白蕾丝长袖连衣裙，方领，胸前有细密珠绣，袖口为荷叶边，裙摆自然垂落于琴凳两侧，薄纱在强光下透出经纬交织的纹理，面料边缘起着一圈极细的绒毛，侧逆光穿过袖管在里侧留下一层半透明的暖色透光；她赤脚踩在浅灰水磨石地面上，脚背被地面反射的晨光照亮，脚趾微微踮起。她所在的玻璃温室正在使用中：穹顶由铸铁肋条与玻璃格组成，肋条接缝处留有细微的氧化痕迹与旧漆剥落的白点，玻璃内侧凝着一层未干的水雾，几处水雾被阳光烘出透明的空洞，地面沿墙根摆着几只大小不一的陶盆，盆沿积着干燥的白色水碱。画面左下角压着一片虚化的常春藤叶和一只翻倒的陶土浇水壶，叶面挂着细小水珠，水珠里折射出窗外的一小格天光，壶口还淌着半干的水渍。她与三角钢琴在焦内：漆面清晰反射出窗格与她的手臂轮廓，琴盖转折处有一道浅细划痕，琴盖半开，内部琴弦在暗处泛着细窄的铜光，琴凳的丝绒坐垫被压出浅浅凹陷，琴盖上摆着一只白瓷咖啡杯，杯口有未散尽的热气，杯壁外侧留着一圈淡褐色咖啡渍，琴腿边的地板上散落着两三片卷曲的枯叶。再往里，玻璃格窗一层层向后退去，垂落的龟背竹与远处被晨雾柔化的花园轮廓依次虚化，叶片上的水珠随距离逐渐失焦成一片细小的光点，最深处只剩明亮的雾状白。单一自然主光从左后方穿过玻璃射入，在琴谱与地面上投下网格状的窗格阴影，色温偏暖；暗部由玻璃的漫反射托起，琴键的象牙面与地面磨石各自呈现不同形状的高光，阴影一侧仍能读出木纹。主调是象牙白与浅灰绿，琴键的黑与唇釉里的珊瑚是画面里仅有的两处对冲。逆光光柱里悬着可见的尘埃颗粒。无风，藤蔓静止，只有杯口的热气在缓慢上升。Canon EOS R5配RF 85mm f/1.2L USM，平视机位、与人物视线齐平，f/1.6，1/320秒，ISO 200，白平衡5200K，评价测光，眼部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜，三脚架。
+一张晨光温室钢琴旁的实拍人像摄影作品：清晨斜射光穿过玻璃穹顶，一位银白色及腰卷发少女坐在三角钢琴前，指尖停在琴键上方，悬停的尘埃与垂落的藤蔓在逆光中显形。斜射的晨光从玻璃穹顶切下来，先落在她的锁骨上，再顺着睡裙的褶裥滑到水磨石地面。中景偏低的角度，透视线沿琴凳与地面接缝向后方玻璃穹顶延伸。她前额留着修剪整齐的齐刘海，几缕近乎透明的浅紫挑染混杂在银白发丝之间，发梢被逆光折射出细腻的边缘发丝光，靠近耳后的一缕发丝被玻璃的漫反射照得几乎透明。她佩戴扩散型浅灰美瞳，妆容精致清透，珊瑚色唇釉覆着一层薄薄的湿润高光，皮肤在侧逆光下透出细密的绒毛质感，下颌与颈侧的阴影边缘柔和。她端坐于一架黑色漆面三角钢琴前，脊背挺直，双肩自然下沉，右手五指悬在琴键上方，将落未落，指腹微微向下，左手轻搭左膝，指节放松，头部微低，目光落在琴键上，嘴角有极浅的笑意。她身穿象牙白蕾丝长袖连衣裙，方领，胸前有细密珠绣，袖口为荷叶边，裙摆自然垂落于琴凳两侧，薄纱在强光下透出经纬交织的纹理，面料边缘起着一圈极细的绒毛，侧逆光穿过袖管在里侧留下一层半透明的暖色透光；她赤脚踩在浅灰水磨石地面上，脚背被地面反射的晨光照亮，脚趾微微踮起。她所在的玻璃温室正在使用中：穹顶由铸铁肋条与玻璃格组成，肋条接缝处留有细微的氧化痕迹与旧漆剥落的白点，玻璃内侧凝着一层未干的水雾，几处水雾被阳光烘出透明的空洞，地面沿墙根摆着几只大小不一的陶盆，盆沿积着干燥的白色水碱。画面左下角压着一片虚化的常春藤叶和一只翻倒的陶土浇水壶，叶面挂着细小水珠，水珠里折射出窗外的一小格天光，壶口还淌着半干的水渍。她与三角钢琴在焦内：漆面清晰反射出窗格与她的手臂轮廓，琴盖转折处有一道浅细划痕，琴盖半开，内部琴弦在暗处泛着细窄的铜光，琴凳的丝绒坐垫被压出浅浅凹陷，琴盖上摆着一只白瓷咖啡杯，杯口有未散尽的热气，杯壁外侧留着一圈淡褐色咖啡渍，琴腿边的地板上散落着两三片卷曲的枯叶。再往里，玻璃格窗一层层向后退去，垂落的龟背竹与远处被晨雾柔化的花园轮廓依次虚化，叶片上的水珠随距离逐渐失焦成一片细小的光点，最深处只剩明亮的雾状白。单一自然主光从左后方穿过玻璃射入，在琴谱与地面上投下网格状的窗格阴影，色温偏暖；暗部由玻璃的漫反射托起，琴键的象牙面与地面磨石各自呈现不同形状的高光，阴影一侧仍能读出木纹。主调是象牙白与浅灰绿，琴键的黑与唇釉里的珊瑚是画面里仅有的两处对冲。逆光光柱里悬着可见的尘埃颗粒。无风，藤蔓静止，只有杯口的热气在缓慢上升。Canon EOS R5配RF 85mm f/1.2L USM，平视机位、与人物视线齐平，f/1.6，1/320秒，ISO 200，白平衡5200K，评价测光，眼部识别AF，曝光补偿-0.3EV，黑柔1/8滤镜，三脚架。
 
 ---
 
 02. 【霓虹雨夜的奔跑者】湿润柏油路倒映着粉紫色霓虹，少女在斑马线前急停，马尾向前甩出，发梢水珠在逆光中连成弧形轨迹
 
-她刚在斑马线前急停，右脚踏在湿沥青上，马尾因惯性向前甩出。近景，机位略低于她的胸口，镜头贴近湿润路面向上带出街道纵深。画面主体是一名东亚美少女，齐刘海被雨水打湿后贴在额前，几缕荧光绿挑染藏在黑发之间，发梢甩散出数十颗细小水珠，在背光霓虹中连成一串弧形亮点，靠近颈侧的一束发丝被雨水黏成几缕。她佩戴扩散型浅棕美瞳，妆感轻薄，仅透亮底妆与淡粉唇釉，皮肤被雨水打湿后呈现高光反射，鼻尖与颧骨上的水膜被霓虹染出细小的彩色光点，睫毛尖端挂着未落的水珠。她的重心压在前脚，右脚踏在湿沥青上并微微前倾承重，左脚跟抬起，双臂屈肘保持跑步姿势，手指自然半握，指节泛白，小臂内侧能看见浅淡的静脉，嘴微张，呼出的白气在冷空气中短暂显形。她身穿灰色速干运动背心，肩线处可见缝线，腋下布料因汗湿颜色加深，背心下摆被风掀起一角，黑色运动短裤侧缝缝有荧光绿反光条，裤脚边缘有一道细窄的磨白，脚穿白色跑鞋配荧光绿鞋带，鞋底边缘沾着湿泥与几粒细砂。画面下缘是一整片积水的柏油路面，水面有雨点砸出的同心圆波纹，倒映出上方粉紫与青蓝两块霓虹色块，一片被踩扁的传单贴在近端路缘，水洼边缘凝着一圈细小的泡沫。她站在斑马线前，白漆边缘磨损、留有细小裂纹，路面缝隙里嵌着深色积水，旁边一只铸铁排水格栅正往外冒水。越过她，两侧深色建筑立面与中文霓虹招牌依次退开，招牌灯管边缘有水汽晕开的光晕，卷帘门与空调外机在暗部留下深色轮廓，一间便利店的门开着，暖光从门缝里漏到人行道上，粉紫色光晕因雨雾而扩散，远处楼宇轮廓逐级虚化消融入夜色。背后的霓虹招牌在发际、肩线与手臂外缘勾出彩色轮廓光，左前方便利店橱窗的暖白光从暗部托起面部，冷暖对比明显，阴影一侧仍能看清颧骨的转折。主调是粉紫与青蓝，荧光绿的反光条与鞋带是唯一的对冲色。细雨仍在落下，背光区域内可见斜向雨丝，越远越密、越近越疏。Sony α7 IV配FE 35mm f/1.4 GM，低机位、相机高度约在人物胸口，f/1.8，1/500秒，ISO 1600，白平衡3800K，评价测光，AF-C连续对焦（眼部识别），曝光补偿-0.7EV，快门优先，高速连拍，手持。
+一张霓虹雨夜斑马线奔跑的实拍人像摄影作品：湿润柏油路倒映着粉紫色霓虹，一位东亚美少女刚在斑马线前急停，右脚踏在湿沥青上，马尾因惯性向前甩出，发梢水珠在逆光中连成弧形轨迹。近景，机位略低于她的胸口，镜头贴近湿润路面向上带出街道纵深。她齐刘海被雨水打湿后贴在额前，几缕荧光绿挑染藏在黑发之间，发梢甩散出数十颗细小水珠，在背光霓虹中连成一串弧形亮点，靠近颈侧的一束发丝被雨水黏成几缕。她佩戴扩散型浅棕美瞳，妆感轻薄，仅透亮底妆与淡粉唇釉，皮肤被雨水打湿后呈现高光反射，鼻尖与颧骨上的水膜被霓虹染出细小的彩色光点，睫毛尖端挂着未落的水珠。她的重心压在前脚，右脚踏在湿沥青上并微微前倾承重，左脚跟抬起，双臂屈肘保持跑步姿势，手指自然半握，指节泛白，小臂内侧能看见浅淡的静脉，嘴微张，呼出的白气在冷空气中短暂显形。她身穿灰色速干运动背心，肩线处可见缝线，腋下布料因汗湿颜色加深，背心下摆被风掀起一角，黑色运动短裤侧缝缝有荧光绿反光条，裤脚边缘有一道细窄的磨白，脚穿白色跑鞋配荧光绿鞋带，鞋底边缘沾着湿泥与几粒细砂。画面下缘是一整片积水的柏油路面，水面有雨点砸出的同心圆波纹，倒映出上方粉紫与青蓝两块霓虹色块，一片被踩扁的传单贴在近端路缘，水洼边缘凝着一圈细小的泡沫。她站在斑马线前，白漆边缘磨损、留有细小裂纹，路面缝隙里嵌着深色积水，旁边一只铸铁排水格栅正往外冒水。越过她，两侧深色建筑立面与中文霓虹招牌依次退开，招牌灯管边缘有水汽晕开的光晕，卷帘门与空调外机在暗部留下深色轮廓，一间便利店的门开着，暖光从门缝里漏到人行道上，粉紫色光晕因雨雾而扩散，远处楼宇轮廓逐级虚化消融入夜色。背后的霓虹招牌在发际、肩线与手臂外缘勾出彩色轮廓光，左前方便利店橱窗的暖白光从暗部托起面部，冷暖对比明显，阴影一侧仍能看清颧骨的转折。主调是粉紫与青蓝，荧光绿的反光条与鞋带是唯一的对冲色。细雨仍在落下，背光区域内可见斜向雨丝，越远越密、越近越疏。Sony α7 IV配FE 35mm f/1.4 GM，低机位、相机高度约在人物胸口，f/1.8，1/500秒，ISO 1600，白平衡3800K，评价测光，AF-C连续对焦（眼部识别），曝光补偿-0.7EV，快门优先，高速连拍，手持。
 
 ---
 ```
@@ -8435,7 +8430,7 @@ Measured from the 294-entry reference corpus.
 
 **The seven beats**: scene + shot size + camera position → face + hair → wardrobe + body → pose + action + expression → three-layer space → light + colour → equipment + parameters.
 
-**Opening rotation**: never open two entries in a row with the same sentence shape; the subject must be on stage by character 30. See §1.1 **Opening & closing: no fixed sentences**.
+**Opening**: every entry opens with the 「一张……」 genre line; the first mention of the protagonist introduces her in full — never bare 「她」. See §1.1 **Opening & closing — fewshot format**.
 
 **Anti-padding rule**: extra length must come from more real information, never from re-describing the same fact. But you are not finished at 500 characters.
 
