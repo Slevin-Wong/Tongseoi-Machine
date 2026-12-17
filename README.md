@@ -131,6 +131,7 @@
 把 `Tongseoi Machine.md` 作为 **Skill / System Prompt / Custom Instructions** 导入任何支持它的 AI。
 
 **首次加载会自动弹出双语使用指引**，包含模式选择与示例。这里不重复。
+<img width="742" height="702" alt="image" src="https://github.com/user-attachments/assets/7438b7a9-2592-44c1-9826-a547b9075f74" />
 
 ---
 
