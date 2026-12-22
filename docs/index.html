@@ -1,1849 +1,1852 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>糖水机 Tongseoi Machine v3.1 · 2.5D 视差美学展</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
-  <style>
-    /* ==========================================================================
-       1. 设计变量与重置 (严禁在 html / body 上设置 overflow: hidden)
-       ========================================================================== */
-    :root {
-      --bg-espresso: #14110f;
-      --bg-darkroom: #1c1613;
-      --amber-core: #d98a3c;
-      --amber-glow: #f0b36a;
-      --ivory-ink: #f6efe6;
-      --ivory-soft: #d6c8b8;
-      --ivory-muted: rgba(214, 200, 184, 0.64);
-      --jade-glass: #4a6b65;
-      --safelight-red: #b84339;
-      --border-hairline: rgba(246, 239, 230, 0.16);
-      --surface-dialog: #181310;
-      --font-display: 'Noto Serif SC', 'Songti SC', Georgia, serif;
-      --font-sans: 'Inter', 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      background-color: var(--bg-espresso);
-      color: var(--ivory-ink);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      line-height: 1.68;
-    }
-
-    /* ==========================================================================
-       2. 滚动轨道与固定视口舞台 (杜绝空白帧 BUG)
-       ========================================================================== */
-    #scroll-track {
-      position: relative;
-      height: 640vh;
-      pointer-events: none;
-    }
-
-    #viewport-stage {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      z-index: 1;
-      background-color: var(--bg-espresso);
-    }
-
-    .scene {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      will-change: opacity;
-    }
-
-    .scene.is-active {
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    /* 三层独立景深平面，四周预留 9% 出血边避免视差位移露边 */
-    .layer {
-      position: absolute;
-      inset: -9%;
-      width: 118%;
-      height: 118%;
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .layer svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .z-scene { z-index: 1; }
-    .z-mid   { z-index: 3; }
-    .z-near  { z-index: 4; }
-
-    /* 柔和羽化遮罩层：保障留白区文字自然达到 WCAG AA 对比度 */
-    .copy-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .copy-scrim--left {
-      background: radial-gradient(circle at 22% 52%, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.36) 42%, rgba(20, 17, 15, 0) 74%);
-    }
-
-    .copy-scrim--right {
-      background: radial-gradient(circle at 78% 52%, rgba(20, 17, 15, 0.74) 0%, rgba(20, 17, 15, 0.38) 42%, rgba(20, 17, 15, 0) 74%);
-    }
-
-    .copy-scrim--center {
-      background: radial-gradient(circle at 50% 42%, rgba(20, 17, 15, 0.68) 0%, rgba(20, 17, 15, 0.32) 45%, rgba(20, 17, 15, 0) 78%);
-    }
-
-    /* ==========================================================================
-       3. 无底栏角落导航 (p = 0 严格隐藏，滚动后渐显)
-       ========================================================================== */
-    .corner-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: clamp(1rem, 2.6vw, 1.9rem) clamp(1.3rem, 3.8vw, 3.2rem);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 100;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transform: translate3d(0, -10px, 0);
-      transition: opacity 0.45s var(--ease-cinema), visibility 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
-    }
-
-    .corner-header.is-visible {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translate3d(0, 0, 0);
-    }
-
-    .brand-mark {
-      background: none;
-      border: none;
-      color: var(--ivory-ink);
-      font-family: var(--font-display);
-      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.2rem;
-      transition: opacity 0.25s ease;
-    }
-
-    .brand-mark:hover {
-      opacity: 0.8;
-    }
-
-    .brand-ver {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--amber-glow);
-      font-weight: 400;
-      letter-spacing: 0.06em;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.5rem, 1.2vw, 0.85rem);
-    }
-
-    .pill-btn {
-      appearance: none;
-      background: rgba(20, 17, 15, 0.58);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--ivory-ink);
-      border: 1px solid rgba(240, 179, 106, 0.36);
-      border-radius: 999px;
-      padding: 0.52rem 1.2rem;
-      font-family: var(--font-sans);
-      font-size: 0.84rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-cinema), color 0.25s ease;
-    }
-
-    .pill-btn:hover, .pill-btn:focus-visible {
-      background: rgba(217, 138, 60, 0.22);
-      border-color: var(--amber-glow);
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .pill-btn--primary {
-      background: var(--amber-glow);
-      color: #16110d;
-      border-color: transparent;
-      font-weight: 600;
-    }
-
-    .pill-btn--primary:hover, .pill-btn--primary:focus-visible {
-      background: #f8c98a;
-      color: #110d0a;
-    }
-
-    /* ==========================================================================
-       4. 右侧极简章节进度条 (带悬浮提示与点击跳转)
-       ========================================================================== */
-    .progress-rail {
-      position: fixed;
-      right: clamp(0.85rem, 2vw, 1.85rem);
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.85rem;
-      opacity: 0.45;
-      transition: opacity 0.35s ease;
-    }
-
-    .progress-rail.is-prominent,
-    .progress-rail:hover {
-      opacity: 1;
-    }
-
-    .rail-index {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--amber-glow);
-    }
-
-    .rail-track {
-      width: 1px;
-      height: 82px;
-      background: rgba(246, 239, 230, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .rail-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--amber-glow);
-      transform-origin: top center;
-      transform: scaleY(0.05);
-    }
-
-    .rail-dots {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .rail-dot {
-      position: relative;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: 1px solid rgba(246, 239, 230, 0.52);
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-
-    .rail-dot::after {
-      content: attr(data-label);
-      position: absolute;
-      right: 18px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px);
-      white-space: nowrap;
-      font-size: 0.75rem;
-      color: var(--ivory-ink);
-      background: rgba(20, 17, 15, 0.9);
-      border: 1px solid rgba(240, 179, 106, 0.28);
-      padding: 0.26rem 0.62rem;
-      border-radius: 6px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .rail-dot:hover::after,
-    .rail-dot:focus-visible::after {
-      opacity: 1;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .rail-dot.is-active {
-      background: var(--amber-glow);
-      border-color: var(--amber-glow);
-      transform: scale(1.35);
-    }
-
-    /* ==========================================================================
-       5. 首屏夹层巨幅标题 (Scene 0)
-       ========================================================================== */
-    .cover-title-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 2; /* 严格夹在 z-scene(1) 与 z-mid(3)/z-near(4) 之间 */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      will-change: transform;
-      padding-bottom: 10vh;
-    }
-
-    .cover-monumental {
-      font-family: var(--font-display);
-      font-size: clamp(4.5rem, min(14vw, 22dvh), 13rem);
-      font-weight: 900;
-      letter-spacing: 0.16em;
-      padding-left: 0.16em;
-      color: var(--ivory-ink);
-      line-height: 1.02;
-      user-select: none;
-    }
-
-    .cover-sub-tag {
-      font-family: var(--font-mono);
-      font-size: clamp(0.75rem, 1.15vw, 0.95rem);
-      letter-spacing: 0.34em;
-      padding-left: 0.34em;
-      color: var(--amber-glow);
-      margin-top: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    .cover-quote-pocket {
-      position: absolute;
-      bottom: clamp(4.4rem, 10.5dvh, 7.2rem);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 6;
-      text-align: center;
-      width: min(90vw, 720px);
-      pointer-events: none;
-    }
-
-    .cover-quote {
-      font-family: var(--font-display);
-      font-size: clamp(1.02rem, 1.55vw, 1.3rem);
-      color: var(--ivory-ink);
-      letter-spacing: 0.06em;
-      margin-bottom: 0.45rem;
-    }
-
-    .cover-desc {
-      font-size: clamp(0.84rem, 1.08vw, 0.96rem);
-      color: var(--ivory-soft);
-      font-weight: 300;
-      letter-spacing: 0.04em;
-    }
-
-    .scroll-cue {
-      position: absolute;
-      bottom: clamp(1.1rem, 2.8dvh, 2rem);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 7;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--ivory-muted);
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      pointer-events: none;
-    }
-
-    .scroll-cue-line {
-      width: 1px;
-      height: 22px;
-      background: linear-gradient(to bottom, var(--amber-glow), rgba(240, 179, 106, 0));
-      animation: cuePulse 2.1s infinite ease-in-out;
-    }
-
-    @keyframes cuePulse {
-      0%, 100% { transform: scaleY(0.35); opacity: 0.35; transform-origin: top; }
-      50% { transform: scaleY(1); opacity: 1; transform-origin: top; }
-    }
-
-    /* ==========================================================================
-       6. 留白区文案排版 (Negative-Space Copy Pockets)
-       ========================================================================== */
-    .copy-pocket {
-      position: absolute;
-      z-index: 6;
-      width: min(44vw, 530px);
-      max-width: calc(100vw - 3rem);
-    }
-
-    .copy-pocket--left {
-      left: clamp(1.75rem, 6.5vw, 6.2rem);
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .copy-pocket--right {
-      right: clamp(3.4rem, 7.5vw, 7.2rem);
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    .copy-pocket--center {
-      left: 50%;
-      top: 44%;
-      transform: translate(-50%, -50%);
-      width: min(86vw, 680px);
-      text-align: center;
-    }
-
-    .scene-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      color: var(--amber-glow);
-      margin-bottom: 0.95rem;
-      text-transform: uppercase;
-    }
-
-    .scene-eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 20px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    .copy-pocket--center .scene-eyebrow::after {
-      content: "";
-      display: inline-block;
-      width: 20px;
-      height: 1px;
-      background: currentColor;
-    }
-
-    .scene-headline {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.4vw, 3.05rem);
-      font-weight: 700;
-      line-height: 1.24;
-      letter-spacing: 0.03em;
-      color: var(--ivory-ink);
-      margin-bottom: 1.15rem;
-    }
-
-    .scene-body {
-      font-size: clamp(0.93rem, 1.12vw, 1.03rem);
-      line-height: 1.84;
-      color: var(--ivory-soft);
-      font-weight: 300;
-      margin-bottom: 1.35rem;
-    }
-
-    .scene-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem 1.25rem;
-      padding-top: 0.95rem;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 0.8rem;
-      color: var(--ivory-muted);
-      letter-spacing: 0.03em;
-    }
-
-    .scene-meta-row strong {
-      color: var(--ivory-ink);
-      font-weight: 500;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-    }
-
-    .finale-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.85rem;
-      margin-top: 1.6rem;
-    }
-
-    .finale-actions .pill-btn {
-      padding: 0.72rem 1.5rem;
-      font-size: 0.88rem;
-    }
-
-    .license-note {
-      margin-top: 1.8rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ivory-muted);
-      letter-spacing: 0.06em;
-    }
-
-    /* ==========================================================================
-       7. 原生 <dialog> 弹窗样式与交互
-       ========================================================================== */
-    dialog.spec-dialog {
-      margin: auto;
-      width: min(92vw, 940px);
-      max-height: 86dvh;
-      background: var(--surface-dialog);
-      color: var(--ivory-ink);
-      border: 1px solid rgba(240, 179, 106, 0.25);
-      border-radius: 18px;
-      padding: 0;
-      overflow: hidden;
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.78);
-    }
-
-    dialog.spec-dialog::backdrop {
-      background: rgba(12, 9, 8, 0.82);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .dialog-shell {
-      display: flex;
-      flex-direction: column;
-      max-height: 86dvh;
-    }
-
-    .dialog-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.3rem 1.7rem;
-      border-bottom: 1px solid var(--border-hairline);
-      background: rgba(240, 179, 106, 0.04);
-    }
-
-    .dialog-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2vw, 1.42rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .dialog-sub {
-      font-size: 0.8rem;
-      color: var(--ivory-muted);
-      margin-top: 0.2rem;
-    }
-
-    .dialog-close {
-      appearance: none;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(246, 239, 230, 0.22);
-      background: rgba(246, 239, 230, 0.05);
-      color: var(--ivory-ink);
-      font-size: 1.2rem;
-      line-height: 1;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .dialog-close:hover {
-      background: rgba(240, 179, 106, 0.22);
-      border-color: var(--amber-glow);
-    }
-
-    .dialog-body {
-      padding: 1.35rem 1.7rem 1.85rem;
-      overflow-y: auto;
-    }
-
-    /* 筛选标签 */
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .filter-tab {
-      appearance: none;
-      background: rgba(246, 239, 230, 0.04);
-      border: 1px solid rgba(246, 239, 230, 0.14);
-      color: var(--ivory-soft);
-      border-radius: 999px;
-      padding: 0.38rem 0.95rem;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-tab:hover {
-      background: rgba(246, 239, 230, 0.1);
-      color: var(--ivory-ink);
-    }
-
-    .filter-tab.is-active {
-      background: rgba(217, 138, 60, 0.22);
-      border-color: var(--amber-glow);
-      color: var(--amber-glow);
-      font-weight: 500;
-    }
-
-    .spec-section {
-      margin-bottom: 1.4rem;
-      padding: 1.2rem 1.3rem;
-      border-radius: 14px;
-      background: rgba(246, 239, 230, 0.025);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .spec-section.is-hidden {
-      display: none;
-    }
-
-    .spec-section-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--amber-glow);
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .spec-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      min-width: 560px;
-    }
-
-    .spec-table th {
-      text-align: left;
-      padding: 0.65rem 0.7rem;
-      color: var(--ivory-muted);
-      font-weight: 500;
-      border-bottom: 1px solid rgba(246, 239, 230, 0.16);
-    }
-
-    .spec-table td {
-      padding: 0.72rem 0.7rem;
-      border-bottom: 1px solid rgba(246, 239, 230, 0.07);
-      color: var(--ivory-soft);
-      vertical-align: top;
-    }
-
-    .spec-table td:first-child {
-      color: var(--ivory-ink);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 0.85rem;
-    }
-
-    .metric-box {
-      padding: 0.9rem 1rem;
-      border-radius: 10px;
-      background: rgba(20, 17, 15, 0.65);
-      border: 1px solid rgba(240, 179, 106, 0.18);
-    }
-
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 1.18rem;
-      font-weight: 500;
-      color: var(--amber-glow);
-      margin-bottom: 0.25rem;
-    }
-
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--ivory-soft);
-    }
-
-    .gate-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.8rem;
-    }
-
-    .gate-item {
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      background: rgba(20, 17, 15, 0.6);
-      border: 1px solid var(--border-hairline);
-      font-size: 0.83rem;
-      color: var(--ivory-soft);
-    }
-
-    .gate-item strong {
-      display: block;
-      color: var(--ivory-ink);
-      margin-bottom: 0.25rem;
-    }
-
-    /* 快速上手步骤与复制指令按钮 */
-    .step-list {
-      display: grid;
-      gap: 0.95rem;
-      margin-bottom: 1.3rem;
-    }
-
-    .step-card {
-      padding: 1rem 1.2rem;
-      border-radius: 12px;
-      background: rgba(246, 239, 230, 0.03);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .step-num {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--amber-glow);
-      letter-spacing: 0.12em;
-      margin-bottom: 0.25rem;
-    }
-
-    .step-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--ivory-ink);
-      margin-bottom: 0.35rem;
-    }
-
-    .step-desc {
-      font-size: 0.84rem;
-      color: var(--ivory-soft);
-    }
-
-    .prompt-starters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.8rem;
-    }
-
-    .copy-chip {
-      appearance: none;
-      background: rgba(217, 138, 60, 0.14);
-      border: 1px solid rgba(240, 179, 106, 0.38);
-      color: var(--ivory-ink);
-      border-radius: 8px;
-      padding: 0.5rem 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .copy-chip:hover {
-      background: rgba(217, 138, 60, 0.28);
-      border-color: var(--amber-glow);
-    }
-
-    .ref-note {
-      margin-top: 1.15rem;
-      padding: 0.95rem 1.15rem;
-      border-radius: 10px;
-      background: rgba(74, 107, 101, 0.16);
-      border: 1px solid rgba(74, 107, 101, 0.45);
-      font-size: 0.83rem;
-      color: var(--ivory-soft);
-    }
-
-    .ref-note strong {
-      color: #a6d4cb;
-    }
-
-    /* 复制成功轻提示 Toast */
-    .copy-toast {
-      position: fixed;
-      bottom: 1.8rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 200;
-      background: var(--amber-glow);
-      color: #16110d;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.55rem 1.25rem;
-      border-radius: 999px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s var(--ease-cinema);
-    }
-
-    .copy-toast.is-shown {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ==========================================================================
-       8. 响应式适配与减弱动态效果偏好
-       ========================================================================== */
-    @media (max-width: 900px) {
-      .copy-pocket,
-      .copy-pocket--left,
-      .copy-pocket--right {
-        left: 1.2rem;
-        right: 2.4rem;
-        width: auto;
-        top: auto;
-        bottom: clamp(2rem, 6dvh, 3.8rem);
-        transform: none;
-        padding: 1.05rem 1.15rem;
-        border-radius: 14px;
-        background: rgba(20, 17, 15, 0.72);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-      }
-
-      .copy-pocket--center {
-        top: 50%;
-        width: calc(100vw - 3.2rem);
-        padding: 1.2rem;
-        border-radius: 14px;
-        background: rgba(20, 17, 15, 0.72);
-      }
-
-      .scene-headline {
-        font-size: clamp(1.42rem, 5.8vw, 2.05rem);
-        margin-bottom: 0.7rem;
-      }
-
-      .scene-body {
-        font-size: 0.87rem;
-        line-height: 1.65;
-        margin-bottom: 0.85rem;
-      }
-
-      .progress-rail {
-        right: 0.5rem;
-      }
-
-      .rail-track {
-        height: 54px;
-      }
-
-      .corner-header {
-        padding: 0.9rem 1.1rem;
-      }
-
-      .pill-btn {
-        padding: 0.44rem 0.85rem;
-        font-size: 0.78rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .scroll-cue-line {
-        animation: none;
-      }
-      .layer,
-      .cover-title-layer {
-        transform: none !important;
-        filter: none !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080B">
+<title>Tongseoi Machine · 糖水机 — 把人抽走，背后依然是正常运作的世界</title>
+<meta name="description" content="好看，只是糖水机的起点。一套为 AI 编写的影像美学与叙事系统——让每一帧赏心悦目的画面，都长出真实世界的根。">
+<style>
+/* One full-window living cinema frame. Only what serves the gaze and the presenter exists. */
+:root{
+  --bg:#07080B;
+  --ink:#F2EDE4;
+  --ink-soft:#D6CFC4;
+  --dim:#9B9489;
+  --mute:#635E57;
+  --gold:#D8A875;
+  --gold-hi:#F1CFA0;
+  --gold-line:rgba(216,168,117,.42);
+  --hairline:rgba(255,255,255,.10);
+  --panel:rgba(10,11,15,.82);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","Source Han Serif CN","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"JetBrains Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a{font-family:inherit;color:inherit}
+::selection{background:rgba(216,168,117,.32);color:#fff}
+
+/* Full-bleed WebGL2 cinema canvas */
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;background:#07080B}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:10}
+#ui .live{pointer-events:auto}
+body.idle{cursor:none}
+body.idle .hud-fade{opacity:.18}
+
+/* Viewfinder corner brackets (subtle optical frame) */
+.vf-corners{position:fixed;inset:18px;pointer-events:none;z-index:8;opacity:.26;transition:opacity .6s var(--ease)}
+.vf-corners i{position:absolute;width:14px;height:14px;border-color:rgba(242,237,228,.55);border-style:solid;border-width:0}
+.vf-corners i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.vf-corners i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.vf-corners i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.vf-corners i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+
+/* Top cinema progress bar */
+.progress-rail{position:fixed;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.04);z-index:30}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,rgba(216,168,117,.25),var(--gold-hi));box-shadow:0 0 14px rgba(216,168,117,.65);transition:width .95s var(--ease)}
+
+/* Minimal optical HUD */
+.hud-top{position:fixed;top:24px;left:32px;right:32px;display:flex;align-items:center;justify-content:space-between;z-index:25;transition:opacity .6s var(--ease)}
+.hud-cam{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.18em;color:rgba(242,237,228,.62);text-transform:uppercase}
+.hud-cam .rec{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulseDot 2.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:.45;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+.hud-cam .sep{width:1px;height:10px;background:rgba(255,255,255,.18)}
+.hud-cam .lens{color:var(--gold)}
+
+.hud-tools{display:flex;align-items:center;gap:10px}
+.hud-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(10,11,15,.46);backdrop-filter:blur(10px);font:500 11px var(--mono);letter-spacing:.12em;color:rgba(242,237,228,.74);transition:border-color .22s,color .22s,background .22s}
+.hud-btn:hover{border-color:var(--gold-line);color:var(--ink);background:rgba(216,168,117,.12)}
+.hud-btn[data-active="true"]{border-color:var(--gold);color:var(--gold-hi)}
+.hud-reel{font:500 12px var(--mono);letter-spacing:.14em;color:var(--dim);padding:0 6px;font-variant-numeric:tabular-nums}
+.hud-reel b{color:var(--ink);font-weight:600}
+
+/* Right vertical aperture rail (6 scenes) */
+.reel-nav{position:fixed;right:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:25;transition:opacity .6s var(--ease)}
+.reel-dot{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 0}
+.reel-dot .lbl{font:500 10.5px var(--mono);letter-spacing:.16em;color:var(--gold-hi);opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s var(--ease);white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.reel-dot .tick{width:16px;height:1.5px;background:rgba(242,237,228,.28);transition:width .35s var(--ease),background .3s,box-shadow .3s}
+.reel-dot:hover .lbl,.reel-dot[aria-current="true"] .lbl{opacity:1;transform:none}
+.reel-dot:hover .tick{width:24px;background:rgba(242,237,228,.75)}
+.reel-dot[aria-current="true"] .tick{width:32px;background:var(--gold-hi);box-shadow:0 0 10px rgba(216,168,117,.85)}
+
+/* Bottom subtle navigation whisper */
+.hud-bot{position:fixed;left:32px;right:32px;bottom:22px;display:flex;align-items:center;justify-content:space-between;z-index:25;transition:opacity .6s var(--ease)}
+.hud-whisper{display:flex;align-items:center;gap:10px;font:500 11.5px var(--mono);letter-spacing:.1em;color:rgba(242,237,228,.45)}
+.hud-whisper kbd{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 5px;border-radius:4px;border:1px solid rgba(255,255,255,.18);background:rgba(16,18,24,.6);color:rgba(242,237,228,.78);font:600 10.5px var(--mono)}
+.hud-arrows{display:flex;align-items:center;gap:8px}
+.nav-circle{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(10,11,15,.5);backdrop-filter:blur(8px);display:grid;place-items:center;color:rgba(242,237,228,.75);transition:all .22s var(--ease)}
+.nav-circle:hover:not(:disabled){border-color:var(--gold);color:var(--gold-hi);transform:scale(1.06)}
+.nav-circle:disabled{opacity:.22;cursor:default}
+
+/* Scene layer container */
+.scene-layer{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:clamp(74px,9vh,104px) clamp(28px,7vw,120px) clamp(64px,8vh,88px);overflow-y:auto;overflow-x:hidden;opacity:0;transform:translateY(14px);filter:blur(8px);transition:opacity .62s var(--ease),transform .72s var(--ease),filter .62s var(--ease);pointer-events:none;scrollbar-width:none}
+.scene-layer::-webkit-scrollbar{display:none}
+.scene-layer.active{opacity:1;transform:none;filter:blur(0);pointer-events:none}
+.scene-layer.active .interactive,.scene-layer.active a,.scene-layer.active button{pointer-events:auto}
+.scene-layer.exiting{opacity:0;transform:translateY(-16px) scale(.985);filter:blur(10px);transition-duration:.38s}
+
+/* Typography & Kinetic reveals */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:500 11.5px/1.2 var(--mono);letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:0;transform:translateY(10px);animation:fadeUp .85s var(--ease) .08s forwards}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);opacity:.75}
+.display{font-family:var(--serif);font-weight:600;letter-spacing:.02em;color:var(--ink);margin:0;text-shadow:0 8px 36px rgba(0,0,0,.65)}
+.ch{display:inline-block;opacity:0;transform:translateY(.52em);filter:blur(6px);animation:chRise .88s var(--ease) forwards;animation-delay:calc(var(--i) * 26ms + 140ms)}
+.ch-sp{display:inline-block;width:.26em}
+@keyframes chRise{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+@keyframes lineGrow{to{transform:scaleX(1)}}
+.reveal{opacity:0;transform:translateY(14px);animation:fadeUp .9s var(--ease) var(--d,.45s) forwards}
+.hair-rule{height:1px;background:linear-gradient(90deg,var(--gold),rgba(216,168,117,.08) 72%,transparent);transform:scaleX(0);transform-origin:left;animation:lineGrow 1.1s var(--ease) .28s forwards}
+
+/* Buttons */
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(135deg,#E2B581,#C9925B);color:#120F0B;font-size:15px;font-weight:600;letter-spacing:.04em;text-decoration:none;cursor:pointer;box-shadow:0 12px 34px rgba(216,168,117,.26),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s var(--ease),box-shadow .25s,filter .25s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(216,168,117,.4);filter:brightness(1.06)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;border:1px solid rgba(242,237,228,.24);background:rgba(12,13,18,.44);backdrop-filter:blur(12px);color:var(--ink);font-size:15px;font-weight:500;letter-spacing:.04em;text-decoration:none;cursor:pointer;transition:all .25s var(--ease)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-hi);background:rgba(216,168,117,.12);transform:translateY(-2px)}
+
+/* ============ SCENE 1: HERO ============ */
+.s1-wrap{width:100%;max-width:1160px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,4vw,64px);align-items:center}
+.s1-brand{font:500 clamp(14px,1.8vh,17px)/1.3 var(--serif);letter-spacing:.14em;color:rgba(242,237,228,.82);margin:0 0 18px}
+.s1-brand span{color:var(--gold);margin:0 8px}
+.s1-title{font-size:clamp(34px,5.3vh,60px);line-height:1.22;margin-bottom:26px}
+.s1-title .line{display:block;white-space:nowrap}
+.s1-sub{font-size:clamp(15px,2vh,18.5px);line-height:1.85;color:var(--ink-soft);max-width:40ch;margin:0 0 34px}
+.s1-sub strong{color:var(--ink);font-weight:500}
+.s1-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.s1-endorse{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:400 12.5px var(--mono);letter-spacing:.08em;color:rgba(242,237,228,.56);padding-top:18px;border-top:1px solid rgba(255,255,255,.10);max-width:520px}
+.s1-endorse i{font-style:normal;color:var(--gold);opacity:.65}
+
+/* Hero interactive viewfinder card (Subject Extraction demo!) */
+.s1-vf{justify-self:end;width:min(340px,100%);padding:22px 22px 20px;border-radius:14px;border:1px solid rgba(242,237,228,.13);background:rgba(9,10,14,.46);backdrop-filter:blur(14px);box-shadow:0 24px 64px rgba(0,0,0,.45)}
+.s1-vf-top{display:flex;justify-content:space-between;align-items:center;font:500 10.5px var(--mono);letter-spacing:.18em;color:var(--gold);margin-bottom:14px}
+.s1-vf-frame{position:relative;height:158px;border:1px dashed rgba(216,168,117,.4);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;margin-bottom:14px;background:radial-gradient(circle at 50% 60%,rgba(216,168,117,.14),transparent 70%);transition:border-color .4s,background .4s}
+.s1-vf-frame.extracted{border-color:rgba(242,237,228,.22);background:radial-gradient(circle at 50% 60%,rgba(105,168,216,.08),transparent 72%)}
+.s1-sil{width:46px;height:78px;border-radius:28px 28px 14px 14px;border:1.5px solid rgba(241,207,160,.82);box-shadow:0 0 24px rgba(216,168,117,.35);position:relative;transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s}
+.s1-sil::before{content:"";position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(241,207,160,.82)}
+.s1-vf-frame.extracted .s1-sil{opacity:0;transform:scale(1.18) translateY(-10px);filter:blur(8px)}
+.s1-vf-status{font:500 11px var(--mono);letter-spacing:.14em;color:var(--ink-soft);transition:color .3s}
+.s1-vf-frame.extracted .s1-vf-status{color:var(--gold-hi)}
+.s1-vf-btn{width:100%;height:38px;border-radius:8px;border:1px solid rgba(216,168,117,.45);background:rgba(216,168,117,.11);color:var(--gold-hi);font:500 12.5px var(--sans);letter-spacing:.06em;cursor:pointer;transition:all .22s}
+.s1-vf-btn:hover{background:var(--gold);color:#120F0B}
+.s1-vf-cap{margin:11px 0 0;font-size:12px;line-height:1.65;color:var(--dim)}
+
+/* ============ SCENE 2: THE TENSION ============ */
+.s2-wrap{width:100%;max-width:1120px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,76px);align-items:center}
+.s2-title{font-size:clamp(30px,4.8vh,54px);line-height:1.25;margin-bottom:24px}
+.s2-body{font-size:clamp(15px,1.95vh,17.5px);line-height:1.95;color:var(--ink-soft);margin:0 0 28px}
+.s2-body p{margin:0 0 14px}
+.s2-body strong{color:var(--ink);font-weight:600}
+.s2-quote{position:relative;padding:18px 22px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(216,168,117,.14),rgba(216,168,117,.02));font-family:var(--serif);font-size:clamp(17px,2.2vh,21.5px);font-weight:600;line-height:1.5;letter-spacing:.03em;color:var(--gold-hi);border-radius:0 10px 10px 0}
+
+/* Tension interactive compare module (from README) */
+.s2-lab{padding:24px;border-radius:16px;border:1px solid var(--hairline);background:rgba(10,11,16,.62);backdrop-filter:blur(16px);box-shadow:0 28px 70px rgba(0,0,0,.55)}
+.s2-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;padding:4px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.s2-tab{all:unset;cursor:pointer;text-align:center;padding:10px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--dim);transition:all .28s var(--ease)}
+.s2-tab.on-bad{background:rgba(220,92,145,.18);color:#FFB6D4;border:1px solid rgba(220,92,145,.38)}
+.s2-tab.on-good{background:rgba(216,168,117,.18);color:var(--gold-hi);border:1px solid rgba(216,168,117,.45)}
+.s2-code{padding:18px 18px;border-radius:10px;background:rgba(5,6,9,.72);border:1px solid rgba(255,255,255,.08);font-size:14.5px;line-height:1.85;color:var(--ink);min-height:126px;transition:border-color .35s}
+.s2-code.good{border-color:rgba(216,168,117,.36)}
+.s2-code.bad{border-color:rgba(220,92,145,.32);color:#D9C6D0}
+.s2-tag{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.16em;margin-bottom:8px;padding:3px 8px;border-radius:4px}
+.s2-code.bad .s2-tag{background:rgba(220,92,145,.16);color:#FF9BC5}
+.s2-code.good .s2-tag{background:rgba(216,168,117,.18);color:var(--gold-hi)}
+.s2-note{margin:14px 0 0;font-size:13px;line-height:1.75;color:var(--dim)}
+.s2-note b{color:var(--ink)}
+
+/* ============ SCENE 3: PHILOSOPHY (3 BIG WHITESPACE CARDS) ============ */
+.s3-wrap{width:100%;max-width:1200px}
+.s3-head{margin-bottom:clamp(26px,4.2vh,46px);max-width:780px}
+.s3-title{font-size:clamp(30px,4.8vh,54px);line-height:1.22}
+.s3-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.p-card{position:relative;padding:clamp(28px,4vh,44px) clamp(24px,2.6vw,34px);border-radius:16px;border:1px solid rgba(255,255,255,.10);background:rgba(10,11,16,.52);backdrop-filter:blur(16px);cursor:pointer;display:flex;flex-direction:column;min-height:clamp(260px,36vh,350px);transition:transform .45s var(--ease),border-color .35s,background .35s,box-shadow .45s}
+.p-card::before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 20% 0%,rgba(216,168,117,.14),transparent 62%);opacity:0;transition:opacity .4s}
+.p-card:hover,.p-card.selected{transform:translateY(-6px);border-color:rgba(216,168,117,.58);background:rgba(14,15,21,.72);box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 0 1px rgba(216,168,117,.18)}
+.p-card:hover::before,.p-card.selected::before{opacity:1}
+.p-num{position:relative;font:500 11px var(--mono);letter-spacing:.24em;color:var(--gold);margin-bottom:26px;display:flex;justify-content:space-between;align-items:center}
+.p-num span:last-child{opacity:.5;font-size:10px}
+.p-card h3{position:relative;font-family:var(--serif);font-size:clamp(21px,2.6vh,27px);font-weight:600;margin:0 0 18px;color:var(--ink);letter-spacing:.02em}
+.p-card p{position:relative;margin:0;font-size:clamp(14px,1.75vh,15.5px);line-height:1.92;color:var(--ink-soft)}
+.p-card .p-foot{position:relative;margin-top:auto;padding-top:20px;font:500 11px var(--mono);letter-spacing:.12em;color:rgba(216,168,117,.75);opacity:.65;transition:opacity .3s}
+.p-card.selected .p-foot,.p-card:hover .p-foot{opacity:1}
+
+/* ============ SCENE 4: POSITIONING ============ */
+.s4-wrap{width:100%;max-width:1040px}
+.s4-title{font-size:clamp(30px,5.0vh,56px);line-height:1.24;margin-bottom:28px}
+.s4-title .line{display:block}
+.s4-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:end;margin-bottom:34px}
+.s4-body{font-size:clamp(15.5px,2vh,18px);line-height:1.95;color:var(--ink-soft);margin:0}
+.s4-quote{padding:24px 28px;border-radius:14px;border:1px solid rgba(216,168,117,.36);background:linear-gradient(135deg,rgba(216,168,117,.14),rgba(10,11,16,.66));backdrop-filter:blur(14px);font-family:var(--serif);font-size:clamp(18px,2.4vh,23px);line-height:1.65;color:var(--gold-hi);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.s4-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:26px;border-top:1px solid rgba(255,255,255,.10)}
+.spec-item{padding:14px 16px;border-radius:10px;background:rgba(10,11,16,.46);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px)}
+.spec-val{font:300 clamp(22px,3vh,30px)/1.1 var(--mono);color:var(--ink);letter-spacing:-.02em;margin-bottom:6px}
+.spec-val em{font-style:normal;color:var(--gold);font-size:.62em;margin-left:3px}
+.spec-lbl{font-size:12px;color:var(--dim);letter-spacing:.04em}
+
+/* ============ SCENE 5: EXPERIENCE & FILTER ============ */
+.s5-wrap{width:100%;max-width:1160px}
+.s5-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:clamp(22px,3.2vh,34px)}
+.s5-title{font-size:clamp(26px,4.2vh,46px);line-height:1.24;margin-bottom:26px}
+.s5-steps{display:grid;gap:16px}
+.step-row{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(10,11,16,.62);backdrop-filter:blur(14px)}
+.step-badge{width:24px;height:24px;border-radius:50%;border:1px solid rgba(216,168,117,.5);display:grid;place-items:center;font:500 10px var(--mono);color:var(--gold-hi);margin-top:2px}
+.step-row h3{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--ink)}
+.step-row p{margin:0;font-size:14px;line-height:1.8;color:var(--ink-soft)}
+
+/* Live Stage 1 -> Stage 2 Interactive Blade Preview */
+.s5-sim{padding:20px 22px;border-radius:16px;border:1px solid rgba(216,168,117,.26);background:rgba(9,10,15,.72);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.sim-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.sim-title{font:500 10.5px var(--mono);letter-spacing:.18em;color:var(--gold);text-transform:uppercase;white-space:nowrap}
+.sim-pills{display:flex;gap:6px;flex-wrap:nowrap}
+.sim-pill{all:unset;cursor:pointer;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);font-size:11.5px;color:var(--dim);white-space:nowrap;transition:all .2s}
+.sim-pill:hover{border-color:var(--gold-line);color:var(--ink)}
+.sim-pill.on{background:rgba(216,168,117,.18);border-color:var(--gold);color:var(--gold-hi)}
+.sim-stage{padding:13px 15px;border-radius:10px;background:rgba(5,6,9,.7);border:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+.sim-stage .k{font:600 10px var(--mono);letter-spacing:.18em;color:var(--gold);margin-bottom:5px;display:block}
+.sim-stage p{margin:0;font-size:13px;line-height:1.75;color:var(--ink-soft)}
+.sim-stage.s2 p{color:var(--ink)}
+.sim-exif{font:500 11px var(--mono);color:rgba(216,168,117,.88);letter-spacing:.06em;padding-top:6px;border-top:1px dashed rgba(255,255,255,.1);margin-top:8px}
+
+/* Anti-marketing filter divider */
+.s5-filter{padding:20px 26px;border-radius:14px;border:1px solid rgba(255,255,255,.10);border-left:2px solid rgba(242,237,228,.45);background:rgba(8,9,13,.62);backdrop-filter:blur(12px);display:grid;grid-template-columns:minmax(180px,.34fr) 1fr;gap:18px 32px;align-items:center}
+.s5-filter h4{margin:0;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.s5-filter p{margin:0;font-size:14px;line-height:1.85;color:var(--dim)}
+.s5-filter strong{color:var(--gold-hi);font-weight:500}
+
+/* ============ SCENE 6: FINAL CTA & FOOTER ============ */
+.s6-wrap{width:100%;max-width:860px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.s6-wrap .eyebrow{justify-content:center}
+.s6-wrap .eyebrow::after{content:"";width:24px;height:1px;background:var(--gold);opacity:.75}
+.s6-title{font-size:clamp(34px,6vh,68px);line-height:1.18;margin-bottom:24px}
+.s6-sub{font-size:clamp(15.5px,2.1vh,19px);line-height:1.85;color:var(--ink-soft);max-width:44ch;margin:0 0 38px}
+.s6-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:54px}
+.s6-footer{width:100%;max-width:560px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;gap:8px;text-shadow:0 2px 16px rgba(7,8,11,.94),0 0 28px rgba(7,8,11,.85)}
+.s6-brand{font-size:15.5px;font-weight:600;letter-spacing:.06em;color:#FFF9F0}
+.s6-motto{font-family:var(--serif);font-style:italic;font-size:15.5px;color:#FFE4BC;letter-spacing:.04em}
+.s6-lic{font:500 11px var(--mono);letter-spacing:.22em;color:rgba(242,237,228,.82);margin-top:4px}
+
+/* ============ OVERLAYS (Overview / Notes / Help / Toast / Loading) ============ */
+.overlay-over{position:fixed;inset:0;z-index:60;background:rgba(7,8,11,.94);backdrop-filter:blur(18px);padding:76px clamp(24px,6vw,72px) 48px;overflow:auto;animation:fadeIn .28s var(--ease)}
+@keyframes fadeIn{from{opacity:0}}
+.over-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.over-head h2{margin:0;font:500 12px var(--mono);letter-spacing:.28em;color:var(--gold)}
+.over-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.over-card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(16,18,24,.75);transition:all .25s var(--ease)}
+.over-card:hover,.over-card[aria-current="true"]{border-color:var(--gold);background:rgba(216,168,117,.10);transform:translateY(-3px)}
+.over-card .oc-top{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.16em;color:var(--gold)}
+.over-card .oc-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink)}
+.over-card .oc-sub{font-size:12.5px;color:var(--dim);line-height:1.6}
+
+.notes-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:20px clamp(24px,5vw,56px);background:rgba(10,11,16,.93);backdrop-filter:blur(16px);border-top:1px solid rgba(216,168,117,.26);display:grid;grid-template-columns:1fr auto;gap:10px 32px;align-items:center;animation:fadeIn .22s}
+.notes-bar p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:74ch}
+.notes-bar .meta{font:500 12px var(--mono);color:var(--gold);text-align:right;white-space:nowrap}
+
+.help-box{position:fixed;right:28px;bottom:68px;z-index:65;background:rgba(12,13,18,.95);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:auto auto;gap:8px 24px;font-size:13px;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:fadeIn .2s}
+.help-box b{font-weight:500;color:var(--ink)}
+.help-box span{font-family:var(--mono);font-size:12px;color:var(--gold-hi);text-align:right}
+
+.toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:70;padding:9px 20px;border-radius:999px;background:rgba(14,16,22,.92);border:1px solid rgba(216,168,117,.45);color:var(--ink);font-size:13px;letter-spacing:.04em;backdrop-filter:blur(10px);transition:opacity .4s}
+
+.boot{position:fixed;inset:0;z-index:90;background:#07080B;display:grid;place-items:center;transition:opacity .75s var(--ease)}
+.boot-in{text-align:center;display:grid;gap:14px;justify-items:center}
+.boot-in p{margin:0;font:500 11.5px var(--mono);letter-spacing:.3em;color:var(--gold)}
+.boot-bar{width:min(240px,62vw);height:1px;background:rgba(255,255,255,.12);overflow:hidden}
+.boot-bar i{display:block;height:100%;width:0%;background:var(--gold-hi);transition:width .25s}
+
+/* Responsive */
+@media (max-width:980px){
+  .s1-wrap,.s2-wrap,.s4-grid,.s5-top{grid-template-columns:1fr;gap:24px}
+  .s1-vf{justify-self:start;width:100%;max-width:440px}
+  .s3-grid{grid-template-columns:1fr}
+  .p-card{min-height:auto;padding:24px}
+  .s4-specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .s5-filter{grid-template-columns:1fr;gap:10px}
+  .over-grid{grid-template-columns:1fr}
+  .reel-nav{display:none}
+  .vf-corners{inset:10px}
+}
+.s1-title .line{white-space:normal}
+@media (max-width:640px){
+  .hud-top{top:14px;left:16px;right:16px}
+  .hud-cam .hide-sm{display:none}
+  .hud-bot{left:16px;right:16px;bottom:14px}
+  .hud-whisper{display:none}
+  .scene-layer{align-items:flex-start;padding:66px 18px 72px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+body.settled *,body.settled *::before,body.settled *::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}
+</style>
 </head>
 <body>
+<canvas id="stage" tabindex="0" aria-label="Tongseoi Machine 糖水机 电影旗舰版"></canvas>
+<div class="vf-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="progress-rail"><div class="progress-fill" id="prog"></div></div>
 
-  <!-- 原生纵向滚动轨道 (640vh 提供充裕平滑的 6 幕叙事行程) -->
-  <div id="scroll-track" aria-hidden="true"></div>
-
-  <!-- 无底栏角落导航 (p = 0 严格隐藏，滚动后渐显) -->
-  <header class="corner-header" id="cornerHeader" inert>
-    <button type="button" class="brand-mark" id="scrollTopBtn" aria-label="返回顶部">
-      <span>🍬 Tongseoi Machine</span>
-      <span class="brand-ver">v3.1</span>
-    </button>
-    <div class="header-actions">
-      <button type="button" class="pill-btn" data-open-dialog="specs-dialog">系统规格</button>
-      <button type="button" class="pill-btn pill-btn--primary" data-open-dialog="guide-dialog">快速上手</button>
+<div id="ui">
+  <header class="hud-top hud-fade">
+    <div class="hud-cam">
+      <span class="rec"></span>
+      <span>TONGSEOI MACHINE</span>
+      <span class="sep hide-sm"></span>
+      <span class="lens hide-sm" id="hudLens">35MM · F/1.4 · ISO 100</span>
+    </div>
+    <div class="hud-tools live">
+      <span class="hud-reel" id="hudReel"><b>01</b> / 06</span>
+      <button class="hud-btn" id="btnAudio" title="音效开关 (M)">SND</button>
+      <button class="hud-btn" id="btnOver" title="全片场记总览 (O)">REEL</button>
     </div>
   </header>
 
-  <!-- 右侧极简章节进度条 -->
-  <nav class="progress-rail" id="progressRail" aria-label="章节导航">
-    <span class="rail-index" id="railIndex">01</span>
-    <div class="rail-track">
-      <div class="rail-fill" id="railFill"></div>
+  <nav class="reel-nav live hud-fade" id="reelNav" aria-label="章节导航"></nav>
+
+  <main id="sceneHost"></main>
+
+  <footer class="hud-bot hud-fade">
+    <div class="hud-whisper">
+      <span>滚轮 / <kbd>→</kbd> 翻幕</span>
+      <span>·</span>
+      <span><kbd>O</kbd> 总览</span>
+      <span>·</span>
+      <span><kbd>N</kbd> 导演注记</span>
+      <span>·</span>
+      <span><kbd>?</kbd> 快捷键</span>
     </div>
-    <div class="rail-dots" id="railDots">
-      <button type="button" class="rail-dot is-active" data-scene-target="0" data-label="01 封面 · 糖水机" aria-label="第 1 幕：封面"></button>
-      <button type="button" class="rail-dot" data-scene-target="1" data-label="02 世界先于人存在" aria-label="第 2 幕：世界先于人存在"></button>
-      <button type="button" class="rail-dot" data-scene-target="2" data-label="03 两阶段流水线" aria-label="第 3 幕：两阶段流水线"></button>
-      <button type="button" class="rail-dot" data-scene-target="3" data-label="04 克制的秩序" aria-label="第 4 幕：克制的秩序"></button>
-      <button type="button" class="rail-dot" data-scene-target="4" data-label="05 151万字参照库" aria-label="第 5 幕：151万字参照库"></button>
-      <button type="button" class="rail-dot" data-scene-target="5" data-label="06 零安装上手" aria-label="第 6 幕：零安装上手"></button>
+    <div class="hud-arrows live">
+      <button class="nav-circle" id="btnPrev" aria-label="上一幕" title="上一幕 (←)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3.5L5.5 8 10 12.5"/></svg>
+      </button>
+      <button class="nav-circle" id="btnNext" aria-label="下一幕" title="下一幕 (→)">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>
+      </button>
     </div>
-  </nav>
+  </footer>
 
-  <!-- 固定视口舞台：承载 6 幕叠放的 2.5D 多景深场景 -->
-  <main id="viewport-stage">
-
-    <!-- ====================================================================
-         SCENE 0: 封面（甜而不腻，美得有来处）
-         ==================================================================== -->
-    <section class="scene is-active" data-scene="0" aria-label="第 1 幕：糖水机封面">
-      <!-- z-scene: 广式骑楼暮色与暖钨丝光晕 -->
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="s0Twilight" cx="50%" cy="42%" r="72%">
-              <stop offset="0%" stop-color="#4a2e1d"/>
-              <stop offset="42%" stop-color="#231914"/>
-              <stop offset="100%" stop-color="#110d0b"/>
-            </radialGradient>
-            <linearGradient id="s0Haze" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#d98a3c" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#d98a3c" stop-opacity="0.22"/>
-            </linearGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="url(#s0Twilight)"/>
-          <rect x="0" y="560" width="1920" height="520" fill="url(#s0Haze)"/>
-          <!-- 远景骑楼连续拱廊剪影 -->
-          <path d="M0,1080 L0,440 L260,440 L260,1080 M310,1080 L310,480 Q440,390 570,480 L570,1080 M620,1080 L620,480 Q750,390 880,480 L880,1080 M1040,1080 L1040,480 Q1170,390 1300,480 L1300,1080 M1350,1080 L1350,480 Q1480,390 1610,480 L1610,1080 M1660,1080 L1660,440 L1920,440 L1920,1080"
-                fill="#17120f" fill-opacity="0.72"/>
-          <!-- 远景骑楼暖光窗格 -->
-          <g fill="#f0b36a" opacity="0.34">
-            <rect x="395" y="530" width="90" height="110" rx="4"/>
-            <rect x="705" y="530" width="90" height="110" rx="4"/>
-            <rect x="1125" y="530" width="90" height="110" rx="4"/>
-            <rect x="1435" y="530" width="90" height="110" rx="4"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- Z-Sandwiched 夹层巨幅标题 -->
-      <div class="cover-title-layer" data-speed="0.65" data-plane="mid">
-        <h1 class="cover-monumental">糖水机</h1>
-        <div class="cover-sub-tag">TONGSEOI MACHINE · v3.1</div>
-      </div>
-
-      <!-- z-mid: 半透明琥珀糖水玻璃器皿与定焦镜头轮廓，轻度叠压巨幅标题下缘 -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="amberGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.24"/>
-              <stop offset="50%" stop-color="#2a1e17" stop-opacity="0.88"/>
-              <stop offset="100%" stop-color="#14100d" stop-opacity="0.96"/>
-            </linearGradient>
-            <radialGradient id="lensCoating" cx="45%" cy="38%" r="55%">
-              <stop offset="0%" stop-color="#4a6b65" stop-opacity="0.45"/>
-              <stop offset="55%" stop-color="#d98a3c" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#14110f" stop-opacity="0.92"/>
-            </radialGradient>
-          </defs>
-          <!-- 镜头/玻璃碗底座上升轮廓 -->
-          <path d="M680,1080 L725,650 Q960,575 1195,650 L1240,1080 Z" fill="url(#amberGlass)" stroke="#f0b36a" stroke-opacity="0.42" stroke-width="1.5"/>
-          <ellipse cx="960" cy="650" rx="235" ry="42" fill="url(#lensCoating)" stroke="#f0b36a" stroke-opacity="0.55" stroke-width="1.5"/>
-          <ellipse cx="960" cy="650" rx="175" ry="26" fill="none" stroke="#4a6b65" stroke-opacity="0.55" stroke-width="1.2"/>
-          <!-- 镜头刻度环 -->
-          <line x1="770" y1="735" x2="1150" y2="735" stroke="#f0b36a" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="6 10"/>
-          <text x="960" y="724" text-anchor="middle" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13" opacity="0.65" letter-spacing="4">50mm · f/1.4 · TONGSEOI OPTICS</text>
-        </svg>
-      </div>
-
-      <!-- z-near: 近镜失焦木质满洲窗格与暖光灯笼边缘 -->
-      <div class="layer z-near" data-speed="2.4" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <filter id="s0Bokeh"><feGaussianBlur stdDeviation="3.5"/></filter>
-            <radialGradient id="lanternWarm" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.82"/>
-              <stop offset="60%" stop-color="#b84339" stop-opacity="0.38"/>
-              <stop offset="100%" stop-color="#14110f" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <g filter="url(#s0Bokeh)">
-            <rect x="0" y="0" width="165" height="1080" fill="#0d0a08" fill-opacity="0.92"/>
-            <rect x="1755" y="0" width="165" height="1080" fill="#0d0a08" fill-opacity="0.92"/>
-            <line x1="165" y1="0" x2="165" y2="1080" stroke="#d98a3c" stroke-opacity="0.25" stroke-width="2"/>
-            <line x1="1755" y1="0" x2="1755" y2="1080" stroke="#d98a3c" stroke-opacity="0.25" stroke-width="2"/>
-            <circle cx="170" cy="210" r="95" fill="url(#lanternWarm)"/>
-            <circle cx="1750" cy="240" r="85" fill="url(#lanternWarm)"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="cover-quote-pocket">
-        <p class="cover-quote">「把人从画面里抽走，背后依然应该是一个正常运作的世界。」</p>
-        <p class="cover-desc">一套面向 AI 生图的影像美学与叙事判断系统 · 甜而不腻，美得有来处</p>
-      </div>
-
-      <div class="scroll-cue" id="scrollCue">
-        <span>向下滚动探索糖水机架构</span>
-        <div class="scroll-cue-line"></div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCENE 1: 世界先于人存在（四套环境与构图协议）
-         ==================================================================== -->
-    <section class="scene" data-scene="1" aria-label="第 2 幕：世界先于人存在">
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="s1Night" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#171412"/>
-              <stop offset="58%" stop-color="#241c17"/>
-              <stop offset="100%" stop-color="#120f0d"/>
-            </linearGradient>
-            <linearGradient id="wetRoad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#d98a3c" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#14110f" stop-opacity="0.95"/>
-            </linearGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="url(#s1Night)"/>
-          <!-- 雨后微湿路面反光 -->
-          <rect x="0" y="760" width="1920" height="320" fill="url(#wetRoad)"/>
-          <!-- 远景街灯暖光倒影 -->
-          <ellipse cx="1220" cy="860" rx="220" ry="22" fill="#f0b36a" opacity="0.18"/>
-          <ellipse cx="1560" cy="890" rx="180" ry="18" fill="#4a6b65" opacity="0.22"/>
-        </svg>
-      </div>
-
-      <!-- z-mid: 日常运转世界锚点（木质柜台、晾衣绳、公交站牌、发光招牌） -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <!-- 晾衣绳与微风轮廓 -->
-          <path d="M960,210 Q1380,295 1860,180" fill="none" stroke="#d6c8b8" stroke-opacity="0.35" stroke-width="1.5"/>
-          <polygon points="1180,248 1245,254 1238,340 1175,332" fill="#2c231d" stroke="#d6c8b8" stroke-opacity="0.2"/>
-          <polygon points="1310,255 1370,256 1365,335 1306,330" fill="#4a6b65" fill-opacity="0.45" stroke="#d6c8b8" stroke-opacity="0.22"/>
-          <!-- 真实文字载体：暖光糖水铺招牌 -->
-          <g transform="translate(1080, 390)">
-            <rect x="0" y="0" width="320" height="92" rx="6" fill="#2a1912" stroke="#f0b36a" stroke-opacity="0.7" stroke-width="1.5"/>
-            <text x="160" y="54" text-anchor="middle" fill="#f6efe6" font-family="Noto Serif SC, serif" font-size="30" letter-spacing="8">老街炖品 · 糖水</text>
-            <text x="160" y="78" text-anchor="middle" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="3">OPEN 14:00 - 01:00</text>
-          </g>
-          <!-- 公交站牌 -->
-          <g transform="translate(1520, 440)">
-            <rect x="34" y="0" width="6" height="360" fill="#4a403a"/>
-            <rect x="0" y="20" width="74" height="120" rx="4" fill="#1f2c2a" stroke="#f6efe6" stroke-opacity="0.45"/>
-            <text x="37" y="56" text-anchor="middle" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">BUS 18</text>
-            <line x1="14" y1="74" x2="60" y2="74" stroke="#f0b36a" stroke-opacity="0.6"/>
-            <line x1="14" y1="92" x2="54" y2="92" stroke="#d6c8b8" stroke-opacity="0.4"/>
-            <line x1="14" y1="108" x2="58" y2="108" stroke="#d6c8b8" stroke-opacity="0.4"/>
-          </g>
-          <!-- 木质柜台与暖光桌面 -->
-          <rect x="980" y="650" width="640" height="150" rx="4" fill="#221914" stroke="#d98a3c" stroke-opacity="0.32"/>
-          <rect x="1010" y="622" width="120" height="28" rx="3" fill="#3a2920"/>
-        </svg>
-      </div>
-
-      <!-- z-near: 弱前景暗色拱门边缘与咖啡馆磨砂玻璃隔断 -->
-      <div class="layer z-near" data-speed="2.4" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <path d="M1680,0 L1920,0 L1920,1080 L1760,1080 Q1710,540 1680,0 Z" fill="#0c0a08" fill-opacity="0.88"/>
-          <rect x="0" y="780" width="240" height="300" fill="#4a6b65" fill-opacity="0.14" stroke="#f6efe6" stroke-opacity="0.15"/>
-        </svg>
-      </div>
-
-      <div class="copy-scrim copy-scrim--left"></div>
-      <div class="copy-pocket copy-pocket--left">
-        <div class="scene-eyebrow">02 · 四套环境与构图协议</div>
-        <h2 class="scene-headline">世界不是为了拍照才开始运转</h2>
-        <p class="scene-body">
-          拒绝悬浮失重的真空糖水片。内置四套环境与构图协议：场景必须留有使用痕迹，世界锚点覆盖 8–14 个具名元素与 3 类以上运转系统（后景 ≥ 前景 + 中景），文字附着于真实载体，前景只做氛围不抢主体。
-        </p>
-        <div class="scene-meta-row">
-          <span>具名元素 <strong>8–14 个</strong></span>
-          <span>运转系统 <strong>≥ 3 类</strong></span>
-          <span>景深配比 <strong>后景 ≥ 前景+中景</strong></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCENE 2: 两阶段流水线（创意菜单 → 完整配方）
-         ==================================================================== -->
-    <section class="scene" data-scene="2" aria-label="第 3 幕：两阶段流水线">
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <radialGradient id="safelight" cx="30%" cy="46%" r="58%">
-              <stop offset="0%" stop-color="#b84339" stop-opacity="0.34"/>
-              <stop offset="52%" stop-color="#2a1714" stop-opacity="0.6"/>
-              <stop offset="100%" stop-color="#14110f"/>
-            </radialGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="#14110f"/>
-          <rect width="1920" height="1080" fill="url(#safelight)"/>
-          <!-- 暗房观片灯箱网格 -->
-          <g stroke="#f0b36a" stroke-opacity="0.09" stroke-width="1">
-            <line x1="160" y1="0" x2="160" y2="1080"/>
-            <line x1="420" y1="0" x2="420" y2="1080"/>
-            <line x1="680" y1="0" x2="680" y2="1080"/>
-            <line x1="940" y1="0" x2="940" y2="1080"/>
-            <line x1="0" y1="240" x2="1920" y2="240"/>
-            <line x1="0" y1="540" x2="1920" y2="540"/>
-            <line x1="0" y1="840" x2="1920" y2="840"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- z-mid: 胶片取景框与真实器材参数行 -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <g transform="translate(160, 210)">
-            <!-- 阶段一：创意菜单卡片 -->
-            <rect x="0" y="0" width="360" height="220" rx="8" fill="#1c1613" fill-opacity="0.9" stroke="#f0b36a" stroke-opacity="0.45"/>
-            <text x="26" y="42" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">STAGE 01 · 创意菜单</text>
-            <text x="26" y="84" fill="#f6efe6" font-size="22" font-weight="600">25 条 / 批 · 50–80 字</text>
-            <text x="26" y="124" fill="#d6c8b8" font-size="14">对齐 7 大必选维度</text>
-            <text x="26" y="156" fill="#d6c8b8" font-size="13" opacity="0.72">光影 · 场景 · 穿搭 · 姿态 · 情绪 · 机位 · 叙事</text>
-
-            <!-- 箭头连接 -->
-            <line x1="180" y1="220" x2="180" y2="288" stroke="#f0b36a" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-            <!-- 阶段二：光学取景框与真实参数行 -->
-            <rect x="0" y="290" width="740" height="330" rx="10" fill="#181310" fill-opacity="0.92" stroke="#f6efe6" stroke-opacity="0.42" stroke-width="1.5"/>
-            <!-- 取景器四角标线 -->
-            <path d="M24,334 L24,314 L44,314 M696,314 L716,314 L716,334 M24,576 L24,596 L44,596 M696,596 L716,596 L716,576"
-                  fill="none" stroke="#f0b36a" stroke-width="2"/>
-            <circle cx="370" cy="445" r="46" fill="none" stroke="#b84339" stroke-opacity="0.6" stroke-width="1.2"/>
-            <line x1="350" y1="445" x2="390" y2="445" stroke="#b84339" stroke-opacity="0.7"/>
-            <line x1="370" y1="425" x2="370" y2="465" stroke="#b84339" stroke-opacity="0.7"/>
-
-            <text x="44" y="356" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">STAGE 02 · 完整配方 (20 条/批 · 900–1400 字)</text>
-            <text x="44" y="544" fill="#d6c8b8" font-size="14" opacity="0.85">纯可拍摄中文正文 · 彻底禁用 masterpiece / 8k 无效标签</text>
-            <rect x="34" y="564" width="672" height="36" rx="4" fill="#261d18"/>
-            <text x="370" y="587" text-anchor="middle" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="14">Leica SL2-S · 50mm f/1.4 · 1/250s · ISO 400 · 5200K</text>
-          </g>
-        </svg>
-      </div>
-
-      <!-- z-near: 暗房放大镜环与胶片齿孔边框 -->
-      <div class="layer z-near" data-speed="2.5" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <circle cx="140" cy="880" r="210" fill="none" stroke="#2d241e" stroke-width="26"/>
-          <circle cx="140" cy="880" r="196" fill="none" stroke="#f0b36a" stroke-opacity="0.24" stroke-width="1.5"/>
-          <!-- 右侧胶片齿孔 -->
-          <rect x="1840" y="0" width="80" height="1080" fill="#0d0a08"/>
-          <g fill="#261e1a">
-            <rect x="1862" y="80" width="32" height="44" rx="5"/>
-            <rect x="1862" y="190" width="32" height="44" rx="5"/>
-            <rect x="1862" y="300" width="32" height="44" rx="5"/>
-            <rect x="1862" y="410" width="32" height="44" rx="5"/>
-            <rect x="1862" y="520" width="32" height="44" rx="5"/>
-            <rect x="1862" y="630" width="32" height="44" rx="5"/>
-            <rect x="1862" y="740" width="32" height="44" rx="5"/>
-            <rect x="1862" y="850" width="32" height="44" rx="5"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="copy-scrim copy-scrim--right"></div>
-      <div class="copy-pocket copy-pocket--right">
-        <div class="scene-eyebrow">03 · 两阶段流水线</div>
-        <h2 class="scene-headline">两阶段分离，拒绝盲盒抽卡</h2>
-        <p class="scene-body">
-          阶段一以 25 条/批输出 50–80 字创意菜单，对齐 7 大必选维度；阶段二以 20 条/批扩写为 900–1400 字（上限 2100 字）纯可拍摄中文正文与真实器材参数行。彻底禁用 masterpiece、8k 等无效质量标签。
-        </p>
-        <div class="scene-meta-row">
-          <span>阶段一 <strong>25条/批 · 7维度</strong></span>
-          <span>阶段二 <strong>900–1400字</strong></span>
-          <span>输出格式 <strong>支持 A / B / C</strong></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCENE 3: 克制的秩序与视觉代偿（美学判定引擎）
-         ==================================================================== -->
-    <section class="scene" data-scene="3" aria-label="第 4 幕：克制的秩序与视觉代偿">
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="galleryWall" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#221c18"/>
-              <stop offset="55%" stop-color="#171310"/>
-              <stop offset="100%" stop-color="#110e0c"/>
-            </linearGradient>
-            <linearGradient id="lightBeam" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f0b36a" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#f0b36a" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="url(#galleryWall)"/>
-          <!-- 斜向建筑光比光束 -->
-          <polygon points="880,0 1320,0 1920,760 1440,1080" fill="url(#lightBeam)"/>
-          <polygon points="1420,0 1660,0 1920,380 1920,620" fill="url(#lightBeam)" opacity="0.6"/>
-        </svg>
-      </div>
-
-      <!-- z-mid: 几何光学棱镜 + 六维发色与单一主体焦点标尺图 -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <g transform="translate(1050, 210)">
-            <!-- 主焦点同心标尺 -->
-            <circle cx="340" cy="320" r="240" fill="none" stroke="#f6efe6" stroke-opacity="0.16" stroke-width="1"/>
-            <circle cx="340" cy="320" r="165" fill="none" stroke="#f0b36a" stroke-opacity="0.38" stroke-width="1.2" stroke-dasharray="8 6"/>
-            <polygon points="340,130 505,415 175,415" fill="#4a6b65" fill-opacity="0.14" stroke="#f0b36a" stroke-opacity="0.6" stroke-width="1.5"/>
-            <circle cx="340" cy="320" r="10" fill="#f0b36a"/>
-            <!-- 标注节点 -->
-            <text x="340" y="106" text-anchor="middle" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="13">SINGLE PRIMARY BODY-LINE</text>
-            <text x="530" y="425" fill="#d6c8b8" font-size="14">六维发色系统</text>
-            <text x="150" y="425" text-anchor="end" fill="#d6c8b8" font-size="14">视觉代偿翻译</text>
-            <!-- 四级门禁色标 -->
-            <g transform="translate(120, 520)">
-              <rect x="0" y="0" width="440" height="48" rx="24" fill="#14110f" fill-opacity="0.85" stroke="#f6efe6" stroke-opacity="0.18"/>
-              <circle cx="42" cy="24" r="6" fill="#4a89c8"/>
-              <text x="56" y="29" fill="#d6c8b8" font-size="13">方向守卫</text>
-              <circle cx="152" cy="24" r="6" fill="#b84339"/>
-              <text x="166" y="29" fill="#d6c8b8" font-size="13">绝对禁止</text>
-              <circle cx="262" cy="24" r="6" fill="#e0a84b"/>
-              <text x="276" y="29" fill="#d6c8b8" font-size="13">条件豁免</text>
-              <circle cx="368" cy="24" r="6" fill="#4a8a6f"/>
-              <text x="382" y="29" fill="#d6c8b8" font-size="13">优化</text>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <!-- z-near: 百叶窗光条与近镜遮光罩剪影 -->
-      <div class="layer z-near" data-speed="2.5" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <g fill="#0c0a08" fill-opacity="0.82">
-            <polygon points="0,0 260,0 0,210"/>
-            <polygon points="1920,860 1640,1080 1920,1080"/>
-          </g>
-          <g stroke="#f0b36a" stroke-opacity="0.14" stroke-width="18">
-            <line x1="1580" y1="0" x2="1920" y2="180"/>
-            <line x1="1680" y1="0" x2="1920" y2="120"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="copy-scrim copy-scrim--left"></div>
-      <div class="copy-pocket copy-pocket--left">
-        <div class="scene-eyebrow">04 · 美学判定引擎</div>
-        <h2 class="scene-headline">一帧只成全一种焦点</h2>
-        <p class="scene-body">
-          五类身体线条严格互斥选一，靠服装设计自然呈现；六维发色系统与视觉代偿机制将所有抽象机位翻译为画面可见细节。内置四级禁令门禁（方向守卫 / 绝对禁止 / 有条件豁免 / 优化建议），守住明亮、健康的情绪边界。
-        </p>
-        <div class="scene-meta-row">
-          <span>焦点法则 <strong>五类线条严格互斥</strong></span>
-          <span>发色系统 <strong>6 维度控制</strong></span>
-          <span>门禁体系 <strong>4 级审校</strong></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCENE 4: 大，不等于重（151 万字符结构化参照库）
-         ==================================================================== -->
-    <section class="scene" data-scene="4" aria-label="第 5 幕：151 万字符结构化参照库">
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="atelierBg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#261e18"/>
-              <stop offset="55%" stop-color="#1b1511"/>
-              <stop offset="100%" stop-color="#120e0c"/>
-            </linearGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="url(#atelierBg)"/>
-          <!-- 高挑半透明亚麻帘幕 -->
-          <g fill="#f6efe6" fill-opacity="0.035">
-            <rect x="120" y="0" width="140" height="1080"/>
-            <rect x="340" y="0" width="180" height="1080"/>
-            <rect x="610" y="0" width="110" height="1080"/>
-          </g>
-          <!-- 浮动光尘 -->
-          <circle cx="380" cy="260" r="2.2" fill="#f0b36a" opacity="0.5"/>
-          <circle cx="520" cy="410" r="1.6" fill="#f6efe6" opacity="0.4"/>
-          <circle cx="290" cy="640" r="2.5" fill="#f0b36a" opacity="0.35"/>
-          <circle cx="710" cy="310" r="1.8" fill="#f6efe6" opacity="0.45"/>
-        </svg>
-      </div>
-
-      <!-- z-mid: 五槽位穿搭语法卡片 + 参照库体量可视化 -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <g transform="translate(150, 195)">
-            <!-- 五槽位语法栈 -->
-            <rect x="0" y="0" width="660" height="86" rx="10" fill="#1e1814" stroke="#f0b36a" stroke-opacity="0.5"/>
-            <text x="28" y="36" fill="#f0b36a" font-family="JetBrains Mono, monospace" font-size="13">SLOT 01 / 05 · 五槽位穿搭语法</text>
-            <text x="28" y="66" fill="#f6efe6" font-size="18">主体 · 外套 · 鞋 · 附件 · 腿袜门禁（彩色最多一种）</text>
-
-            <rect x="28" y="114" width="660" height="165" rx="10" fill="#181310" stroke="#f6efe6" stroke-opacity="0.22"/>
-            <text x="56" y="158" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13">MAIN FILE · 主文件内置</text>
-            <text x="56" y="214" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="38" font-weight="500">185 穿搭  /  288 姿态</text>
-            <text x="56" y="252" fill="#d6c8b8" font-size="14" opacity="0.8">即插即用，覆盖绝大多数日常与艺术写实场景</text>
-
-            <rect x="56" y="308" width="660" height="190" rx="10" fill="#1a2220" fill-opacity="0.72" stroke="#4a6b65" stroke-width="1.5"/>
-            <text x="84" y="352" fill="#a6d4cb" font-family="JetBrains Mono, monospace" font-size="13">EXTERNAL REFERENCE · 按需翻阅（默认零上下文负担）</text>
-            <text x="84" y="410" fill="#f6efe6" font-family="JetBrains Mono, monospace" font-size="40" font-weight="500">1,407 套 · 151 万字符</text>
-            <text x="84" y="454" fill="#d6c8b8" font-family="JetBrains Mono, monospace" font-size="13">Tongseoi Machine.reference.outfits.md</text>
-          </g>
-        </svg>
-      </div>
-
-      <!-- z-near: 近镜黄铜量尺与裁缝剪刀轮廓 -->
-      <div class="layer z-near" data-speed="2.6" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <!-- 顶部黄铜量尺 -->
-          <rect x="0" y="36" width="520" height="28" fill="#3a291a" fill-opacity="0.85" stroke="#f0b36a" stroke-opacity="0.4"/>
-          <g stroke="#f0b36a" stroke-opacity="0.5" stroke-width="1.5">
-            <line x1="60" y1="36" x2="60" y2="52"/>
-            <line x1="120" y1="36" x2="120" y2="58"/>
-            <line x1="180" y1="36" x2="180" y2="52"/>
-            <line x1="240" y1="36" x2="240" y2="58"/>
-            <line x1="300" y1="36" x2="300" y2="52"/>
-            <line x1="360" y1="36" x2="360" y2="58"/>
-            <line x1="420" y1="36" x2="420" y2="52"/>
-          </g>
-          <!-- 右下角暗色遮挡 -->
-          <polygon points="1720,1080 1920,820 1920,1080" fill="#0d0a08" fill-opacity="0.88"/>
-        </svg>
-      </div>
-
-      <div class="copy-scrim copy-scrim--right"></div>
-      <div class="copy-pocket copy-pocket--right">
-        <div class="scene-eyebrow">05 · 大，不等于重</div>
-        <h2 class="scene-headline">1,407 套真实穿搭，按需翻阅</h2>
-        <p class="scene-body">
-          主文件内置 185 套真实穿搭组合与 288 组姿态库，彩色最多一种且腿袜默认门禁。独立附带 151 万字符参照库（Tongseoi Machine.reference.outfits.md），默认零上下文负担，仅在拓展边界时局部读取数行。
-        </p>
-        <div class="scene-meta-row">
-          <span>内置库 <strong>185穿搭 / 288姿态</strong></span>
-          <span>独立参照库 <strong>1,407套 / 151万字</strong></span>
-          <span>加载策略 <strong>按需局部读取</strong></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SCENE 5: 零安装上手（Finale）
-         ==================================================================== -->
-    <section class="scene" data-scene="5" aria-label="第 6 幕：零安装上手">
-      <div class="layer z-scene" data-speed="0.35" data-plane="scene">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="dawnSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#171310"/>
-              <stop offset="52%" stop-color="#2c1e16"/>
-              <stop offset="76%" stop-color="#5c3620"/>
-              <stop offset="100%" stop-color="#14100d"/>
-            </linearGradient>
-          </defs>
-          <rect width="1920" height="1080" fill="url(#dawnSky)"/>
-          <!-- 晨曦琥珀水面反光 -->
-          <line x1="0" y1="740" x2="1920" y2="740" stroke="#f0b36a" stroke-opacity="0.35" stroke-width="1.5"/>
-          <ellipse cx="960" cy="790" rx="520" ry="38" fill="#f0b36a" opacity="0.16"/>
-          <ellipse cx="960" cy="860" rx="340" ry="20" fill="#d98a3c" opacity="0.12"/>
-        </svg>
-      </div>
-
-      <!-- z-mid: 底部居中旁轴相机与定焦镜头轮廓 -->
-      <div class="layer z-mid" data-speed="1.0" data-plane="mid">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <g transform="translate(680, 740)">
-            <rect x="0" y="60" width="560" height="240" rx="18" fill="#16120f" stroke="#f0b36a" stroke-opacity="0.45" stroke-width="1.5"/>
-            <rect x="44" y="34" width="110" height="26" rx="6" fill="#211b17" stroke="#f0b36a" stroke-opacity="0.35"/>
-            <rect x="430" y="38" width="76" height="22" rx="4" fill="#211b17" stroke="#f0b36a" stroke-opacity="0.35"/>
-            <circle cx="280" cy="180" r="96" fill="#110e0c" stroke="#f0b36a" stroke-opacity="0.6" stroke-width="2"/>
-            <circle cx="280" cy="180" r="68" fill="#1d2826" fill-opacity="0.65" stroke="#4a6b65" stroke-width="1.5"/>
-            <circle cx="280" cy="180" r="32" fill="#0c0a08"/>
-            <circle cx="262" cy="162" r="9" fill="#f0b36a" opacity="0.45"/>
-          </g>
-        </svg>
-      </div>
-
-      <!-- z-near: 近镜光圈叶片与折射玻璃边缘 -->
-      <div class="layer z-near" data-speed="2.4" data-plane="near">
-        <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
-          <polygon points="0,0 220,0 0,240" fill="#0d0a08" fill-opacity="0.86"/>
-          <polygon points="1920,0 1700,0 1920,240" fill="#0d0a08" fill-opacity="0.86"/>
-          <polygon points="0,1080 200,1080 0,880" fill="#0d0a08" fill-opacity="0.86"/>
-          <polygon points="1920,1080 1720,1080 1920,880" fill="#0d0a08" fill-opacity="0.86"/>
-        </svg>
-      </div>
-
-      <div class="copy-scrim copy-scrim--center"></div>
-      <div class="copy-pocket copy-pocket--center">
-        <div class="scene-eyebrow">06 · 零安装 · 开箱即用</div>
-        <h2 class="scene-headline">零安装，把审美判断编译进你的 AI</h2>
-        <p class="scene-body">
-          无需 API Key。将 Tongseoi Machine.md 作为 Skill 或 System Prompt 导入 Claude、ChatGPT、Gemini，即可为 Midjourney、Stable Diffusion、即梦、可灵、Nano Banana 输出稳定、有呼吸感的影像配方。
-        </p>
-        <div class="finale-actions">
-          <button type="button" class="pill-btn pill-btn--primary" data-open-dialog="specs-dialog">查看系统规格手册</button>
-          <button type="button" class="pill-btn" data-open-dialog="guide-dialog">首次使用指南</button>
-          <a class="pill-btn" href="https://github.com/Slevin-Wong/Tongseoi-Machine" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a>
-        </div>
-        <p class="license-note">MIT License · Slevin-Wong/Tongseoi-Machine · Take me. Remix me. Build on me. Ship me.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ======================================================================
-       原生 <dialog> 弹窗 1：系统规格与美学架构
-       ====================================================================== -->
-  <dialog class="spec-dialog" id="specs-dialog" aria-labelledby="specsDialogTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <h3 class="dialog-title" id="specsDialogTitle">系统规格与美学架构</h3>
-          <p class="dialog-sub">Tongseoi Machine v3.1 · 基于 README.md 与 Tongseoi Machine.md 实测数据</p>
-        </div>
-        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">&times;</button>
-      </div>
-      <div class="dialog-body">
-        <div class="filter-tabs" id="specFilters" role="tablist" aria-label="按模块筛选">
-          <button type="button" class="filter-tab is-active" data-filter="all">全部模块</button>
-          <button type="button" class="filter-tab" data-filter="protocol">核心协议</button>
-          <button type="button" class="filter-tab" data-filter="pipeline">两阶段规格</button>
-          <button type="button" class="filter-tab" data-filter="library">美学库数据</button>
-          <button type="button" class="filter-tab" data-filter="boundary">适用边界</button>
-        </div>
-
-        <!-- 模块 1：两阶段流程对比 -->
-        <div class="spec-section" data-cat="pipeline">
-          <h4 class="spec-section-title">两阶段流程规格对比</h4>
-          <div class="spec-table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th>阶段</th>
-                  <th>单批产量</th>
-                  <th>字数规范</th>
-                  <th>核心要求与输出格式</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>阶段一 · 创意菜单</td>
-                  <td>25 条 / 批</td>
-                  <td>50–80 字 / 条</td>
-                  <td>强制对齐 7 大必选维度，快速筛选方向，拒绝盲盒抽卡</td>
-                </tr>
-                <tr>
-                  <td>阶段二 · 完整配方</td>
-                  <td>20 条 / 批</td>
-                  <td>900–1400 字（上限 2100 字）</td>
-                  <td>纯可拍摄中文正文 + 真实器材参数行；支持格式 A / B / C；彻底禁用 masterpiece / 8k 等无效标签</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 模块 2：元素量自检预算 & 四级禁令系统 -->
-        <div class="spec-section" data-cat="protocol">
-          <h4 class="spec-section-title">元素量自检预算与四级禁令门禁</h4>
-          <div class="metrics-grid" style="margin-bottom: 1rem;">
-            <div class="metric-box">
-              <div class="metric-val">8–14 个</div>
-              <div class="metric-label">单帧具名环境元素预算</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">≥ 3 类</div>
-              <div class="metric-label">独立世界运转锚点系统</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">后景 ≥ 前+中</div>
-              <div class="metric-label">景深信息密度配比原则</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">单一 ≤ 4</div>
-              <div class="metric-label">单一系统元素上限防堆砌</div>
-            </div>
-          </div>
-          <div class="gate-list">
-            <div class="gate-item"><strong>🔵 方向守卫</strong>守住明亮、健康、有呼吸感的整体审美基调。</div>
-            <div class="gate-item"><strong>🔴 绝对禁止</strong>阻断无效质量词、悬浮真空背景与破坏叙事真实的要素。</div>
-            <div class="gate-item"><strong>🟡 有条件豁免</strong>特定题材下允许按条件解锁的边界表达。</div>
-            <div class="gate-item"><strong>🟢 优化建议</strong>通过视觉代偿将抽象机位翻译为画面可见细节。</div>
-          </div>
-        </div>
-
-        <!-- 模块 3：穿搭与姿态库数据 -->
-        <div class="spec-section" data-cat="library">
-          <h4 class="spec-section-title">穿搭与姿态参照库</h4>
-          <div class="metrics-grid">
-            <div class="metric-box">
-              <div class="metric-val">5 槽位语法</div>
-              <div class="metric-label">主体 / 外套 / 鞋 / 附件 / 腿袜门禁</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">185 套</div>
-              <div class="metric-label">主文件内置真实穿搭组合</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">288 组</div>
-              <div class="metric-label">主文件内置自然姿态库</div>
-            </div>
-            <div class="metric-box">
-              <div class="metric-val">1,407 套</div>
-              <div class="metric-label">独立参照库（151 万字符，按需读取）</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 模块 4：适用边界 -->
-        <div class="spec-section" data-cat="boundary">
-          <h4 class="spec-section-title">不适合哪些使用场景？</h4>
-          <div class="gate-list">
-            <div class="gate-item"><strong>只想一句话盲抽</strong>如果你更喜欢输入 10 个词碰运气，糖水机的两阶段审校会显得过于严谨。</div>
-            <div class="gate-item"><strong>偏好极简轻量化</strong>本系统追求真实世界运转与可拍摄细节，不以极短提示词为目标。</div>
-            <div class="gate-item"><strong>「什么样都行」</strong>系统内置明确的美学判断与互斥约束，专为追求稳定质感的创作者设计。</div>
-          </div>
-        </div>
-      </div>
+  <div class="boot live" id="boot">
+    <div class="boot-in">
+      <p>TONGSEOI MACHINE · INITIALIZING OPTICS</p>
+      <div class="boot-bar"><i id="bootBar"></i></div>
     </div>
-  </dialog>
+  </div>
+</div>
 
-  <!-- ======================================================================
-       原生 <dialog> 弹窗 2：快速上手与指令示例
-       ====================================================================== -->
-  <dialog class="spec-dialog" id="guide-dialog" aria-labelledby="guideDialogTitle">
-    <div class="dialog-shell">
-      <div class="dialog-header">
-        <div>
-          <h3 class="dialog-title" id="guideDialogTitle">快速上手与指令示例</h3>
-          <p class="dialog-sub">无需安装环境与 API Key，3 步完成首次创作</p>
-        </div>
-        <button type="button" class="dialog-close" data-close-dialog aria-label="关闭弹窗">&times;</button>
-      </div>
-      <div class="dialog-body">
-        <div class="step-list">
-          <div class="step-card">
-            <div class="step-num">STEP 01</div>
-            <div class="step-title">导入主文件 Tongseoi Machine.md</div>
-            <div class="step-desc">将仓库中的 <code>Tongseoi Machine.md</code> 作为 Skill、Project 知识库或 System Prompt 导入 Claude、ChatGPT 或 Gemini。</div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">STEP 02</div>
-            <div class="step-title">先要一批「创意菜单」（阶段一）</div>
-            <div class="step-desc">直接发一句方向需求，系统会按 25 条/批输出 50–80 字的高密度创意菜单，点击下方按钮一键复制测试指令：</div>
-            <div class="prompt-starters">
-              <button type="button" class="copy-chip" data-copy="给我 25 个创意，主题是雨后老街糖水铺与骑楼傍晚">📋 复制：给我 25 个创意（骑楼傍晚）</button>
-              <button type="button" class="copy-chip" data-copy="给我 25 个创意，冬日暖阳咖啡馆与胶片日常质感">📋 复制：给我 25 个创意（冬日咖啡馆）</button>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">STEP 03</div>
-            <div class="step-title">选号扩写为「完整配方」（阶段二）</div>
-            <div class="step-desc">挑出喜欢的编号让系统展开为 900–1400 字纯可拍摄正文与器材参数行，直接投入 Midjourney、即梦、可灵或 Nano Banana：</div>
-            <div class="prompt-starters">
-              <button type="button" class="copy-chip" data-copy="执行 1-10 号">📋 复制：执行 1-10 号</button>
-              <button type="button" class="copy-chip" data-copy="用格式A输出 3、7、12 号，偏重自然光比与环境层次">📋 复制：用格式A输出 3、7、12 号</button>
-            </div>
-          </div>
-        </div>
-        <div class="ref-note">
-          <strong>关于独立参照库（Tongseoi Machine.reference.outfits.md）：</strong>
-          该文件包含 1,407 套穿搭与 151 万字符，<strong>默认无需导入</strong>，以保持对话零上下文负担；仅当你需要大幅拓展穿搭边界时，再由代理按需局部读取数行即可。
-        </div>
-      </div>
-    </div>
-  </dialog>
+<script>
+(()=>{'use strict';
 
-  <!-- 复制成功提示 Toast -->
-  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">已复制到剪贴板</div>
+const REPO_URL = 'https://github.com/Slevin-Wong/Tongseoi-Machine';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const splitChars = (str, startIdx = 0) => {
+  // Keep CJK closing/trailing punctuation glued to the preceding glyph so it never orphans onto a new line
+  const raw = [...str], tokens = [];
+  for (const ch of raw) {
+    if (/[，。、？！：；」』）》】.,!?]/.test(ch) && tokens.length && tokens[tokens.length - 1] !== ' ') {
+      tokens[tokens.length - 1] += ch;
+    } else {
+      tokens.push(ch);
+    }
+  }
+  return tokens.map((tok, i) => tok === ' '
+    ? '<span class="ch-sp"></span>'
+    : `<span class="ch" style="--i:${startIdx + i}">${esc(tok)}</span>`
+  ).join('');
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  <script>
-    (function () {
-      'use strict';
-
-      /* ======================================================================
-         1. 固定视口舞台 2.5D 视差引擎 (全行程无空白帧 + 反向指针视差)
-         ====================================================================== */
-      function initParallaxEngine() {
-        const scenes = Array.from(document.querySelectorAll('.scene'));
-        const header = document.getElementById('cornerHeader');
-        const scrollCue = document.getElementById('scrollCue');
-        const progressRail = document.getElementById('progressRail');
-        const railIndex = document.getElementById('railIndex');
-        const railFill = document.getElementById('railFill');
-        const railDots = Array.from(document.querySelectorAll('.rail-dot'));
-        const totalScenes = scenes.length;
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        let targetP = 0;
-        let currentP = 0;
-        let pointerX = 0;
-        let pointerY = 0;
-        let smoothPointerX = 0;
-        let smoothPointerY = 0;
-
-        function clamp(val, min, max) {
-          return Math.max(min, Math.min(max, val));
-        }
-
-        function getMaxScroll() {
-          return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        }
-
-        function readScrollProgress() {
-          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-          targetP = clamp(scrollTop / getMaxScroll(), 0, 1);
-        }
-
-        function scrollToScene(index) {
-          const clampedIdx = clamp(index, 0, totalScenes - 1);
-          const targetY = (clampedIdx / (totalScenes - 1)) * getMaxScroll();
-          window.scrollTo({
-            top: targetY,
-            behavior: reducedMotion ? 'auto' : 'smooth'
-          });
-        }
-
-        window.addEventListener('scroll', readScrollProgress, { passive: true });
-        window.addEventListener('resize', readScrollProgress, { passive: true });
-
-        // 桌面端鼠标指针视差
-        window.addEventListener('mousemove', (e) => {
-          if (reducedMotion) return;
-          pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
-          pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
-        }, { passive: true });
-
-        // 键盘导航：上下键 / 翻页键 / Home / End
-        window.addEventListener('keydown', (e) => {
-          if (document.querySelector('dialog[open]')) return;
-          const activeIdx = clamp(Math.round(targetP * (totalScenes - 1)), 0, totalScenes - 1);
-          if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-            e.preventDefault();
-            scrollToScene(activeIdx + 1);
-          } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-            e.preventDefault();
-            scrollToScene(activeIdx - 1);
-          } else if (e.key === 'Home') {
-            e.preventDefault();
-            scrollToScene(0);
-          } else if (e.key === 'End') {
-            e.preventDefault();
-            scrollToScene(totalScenes - 1);
-          }
-        });
-
-        document.getElementById('scrollTopBtn').addEventListener('click', () => scrollToScene(0));
-        railDots.forEach((dot) => {
-          dot.addEventListener('click', () => {
-            scrollToScene(Number(dot.getAttribute('data-scene-target')));
-          });
-        });
-
-        function renderFrame() {
-          const lerp = reducedMotion ? 1 : 0.11;
-          currentP += (targetP - currentP) * lerp;
-          smoothPointerX += (pointerX - smoothPointerX) * 0.08;
-          smoothPointerY += (pointerY - smoothPointerY) * 0.08;
-
-          // 顶栏显隐 (p = 0 严格隐藏，滚动 p > 0.03 后渐显)
-          const showHeader = currentP > 0.03;
-          if (showHeader) {
-            header.classList.add('is-visible');
-            header.removeAttribute('inert');
-            progressRail.classList.add('is-prominent');
-          } else {
-            header.classList.remove('is-visible');
-            header.setAttribute('inert', '');
-            progressRail.classList.remove('is-prominent');
-          }
-
-          if (scrollCue) {
-            scrollCue.style.opacity = clamp(1 - currentP * 24, 0, 1).toFixed(3);
-          }
-
-          const sceneFloat = currentP * (totalScenes - 1);
-          const activeIdx = clamp(Math.round(sceneFloat), 0, totalScenes - 1);
-          railIndex.textContent = String(activeIdx + 1).padStart(2, '0');
-          railFill.style.transform = `scaleY(${clamp(currentP, 0.04, 1).toFixed(4)})`;
-          railDots.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIdx));
-
-          // 6 幕无缝交叉淡入淡出：保证任意滚动位置均有完整画面承接
-          scenes.forEach((scene, idx) => {
-            const local = sceneFloat - idx;
-            const dist = Math.abs(local);
-            let opacity = 0;
-
-            if (dist <= 0.36) {
-              opacity = 1;
-            } else if (dist < 1) {
-              opacity = clamp(1 - (dist - 0.36) / 0.64, 0, 1);
-            }
-
-            scene.style.opacity = opacity.toFixed(4);
-            const isVisible = opacity > 0.01;
-            scene.style.visibility = isVisible ? 'visible' : 'hidden';
-            scene.classList.toggle('is-active', idx === activeIdx);
-
-            if (!isVisible || reducedMotion) return;
-
-            // 3 层独立景深视差 + z-near 与 z-scene 反向指针视差 + 光学虚化自动归零
-            const planes = scene.querySelectorAll('[data-speed]');
-            planes.forEach((el) => {
-              const speed = parseFloat(el.getAttribute('data-speed')) || 1;
-              const planeType = el.getAttribute('data-plane') || 'mid';
-              const dir = planeType === 'scene' ? 1 : -1;
-
-              const yScroll = -local * 62 * speed;
-              const xMouse = dir * smoothPointerX * 15 * speed;
-              const yMouse = dir * smoothPointerY * 10 * speed;
-              const scale = planeType === 'scene'
-                ? 1.01 + Math.abs(local) * 0.03
-                : 1 + Math.abs(local) * 0.016 * speed;
-
-              el.style.transform = `translate3d(${xMouse.toFixed(2)}px, ${(yScroll + yMouse).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-
-              // 过渡区微弱光学虚化，低于 0.15px 时强制重置为 none
-              const blurPx = planeType === 'near' ? dist * 2.2 : 0;
-              el.style.filter = blurPx < 0.15 ? 'none' : `blur(${blurPx.toFixed(2)}px)`;
-            });
-          });
-
-          requestAnimationFrame(renderFrame);
-        }
-
-        readScrollProgress();
-        currentP = targetP;
-        renderFrame();
+/* ============================================================================
+   1. PROCEDURAL CINEMA FOLEY SYNTHESIZER (Zero External Audio Files)
+   ============================================================================ */
+const AudioEngine = {
+  ctx: null, master: null, noise: null, muted: false, padGain: null,
+  unlock() {
+    try {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        const comp = this.ctx.createDynamicsCompressor();
+        comp.threshold.value = -16; comp.ratio.value = 4;
+        this.master = this.ctx.createGain();
+        this.master.gain.value = this.muted ? 0 : 0.44;
+        this.master.connect(comp);
+        comp.connect(this.ctx.destination);
+        const sr = this.ctx.sampleRate, len = sr * 2;
+        const buf = this.ctx.createBuffer(1, len, sr);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        this.noise = buf;
       }
-
-      /* ======================================================================
-         2. 原生 <dialog> 弹窗、规格筛选与一键复制指令
-         ====================================================================== */
-      function initDialogsAndCopy() {
-        document.querySelectorAll('[data-open-dialog]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const dialog = document.getElementById(btn.getAttribute('data-open-dialog'));
-            if (dialog && typeof dialog.showModal === 'function') {
-              dialog.showModal();
-            }
-          });
-        });
-
-        document.querySelectorAll('dialog.spec-dialog').forEach((dialog) => {
-          const closeBtn = dialog.querySelector('[data-close-dialog]');
-          if (closeBtn) {
-            closeBtn.addEventListener('click', () => dialog.close());
-          }
-          dialog.addEventListener('click', (e) => {
-            const rect = dialog.getBoundingClientRect();
-            const inside = (
-              e.clientX >= rect.left && e.clientX <= rect.right &&
-              e.clientY >= rect.top && e.clientY <= rect.bottom
-            );
-            if (!inside) dialog.close();
-          });
-        });
-
-        // 规格弹窗分类筛选
-        const filterBtns = Array.from(document.querySelectorAll('#specFilters .filter-tab'));
-        const sections = Array.from(document.querySelectorAll('#specs-dialog .spec-section'));
-        filterBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const filter = btn.getAttribute('data-filter');
-            filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-            sections.forEach((sec) => {
-              const cat = sec.getAttribute('data-cat');
-              sec.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
-            });
-          });
-        });
-
-        // 一键复制测试指令 (兼容 iFrame 的 execCommand 方案)
-        const toast = document.getElementById('copyToast');
-        let toastTimer = null;
-
-        function showToast(msg) {
-          toast.textContent = msg;
-          toast.classList.add('is-shown');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => toast.classList.remove('is-shown'), 2000);
-        }
-
-        document.querySelectorAll('[data-copy]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const text = btn.getAttribute('data-copy');
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
-            try {
-              document.execCommand('copy');
-              showToast('已复制指令：' + text.slice(0, 18) + (text.length > 18 ? '…' : ''));
-            } catch (err) {
-              showToast('复制失败，请手动选中复制');
-            }
-            document.body.removeChild(textarea);
-          });
-        });
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    } catch {}
+  },
+  ready() { return this.ctx && this.ctx.state === 'running' && !this.muted; },
+  setMute(m) {
+    this.muted = m;
+    if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.44, this.ctx.currentTime, 0.04);
+  },
+  tone(f, gain, dur, type = 'sine', delay = 0, fEnd = 0) {
+    if (!this.ready()) return;
+    const c = this.ctx, t = c.currentTime + delay;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (fEnd) o.frequency.exponentialRampToValueAtTime(fEnd, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gain, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master);
+    o.start(t); o.stop(t + dur + 0.04);
+  },
+  shutter() {
+    if (!this.ready()) return;
+    const c = this.ctx, t = c.currentTime;
+    // Crisp Leica-style mechanical shutter leaf click + damped body thump
+    const s = c.createBufferSource(); s.buffer = this.noise;
+    const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = 1.6;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.28, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.032);
+    s.connect(f); f.connect(g); g.connect(this.master);
+    s.start(t); s.stop(t + 0.04);
+    this.tone(180, 0.14, 0.055, 'triangle', 0, 74);
+    this.tone(1620, 0.05, 0.025, 'sine', 0.032);
+  },
+  tick() {
+    this.tone(2200, 0.055, 0.024, 'sine');
+    this.tone(980, 0.045, 0.032, 'triangle', 0.002);
+  },
+  chime() {
+    this.tone(587.33, 0.07, 0.55, 'triangle');
+    this.tone(880.0, 0.065, 0.65, 'sine', 0.07);
+    this.tone(1174.66, 0.035, 0.7, 'sine', 0.14);
+  },
+  transition(kind, dur = 1.35) {
+    if (!this.ready()) return;
+    const c = this.ctx, t = c.currentTime;
+    if (kind === 'shutter') {
+      this.shutter();
+      this.tone(92, 0.24, 0.75, 'sine', 0.02, 42);
+    } else if (kind === 'wash') {
+      const s = c.createBufferSource(); s.buffer = this.noise; s.loop = true;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 0.8;
+      f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1900, t + dur * 0.42); f.frequency.exponentialRampToValueAtTime(220, t + dur);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.24, t + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(this.master);
+      s.start(t); s.stop(t + dur + 0.05);
+    } else if (kind === 'flaps') {
+      for (let i = 0; i < 6; i++) {
+        this.tone(720 + i * 90, 0.045, 0.032, 'triangle', i * 0.075, 420);
       }
+    } else if (kind === 'line') {
+      this.tone(240, 0.09, dur * 0.75, 'sine', 0, 1280);
+      this.tone(1320, 0.04, 0.45, 'triangle', dur * 0.38);
+    } else if (kind === 'tear') {
+      // Paper fibre rip + warm golden swell
+      const s = c.createBufferSource(); s.buffer = this.noise; s.loop = true;
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+      f.frequency.setValueAtTime(1400, t); f.frequency.linearRampToValueAtTime(3400, t + dur * 0.55); f.frequency.exponentialRampToValueAtTime(900, t + dur * 0.9);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.85);
+      s.connect(f); f.connect(g); g.connect(this.master);
+      s.start(t); s.stop(t + dur);
+      this.tone(293.66, 0.06, 1.5, 'sine', 0.35);
+      this.tone(440.0, 0.05, 1.6, 'sine', 0.45);
+      this.tone(587.33, 0.045, 1.8, 'triangle', 0.55);
+    } else {
+      this.tone(330, 0.05, 0.45, 'sine', 0, 440);
+    }
+  }
+};
 
-      document.addEventListener('DOMContentLoaded', () => {
-        initParallaxEngine();
-        initDialogsAndCopy();
+/* ============================================================================
+   2. WEBGL2 CINEMA RENDERING ENGINE (HDR + 3-Pass Bloom + AgX + 6 Worlds)
+   ============================================================================ */
+const canvas = $('#stage');
+const gl = canvas.getContext('webgl2', {
+  antialias: false, alpha: false, depth: false, stencil: false, powerPreference: 'high-performance'
+});
+
+const VS = `#version 300 es
+in vec2 aPos;
+out vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}`;
+
+const GL_LIB = `#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 o;
+float hash12(vec2 p){ vec3 p3=fract(vec3(p.xyx)*0.1031); p3+=dot(p3,p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec2 hash22(vec2 p){ vec3 p3=fract(vec3(p.xyx)*vec3(0.1031,0.1030,0.0973)); p3+=dot(p3,p3.yzx+33.33); return fract((p3.xx+p3.yz)*p3.zy); }
+float vnoise(vec2 p){
+  vec2 i=floor(p), f=fract(p);
+  f=f*f*(3.0-2.0*f);
+  return mix(mix(hash12(i),hash12(i+vec2(1.,0.)),f.x),mix(hash12(i+vec2(0.,1.)),hash12(i+vec2(1.,1.)),f.x),f.y);
+}
+float fbm(vec2 p){
+  float v=0.0, a=0.5;
+  mat2 m=mat2(0.8,-0.6,0.6,0.8);
+  for(int i=0;i<5;i++){ v+=a*vnoise(p); p=m*p*2.04+vec2(13.7,7.3); a*=0.5; }
+  return v;
+}
+mat2 rot2(float a){ float c=cos(a), s=sin(a); return mat2(c,-s,s,c); }
+float ease3(float x){ x=clamp(x,0.,1.); return x<0.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)*0.5; }
+vec3 toLin(vec3 c){ return mix(c/12.92, pow(max((c+0.055)/1.055,0.),vec3(2.4)), step(0.04045,c)); }
+vec3 toSrgb(vec3 c){ c=max(c,0.); return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-0.055, step(0.0031308,c)); }
+vec3 agx(vec3 v){
+  const mat3 M=mat3(0.842479,0.042328,0.042376,0.078434,0.878469,0.078434,0.079224,0.079166,0.879143);
+  v=M*max(v,0.); v=clamp(log2(max(v,1e-10)),-12.47393,4.026069);
+  v=(v+12.47393)/(4.026069+12.47393);
+  vec3 x2=v*v, x4=x2*x2;
+  v=15.5*x4*x2-40.14*x4*v+31.96*x4-6.868*x2*v+0.4298*x2+0.1191*v-0.00232;
+  const mat3 I=mat3(1.196879,-0.052897,-0.052972,-0.098021,1.151903,-0.098043,-0.099030,-0.098961,1.151074);
+  return pow(max(I*v,0.),vec3(2.2));
+}
+`;
+
+/* SCENE 1: Rainy Convenience Store Night & Optical Bokeh World */
+const S1_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime, uFocus; // uFocus = 0 (subject frame present) -> 1 (subject extracted, world runs brighter)
+float bokehLayer(vec2 uv, float scale, float seed, float speed){
+  vec2 gv = uv * scale;
+  vec2 id = floor(gv);
+  vec2 f = fract(gv) - 0.5;
+  float acc = 0.0;
+  for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){
+    vec2 cid = id + vec2(float(x), float(y));
+    vec2 h = hash22(cid + seed);
+    if(h.x > 0.36) continue;
+    vec2 off = (h - 0.5) * 0.72 + vec2(sin(uTime*speed + h.y*12.), cos(uTime*speed*0.8 + h.x*10.)) * 0.08;
+    float d = length(f - vec2(float(x), float(y)) - off);
+    float r = mix(0.09, 0.28, fract(h.x*17.3));
+    float disc = smoothstep(r, r*0.58, d) * (0.72 + 0.28*smoothstep(r*0.5, r*0.92, d));
+    acc += disc * mix(0.35, 1.0, h.y);
+  }
+  return acc;
+}
+float rainStreaks(vec2 p, float t){
+  p.x += p.y * 0.14;
+  float acc = 0.0;
+  for(int i=0;i<3;i++){
+    float sc = float(i+1) * 14.0 + 18.0;
+    vec2 g = p * vec2(sc * 2.2, sc * 0.32) + vec2(float(i)*3.7, t * (4.2 + float(i)*2.4));
+    vec2 id = floor(g); vec2 f = fract(g);
+    float h = hash12(id + float(i)*19.1);
+    float on = step(0.84, h);
+    float line = exp(-abs(f.x - 0.5) * 28.0) * smoothstep(0.0, 0.25, f.y) * smoothstep(1.0, 0.55, f.y);
+    acc += on * line * (0.35 / float(i+1));
+  }
+  return acc;
+}
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 cam = p - uMouse * vec2(0.055, 0.035);
+
+  // Night sky gradient: velvety cinema dark blue-black
+  vec3 col = mix(vec3(0.004, 0.007, 0.015), vec3(0.014, 0.022, 0.038), smoothstep(-0.15, 0.65, cam.y));
+
+  // Warm convenience store light spill from right-center doorway
+  vec2 storePos = vec2(0.46 * asp * 0.52, 0.04);
+  float storeDist = length((cam - storePos) * vec2(0.95, 1.35));
+  vec3 warmAmber = vec3(1.55, 0.86, 0.36);
+  vec3 coolCyan = vec3(0.16, 0.56, 0.96);
+  col += warmAmber * exp(-storeDist * 2.75) * (0.42 + 0.18 * uFocus);
+
+  // Architectural window mullions in soft depth-of-field
+  vec2 wp = cam - storePos;
+  float winMask = smoothstep(0.40, 0.32, abs(wp.x)) * smoothstep(0.29, 0.22, abs(wp.y - 0.04));
+  float mullion = smoothstep(0.014, 0.028, abs(fract(wp.x * 5.2) - 0.5));
+  col += vec3(1.1, 0.68, 0.30) * winMask * mullion * 0.16;
+
+  // Wet asphalt sidewalk reflection below horizon
+  float horizon = -0.14;
+  if(cam.y < horizon){
+    float depth = horizon - cam.y;
+    vec2 rp = vec2(cam.x / (depth + 0.18), 0.18 / (depth + 0.05));
+    float ripple = fbm(rp * vec2(1.4, 3.2) + vec2(0.0, uTime * 0.45));
+    float puddle = smoothstep(0.38, 0.70, fbm(rp * 0.65 + 2.1));
+    float reflWarm = exp(-abs(cam.x - storePos.x + (ripple - 0.5)*0.16) * 3.4) * exp(-depth * 2.9);
+    float reflCyan = exp(-abs(cam.x + 0.38 + (ripple - 0.5)*0.18) * 4.0) * exp(-depth * 3.4);
+    vec3 ground = vec3(0.005, 0.007, 0.012) + warmAmber * reflWarm * (0.42 + 0.48*puddle) + coolCyan * reflCyan * (0.24 + 0.32*puddle);
+    float sheen = pow(ripple, 3.2) * 0.10 * exp(-depth * 2.4);
+    col = mix(col, ground + warmAmber * sheen, smoothstep(horizon, horizon - 0.04, cam.y));
+  }
+
+  // City night bokeh layers (warm tungsten + cool cyan street lights)
+  float b1 = bokehLayer(cam - uMouse*0.02, 4.2, 3.1, 0.32);
+  float b2 = bokehLayer(cam + uMouse*0.035 + vec2(0.3, -0.1), 7.5, 19.4, 0.22);
+  col += warmAmber * b1 * 0.26 * smoothstep(-0.18, 0.25, cam.y);
+  col += mix(coolCyan, vec3(0.95, 0.72, 0.48), 0.35) * b2 * 0.18 * smoothstep(-0.22, 0.35, cam.y);
+
+  // Volumetric mist & rain streaks catching the convenience store glow
+  float mist = fbm(cam * vec2(2.2, 1.5) + vec2(uTime*0.06, -uTime*0.02));
+  col += warmAmber * mist * 0.08 * exp(-storeDist * 1.8);
+  float rain = rainStreaks(cam, uTime);
+  col += mix(vec3(0.55, 0.72, 0.94), warmAmber, exp(-storeDist * 1.9)) * rain * (0.36 + 0.32 * uFocus);
+
+  // Subtle left-side readability vignette so hero serif pops with cinema contrast
+  col *= mix(0.34, 1.0, smoothstep(-0.48*asp, 0.32*asp, p.x));
+  o = vec4(col, 1.0);
+}`;
+
+/* SCENE 2: Vacuum Plastic Dome vs Grounded Living World */
+const S2_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime, uMode; // 0 = sterile neon vacuum dome, 1 = fractured & grounded warm world
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 q = p - vec2(0.20*asp, 0.0) - uMouse * vec2(0.04, 0.03);
+
+  // State A: Sterile synthetic neon void with floating vacuum glass sphere
+  vec3 neonVoid = mix(vec3(0.014, 0.005, 0.026), vec3(0.005, 0.014, 0.028), vUv.x);
+  float r = length(q);
+  float domeR = 0.32;
+  float rim = exp(-abs(r - domeR) * 58.0);
+  float inside = smoothstep(domeR + 0.01, domeR - 0.01, r);
+  vec3 domeCol = neonVoid;
+  domeCol += vec3(0.88, 0.18, 0.56) * exp(-length(q - vec2(-0.18, 0.16))*3.4) * 0.36;
+  domeCol += vec3(0.14, 0.64, 0.98) * exp(-length(q - vec2(0.22, -0.14))*3.4) * 0.36;
+  // Fresnel plastic shell
+  float fres = pow(clamp(r / domeR, 0.0, 1.0), 4.0) * inside;
+  domeCol += vec3(1.0, 0.74, 0.92) * (fres * 0.28 + rim * 0.68);
+  // Subtle synthetic grid behind dome
+  vec2 gr = abs(fract(p * 12.0 + vec2(0., uTime*0.05)) - 0.5);
+  float grid = smoothstep(0.478, 0.5, max(gr.x, gr.y)) * 0.032;
+  domeCol += vec3(0.55, 0.35, 0.75) * grid;
+
+  // State B: Grounded warm world (cracking the dome into real sunlight, dust & shadow)
+  vec3 realWorld = mix(vec3(0.006, 0.007, 0.010), vec3(0.028, 0.020, 0.014), smoothstep(-0.4, 0.5, p.y));
+  vec2 rp = rot2(-0.42) * (p - uMouse*0.03);
+  float beams = pow(0.5 + 0.5 * sin(rp.x * 11.0 + fbm(rp*2.2)*1.3), 4.0);
+  realWorld += vec3(1.35, 0.86, 0.44) * beams * smoothstep(0.65, -0.35, p.y) * 0.22;
+  realWorld += vec3(0.95, 0.60, 0.32) * exp(-abs(p.y + 0.38)*5.5) * 0.16;
+
+  // Golden fracture wave during morph
+  float crack = abs(fbm(q * 8.0 + 3.2) - 0.5);
+  float crackGlow = exp(-crack * 34.0) * inside * sin(clamp(uMode, 0., 1.) * 3.14159) * 1.8;
+
+  vec3 col = mix(domeCol, realWorld, ease3(uMode));
+  col += vec3(1.45, 1.05, 0.56) * crackGlow;
+  col *= mix(0.45, 1.0, smoothstep(-0.55*asp, 0.35*asp, p.x));
+  o = vec4(col, 1.0);
+}`;
+
+/* SCENE 3: Philosophy — 3 Morphing Optical Atmospheres (World / Order / Storm+Light) */
+const S3_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime, uW0, uW1, uW2;
+float softDust(vec2 p, float sc, float seed, float spd){
+  vec2 g = p * sc + vec2(sin(uTime*0.18 + seed)*0.3, -uTime * spd);
+  vec2 id = floor(g), f = fract(g) - 0.5;
+  vec2 h = hash22(id + seed);
+  if(h.x < 0.72) return 0.0;
+  vec2 off = (h - 0.5) * 0.58;
+  float r = mix(0.035, 0.11, fract(h.y * 13.7));
+  return smoothstep(r, r * 0.25, length(f - off)) * (0.4 + 0.6 * sin(uTime*1.3 + h.y*20.0));
+}
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 q = p - uMouse * vec2(0.04, 0.025);
+
+  // World 0: Sunlit drifting canopy shadows & floating golden bokeh motes (世界先于人存在)
+  vec2 sp = rot2(0.46) * q;
+  float shafts = pow(0.5 + 0.5 * sin(sp.x * 7.5 + fbm(sp * 1.8 + vec2(uTime*0.05, 0.0)) * 2.2), 3.2);
+  float warmField = exp(-length((q - vec2(-0.22, 0.24)) * vec2(0.7, 1.0)) * 1.25);
+  float motes = softDust(q, 7.5, 4.2, 0.18) * 0.55 + softDust(q + vec2(0.4, -0.2), 13.0, 17.8, 0.28) * 0.32;
+  vec3 c0 = vec3(0.006, 0.006, 0.009)
+          + vec3(1.18, 0.78, 0.42) * shafts * warmField * 0.26
+          + vec3(1.38, 0.98, 0.58) * motes * 0.42;
+
+  // World 1: Precision Optical Geometry & Silk Caustics (秩序，而非盲盒)
+  float rad = length(q);
+  float ring1 = exp(-abs(rad - 0.36) * 62.0);
+  float ring2 = exp(-abs(rad - 0.58) * 48.0);
+  float silk = pow(0.5 + 0.5 * sin(q.x * 6.5 + sin(q.y * 4.5 + uTime*0.42) * 1.7), 6.5);
+  float crossHair = (exp(-abs(q.x)*190.0) + exp(-abs(q.y)*190.0)) * smoothstep(0.75, 0.15, rad) * 0.11;
+  vec3 c1 = vec3(0.005, 0.006, 0.010)
+          + vec3(1.18, 0.82, 0.44) * (ring1 * 0.44 + ring2 * 0.20 + crossHair)
+          + vec3(0.88, 0.64, 0.40) * silk * 0.14 * exp(-rad * 0.9);
+
+  // World 2: Tempest Ocean & Golden Horizon Breakthrough (有力量，且明亮)
+  vec3 sky = mix(vec3(0.007, 0.014, 0.028), vec3(0.032, 0.052, 0.088), smoothstep(-0.1, 0.55, q.y));
+  float clouds = fbm(q * vec2(2.4, 3.8) + vec2(uTime * 0.14, 0.0));
+  sky += vec3(0.10, 0.17, 0.28) * smoothstep(0.45, 0.85, clouds) * 0.26;
+  float horizGlow = exp(-abs(q.y + 0.08) * 9.5) * (0.78 + 0.22*sin(q.x*2.6 + uTime*0.35));
+  sky += vec3(1.48, 0.96, 0.48) * horizGlow * 0.48;
+  if(q.y < -0.08){
+    float d = -0.08 - q.y;
+    vec2 wp = vec2(q.x / (d + 0.16), 0.25 / (d + 0.04));
+    float wave = fbm(wp * vec2(1.8, 3.6) - vec2(uTime*0.32, uTime*0.75));
+    float crest = smoothstep(0.64, 0.80, wave) * exp(-d * 2.4);
+    sky = mix(vec3(0.006, 0.012, 0.024) + vec3(1.18, 0.78, 0.40) * horizGlow * 0.45 + vec3(0.65, 0.82, 0.98) * crest * 0.32, sky, smoothstep(-0.11, -0.07, q.y));
+  }
+  vec3 c2 = sky;
+
+  vec3 col = c0 * uW0 + c1 * uW1 + c2 * uW2;
+  o = vec4(col, 1.0);
+}`;
+
+/* SCENE 4: Compiled Aesthetic Architecture (3D Layered Optical Glass Prisms) */
+const S4_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime;
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 m = uMouse * 0.18;
+
+  // Deep obsidian studio backdrop
+  vec3 col = mix(vec3(0.014, 0.015, 0.022), vec3(0.038, 0.032, 0.032), smoothstep(-0.5, 0.6, p.y));
+
+  // 4 Floating perspective glass architecture layers (representing 4-layer barrier)
+  for(int i=0;i<4;i++){
+    float fi = float(i);
+    float z = 0.85 + fi * 0.28;
+    float drift = sin(uTime * 0.35 + fi * 1.45) * 0.035;
+    vec2 c = vec2(0.28 * asp * 0.62 + (fi - 1.5) * 0.085, (fi - 1.5) * 0.075 + drift) - m * (0.25 + fi * 0.09);
+    vec2 q = (p - c) * z;
+    q = rot2(-0.18 + sin(uTime*0.2 + fi)*0.035) * q;
+    q.y *= 1.55; // isometric tilt
+    vec2 b = vec2(0.28, 0.19);
+    vec2 dq = abs(q) - b;
+    float sd = length(max(dq, 0.0)) + min(max(dq.x, dq.y), 0.0);
+    float edge = exp(-abs(sd) * 95.0);
+    float fill = smoothstep(0.008, -0.008, sd);
+    float scan = exp(-abs(q.x - sin(uTime*0.6 + fi*2.1)*0.24) * 28.0) * fill;
+    vec3 tint = mix(vec3(0.45, 0.58, 0.82), vec3(1.38, 0.96, 0.52), fi / 3.0);
+    col += tint * fill * 0.055;
+    col += tint * edge * (0.42 + 0.15 * fi);
+    col += vec3(1.35, 0.98, 0.58) * scan * 0.18;
+  }
+
+  // Subtle precision concentric telemetry arc
+  float r = length(p - vec2(0.22*asp, 0.0) + m*0.1);
+  float arc = exp(-abs(r - 0.54) * 70.0) * smoothstep(-0.2, 0.5, sin(atan(p.y, p.x)*4.0 + uTime*0.3));
+  col += vec3(1.15, 0.82, 0.45) * arc * 0.25;
+
+  col *= mix(0.62, 1.0, smoothstep(-0.55*asp, 0.25*asp, p.x));
+  o = vec4(col, 1.0);
+}`;
+
+/* SCENE 5: Darkroom Light-Table & Precision Engraving Blade */
+const S5_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime, uPulse;
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 q = p - uMouse * 0.025;
+
+  // Warm darkroom matte table
+  vec3 col = mix(vec3(0.018, 0.018, 0.022), vec3(0.042, 0.035, 0.030), smoothstep(0.9, 0.0, length(q)));
+
+  // Fine vernier optical ruler ticks along bottom & top
+  float gx = abs(fract(q.x * 16.0) - 0.5);
+  float gy = abs(fract(q.y * 16.0) - 0.5);
+  float major = smoothstep(0.488, 0.5, max(gx, gy));
+  col += vec3(0.9, 0.72, 0.48) * major * 0.045 * smoothstep(0.95, 0.2, length(q));
+
+  // Sweeping precision golden light plane (the engraving blade)
+  float sweepX = sin(uTime * 0.28) * 0.45 * asp;
+  float blade = exp(-abs(q.x - sweepX) * 24.0) * 0.24 + exp(-abs(q.x - sweepX) * 180.0) * 0.42;
+  col += vec3(1.38, 0.96, 0.52) * blade;
+
+  // Reactive pulse bloom when switching live Stage 1 -> 2 preview
+  float ring = exp(-abs(length(q - vec2(0.22*asp, 0.04)) - (1.0 - uPulse) * 0.7) * 28.0) * uPulse;
+  col += vec3(1.4, 1.02, 0.58) * ring * 0.55;
+
+  o = vec4(col, 1.0);
+}`;
+
+/* SCENE 6: Golden Hour Horizon & Luminous Finale */
+const S6_FS = GL_LIB + `
+uniform vec2 uRes, uMouse;
+uniform float uTime;
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0);
+  vec2 q = p - uMouse * vec2(0.03, 0.02);
+
+  // Velvety indigo-obsidian twilight sky -> warm molten amber horizon (sits gracefully below CTA)
+  float hY = -0.24;
+  vec3 zenith = vec3(0.005, 0.008, 0.018);
+  vec3 midSky = vec3(0.038, 0.024, 0.020);
+  vec3 horizonCol = vec3(1.48, 0.84, 0.36);
+
+  vec3 sky = mix(midSky, zenith, smoothstep(-0.22, 0.38, q.y));
+  float sunD = length((q - vec2(0.0, hY + 0.015)) * vec2(0.62, 1.85));
+  sky += horizonCol * exp(-sunD * 2.8) * 0.52;
+  sky += vec3(1.75, 1.25, 0.72) * exp(-sunD * 9.5) * 0.48;
+
+  // Soft twilight cloud strata near horizon
+  float cl = fbm(vec2(q.x * 2.2 + uTime*0.03, q.y * 5.2));
+  sky += vec3(0.95, 0.56, 0.26) * smoothstep(0.48, 0.84, cl) * exp(-abs(q.y - (hY + 0.14))*5.5) * 0.16;
+
+  // Calm dark reflective water below horizon
+  vec3 col = sky;
+  if(q.y < hY){
+    float d = hY - q.y;
+    float rip = fbm(vec2(q.x * 5.2, 0.15 / (d + 0.028)) + vec2(0., uTime*0.36));
+    float shimmer = exp(-abs(q.x + (rip - 0.5)*0.11) * 4.4) * exp(-d * 3.8);
+    vec3 water = vec3(0.005, 0.006, 0.012) + horizonCol * shimmer * (0.58 + 0.55 * pow(rip, 2.8));
+    col = mix(col, water, smoothstep(hY, hY - 0.02, q.y));
+  }
+
+  // Sparse, delicate rising golden dust motes
+  for(int i=0;i<2;i++){
+    float sc = 12.0 + float(i)*9.0;
+    vec2 g = q * sc + vec2(sin(uTime*0.18 + float(i))*0.35, -uTime*(0.22 + float(i)*0.10));
+    vec2 id = floor(g), f = fract(g) - 0.5;
+    vec2 h = hash22(id + float(i)*23.7);
+    float r = mix(0.025, 0.065, h.y);
+    float dotG = smoothstep(r, r*0.2, length(f - (h-0.5)*0.6)) * step(0.91, h.x);
+    col += vec3(1.45, 1.05, 0.58) * dotG * 0.42;
+  }
+
+  o = vec4(col, 1.0);
+}`;
+
+/* 5 BESPOKE SEMANTIC TRANSITIONS (Inspired directly by The Last Boring Slide!) */
+const TRANS_FS = GL_LIB + `
+uniform sampler2D tA, tB;
+uniform vec2 uRes;
+uniform float uP, uTime;
+uniform int uKind; // 0:fade, 1:shutter-iris, 2:wash, 3:flaps, 4:line, 5:tear
+void main(){
+  float asp = uRes.x / uRes.y;
+  float p = clamp(uP, 0.0, 1.0);
+  float sp = sin(p * 3.14159265);
+  vec3 gold = vec3(1.45, 0.98, 0.52);
+
+  if(uKind == 1){
+    // 1. SHUTTER-IRIS: 9-blade camera aperture closing/opening with optical bloom & CA
+    vec2 q = (vUv - 0.5) * vec2(asp, 1.0);
+    float a = atan(q.y, q.x) + p * 0.9;
+    float blades = cos(mod(a, 6.2831853/9.0) - 3.14159265/9.0);
+    float r = length(q) * blades;
+    float open = p < 0.48 ? (1.0 - ease3(p / 0.48)) : ease3((p - 0.48) / 0.52);
+    float rad = open * length(vec2(asp, 1.0)) * 0.62;
+    float mask = smoothstep(rad + 0.008, rad - 0.008, r);
+    float rim = exp(-abs(r - rad) * 58.0) * sp;
+    vec2 ca = q * 0.028 * sp;
+    vec3 src = p < 0.48
+      ? vec3(texture(tA, vUv+ca).r, texture(tA, vUv).g, texture(tA, vUv-ca).b)
+      : vec3(texture(tB, vUv-ca).r, texture(tB, vUv).g, texture(tB, vUv+ca).b);
+    vec3 col = mix(vec3(0.015, 0.016, 0.02), src, mask) + gold * rim * 1.15;
+    o = vec4(col, 1.0);
+    return;
+  }
+
+  if(uKind == 2){
+    // 2. WASH: Refractive rainwater sheet washing down & across
+    vec2 q = vUv * vec2(asp, 1.0);
+    float n = fbm(q * 2.6 + vec2(0.0, uTime * 0.5));
+    vec2 refractOff = (vec2(fbm(q*4.0 + 1.3), fbm(q*4.0 + 7.9)) - 0.5) * 0.14;
+    float front = mix(-0.22, 1.28, ease3(p));
+    float field = (1.0 - vUv.y) * 0.68 + n * 0.38;
+    float k = smoothstep(front + 0.06, front - 0.06, field);
+    float foam = exp(-abs(field - front) * 32.0) * sp;
+    vec3 ca = texture(tA, vUv + refractOff * p).rgb;
+    vec3 cb = texture(tB, vUv - refractOff * (1.0 - p)).rgb;
+    vec3 col = mix(ca, cb, k) + vec3(0.82, 0.92, 1.08) * foam * 0.55;
+    o = vec4(col, 1.0);
+    return;
+  }
+
+  if(uKind == 3){
+    // 3. FLAPS: 12-column mechanical split-flap louvers with specular catchlight
+    float N = 12.0;
+    float idx = floor(vUv.x * N);
+    float fx = fract(vUv.x * N);
+    float localP = ease3(clamp(p * 1.72 - (idx / N) * 0.72, 0.0, 1.0));
+    float cw = cos(localP * 3.14159265);
+    float wd = abs(cw);
+    float sx = (fx - 0.5) / max(wd, 0.002) + 0.5;
+    float inTile = step(abs(fx - 0.5), wd * 0.5);
+    vec2 su = vec2((idx + clamp(sx, 0.0, 1.0)) / N, vUv.y);
+    vec3 tex = cw > 0.0 ? texture(tA, su).rgb : texture(tB, su).rgb;
+    float glint = pow(1.0 - wd, 5.0) * 0.35;
+    vec3 col = mix(vec3(0.012, 0.013, 0.018), tex * (0.48 + 0.52 * wd) + gold * glint, inTile);
+    o = vec4(col, 1.0);
+    return;
+  }
+
+  if(uKind == 4){
+    // 4. LINE: Golden optical engraving blade slicing diagonally
+    vec2 dn = normalize(vec2(1.0, 0.34));
+    float d = dot(vUv * vec2(asp, 1.0), dn) / dot(vec2(asp, 1.0), dn);
+    float cut = mix(-0.08, 1.08, ease3(p));
+    float k = smoothstep(cut + 0.004, cut - 0.004, d);
+    float razor = exp(-abs(d - cut) * 210.0) + 0.32 * exp(-abs(d - cut) * 26.0);
+    vec2 disp = dn * vec2(1.0/asp, 1.0) * 0.025 * exp(-abs(d - cut) * 14.0);
+    vec3 col = mix(texture(tA, vUv + disp).rgb, texture(tB, vUv - disp*0.6).rgb, k) + gold * razor * sp * 1.35;
+    o = vec4(col, 1.0);
+    return;
+  }
+
+  if(uKind == 5){
+    // 5. TEAR: 3D curled paper tearing vertically with fibrous core & drop shadow
+    float y = vUv.y;
+    float tearProgress = ease3(clamp(p * 1.55, 0.0, 1.0));
+    float tearFrontY = 1.12 - tearProgress * 1.28;
+    float seamX = 0.5 + 0.032 * (fbm(vec2(y * 7.0, 2.3)) - 0.5) + 0.009 * (vnoise(vec2(y * 42.0, 8.1)) - 0.5);
+    float opened = smoothstep(tearFrontY - 0.04, tearFrontY + 0.22, y);
+    float spread = pow(ease3(clamp((p - 0.14) / 0.86, 0.0, 1.0)), 1.45) * 0.78 * opened;
+    float side = vUv.x < seamX ? -1.0 : 1.0;
+    float distFromSeam = abs(vUv.x - seamX);
+    float gap = spread * (0.65 + 0.35 * y);
+
+    vec3 bgB = texture(tB, vUv).rgb;
+    // Drop shadow cast by curling paper edges onto Scene B
+    float sh = exp(-max(gap - distFromSeam, 0.0) * 18.0) * step(distFromSeam, gap) * (1.0 - smoothstep(0.84, 1.0, p));
+    vec3 col = bgB * (1.0 - 0.55 * sh);
+
+    if(distFromSeam >= gap){
+      // Shift UV outward as each half peels away with slight perspective curl
+      float edgeD = distFromSeam - gap;
+      float curl = exp(-edgeD * 14.0) * opened * 0.035;
+      vec2 uvA = vec2(vUv.x - side * gap, vUv.y - curl);
+      vec3 paperA = texture(tA, clamp(uvA, 0.001, 0.999)).rgb;
+      // Torn white fibrous paper core bevel along the rip
+      float fibre = 0.011 + 0.016 * fbm(vec2(y * 28.0, side * 5.0));
+      float coreMask = smoothstep(fibre, fibre * 0.2, edgeD) * opened;
+      vec3 fibreCol = vec3(0.92, 0.88, 0.81) * (0.85 + 0.25 * vnoise(vec2(edgeD * 240.0, y * 180.0)));
+      // Subtle rim lighting on curled paper edge
+      float curlShade = 1.0 - 0.28 * exp(-edgeD * 18.0) * opened;
+      col = mix(paperA * curlShade, fibreCol, coreMask);
+      col += gold * exp(-edgeD * 85.0) * opened * 0.25;
+    } else {
+      // Drifting glowing paper flecks in the tear wake
+      vec2 fg = vec2((vUv.x - seamX) * 24.0, y * 18.0 - p * 4.5);
+      vec2 fid = floor(fg), ff = fract(fg) - 0.5;
+      vec2 fh = hash22(fid + 9.4);
+      float fleck = smoothstep(0.16, 0.04, length(ff - (fh-0.5)*0.5)) * step(0.82, fh.x) * sp;
+      col += vec3(1.15, 0.98, 0.76) * fleck * 0.7;
+    }
+    o = vec4(col, 1.0);
+    return;
+  }
+
+  // Default smooth optical dissolve
+  o = vec4(mix(texture(tA, vUv).rgb, texture(tB, vUv).rgb, ease3(p)), 1.0);
+}`;
+
+/* BLOOM DOWNSAMPLE (Bright-pass threshold + 5-tap blur) */
+const BLOOM_DOWN_FS = GL_LIB + `
+uniform sampler2D tA;
+uniform vec2 uPx;
+uniform float uFirst, uThr;
+vec3 tap(vec2 d){
+  vec3 c = max(texture(tA, vUv + d * uPx).rgb, 0.0);
+  if(uFirst > 0.5){
+    float l = max(c.r, max(c.g, c.b));
+    float k = max(0.0, l - uThr) / max(l, 1e-4);
+    c *= k;
+  }
+  return c;
+}
+void main(){
+  vec3 c = tap(vec2(0.)) * 0.25;
+  c += (tap(vec2(-1.,-1.)) + tap(vec2(1.,-1.)) + tap(vec2(-1.,1.)) + tap(vec2(1.,1.))) * 0.125;
+  c += (tap(vec2(-2.,0.)) + tap(vec2(2.,0.)) + tap(vec2(0.,-2.)) + tap(vec2(0.,2.))) * 0.0625;
+  o = vec4(c, 1.0);
+}`;
+
+/* BLOOM UPSAMPLE (Tent filter additive blend) */
+const BLOOM_UP_FS = GL_LIB + `
+uniform sampler2D tSmall, tBig;
+uniform vec2 uPx;
+void main(){
+  vec3 c = vec3(0.);
+  for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++){
+    float w = (x==0?2.:1.) * (y==0?2.:1.);
+    c += w * texture(tSmall, vUv + vec2(float(x), float(y)) * uPx).rgb;
+  }
+  o = vec4(texture(tBig, vUv).rgb + c / 16.0 * 0.85, 1.0);
+}`;
+
+/* FINAL CINEMA POST-PROCESSING (Bloom + Halation + AgX + CA + Vignette + 35mm Grain + Blackout) */
+const POST_FS = GL_LIB + `
+uniform sampler2D tScene, tBloom;
+uniform vec2 uRes;
+uniform float uTime, uCA, uBloom, uVig, uGrain, uBlack;
+void main(){
+  vec2 d = vUv - 0.5;
+  vec3 c;
+  if(uCA > 0.0001){
+    vec2 k = d * dot(d, d) * uCA;
+    c = vec3(texture(tScene, vUv - k).r, texture(tScene, vUv).g, texture(tScene, vUv + k).b);
+  } else {
+    c = texture(tScene, vUv).rgb;
+  }
+  // Warm anamorphic halation tinted bloom
+  vec3 bl = texture(tBloom, vUv).rgb;
+  c += bl * uBloom * vec3(1.16, 1.0, 0.84);
+  // AgX Filmic Tone Mapping -> sRGB with deep velvety darkroom shadow toe
+  c = agx(c * 1.05);
+  c = toSrgb(c);
+  c = pow(max(c, 0.0), vec3(1.16));
+  c = (c - 0.5) * 1.08 + 0.5;
+  c *= 1.0 - uVig * smoothstep(0.26, 1.10, length(d * vec2(uRes.x/uRes.y, 1.0) * 0.94));
+  // Subtle 35mm organic film grain
+  float g = hash12(gl_FragCoord.xy + fract(uTime * 7.3) * vec2(113.0, 71.0)) - 0.5;
+  c += g * uGrain * (1.0 - abs(dot(c, vec3(0.299, 0.587, 0.114)) - 0.5));
+  c *= (1.0 - uBlack);
+  o = vec4(clamp(c, 0.0, 1.0), 1.0);
+}`;
+
+function compileShader(type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function makeProgram(fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, compileShader(gl.VERTEX_SHADER, VS));
+  gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+  gl.bindAttribLocation(p, 0, 'aPos');
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return { p, u: {} };
+}
+function makeRT(w, h, useFloat) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  const internal = useFloat ? gl.RGBA16F : gl.RGBA8;
+  const type = useFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+  gl.texImage2D(gl.TEXTURE_2D, 0, internal, w, h, 0, gl.RGBA, type, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const f = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+  return { t, f, w, h };
+}
+
+let GL_OK = false, PROGS = {}, RTs = {}, vao = null, useHalfFloat = false;
+if (gl) {
+  try {
+    useHalfFloat = !!gl.getExtension('EXT_color_buffer_float');
+    PROGS = {
+      s0: makeProgram(S1_FS),
+      s1: makeProgram(S2_FS),
+      s2: makeProgram(S3_FS),
+      s3: makeProgram(S4_FS),
+      s4: makeProgram(S5_FS),
+      s5: makeProgram(S6_FS),
+      trans: makeProgram(TRANS_FS),
+      bDown: makeProgram(BLOOM_DOWN_FS),
+      bUp: makeProgram(BLOOM_UP_FS),
+      post: makeProgram(POST_FS)
+    };
+    vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const vb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    GL_OK = true;
+  } catch (err) {
+    console.error('WebGL2 init error:', err);
+  }
+}
+
+const uLoc = (pr, n) => n in pr.u ? pr.u[n] : (pr.u[n] = gl.getUniformLocation(pr.p, n));
+const set1f = (pr, n, v) => { const l = uLoc(pr, n); if (l !== null) gl.uniform1f(l, v); };
+const set2f = (pr, n, x, y) => { const l = uLoc(pr, n); if (l !== null) gl.uniform2f(l, x, y); };
+const set1i = (pr, n, v) => { const l = uLoc(pr, n); if (l !== null) gl.uniform1i(l, v); };
+const bindT = (slot, tex) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, tex); };
+const drawRT = (rt) => {
+  gl.bindFramebuffer(gl.FRAMEBUFFER, rt ? rt.f : null);
+  gl.viewport(0, 0, rt ? rt.w : canvas.width, rt ? rt.h : canvas.height);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+};
+
+let Q = 1.0;
+function resizeGL() {
+  if (!GL_OK) return;
+  const dpr = Math.min(devicePixelRatio || 1, 1.75);
+  const w = Math.max(2, Math.round(innerWidth * dpr * Q));
+  const h = Math.max(2, Math.round(innerHeight * dpr * Q));
+  canvas.width = w; canvas.height = h;
+  Object.values(RTs).flat().forEach(r => { if (r) { gl.deleteTexture(r.t); gl.deleteFramebuffer(r.f); } });
+  RTs = {
+    a: makeRT(w, h, useHalfFloat),
+    b: makeRT(w, h, useHalfFloat),
+    mix: makeRT(w, h, useHalfFloat),
+    bd: [makeRT(Math.max(2, w>>1), Math.max(2, h>>1), useHalfFloat), makeRT(Math.max(2, w>>2), Math.max(2, h>>2), useHalfFloat), makeRT(Math.max(2, w>>3), Math.max(2, h>>3), useHalfFloat)],
+    bu: [makeRT(Math.max(2, w>>1), Math.max(2, h>>1), useHalfFloat), makeRT(Math.max(2, w>>2), Math.max(2, h>>2), useHalfFloat)]
+  };
+}
+
+/* ============================================================================
+   3. THE 6 SCENES SPECIFICATION (Verbatim User Plan + Real Repo Depth)
+   ============================================================================ */
+const SIM_SAMPLES = [
+  {
+    id: 1, label: '01 雨夜',
+    s1: '[01] 便利店门缝漏出暖光，她收伞停在门前，水珠顺着伞骨滴落鞋尖。35mm 街拍视角 · 齐刘海长发 · 垂感风衣 · 暖冷光源对冲。',
+    s2: '一张雨夜街头写实人像，中景平视机位，便利店推拉门半开着，暖黄色室内光顺着门缝铺到湿漉漉的人行道上；她站在檐下刚把透明长柄伞收拢，雨水沿伞骨滑落鞋尖，视线停在店内的关东煮暖柜，肩膀尚未完全转过去。前景玻璃门边缘挂着细碎雨雾虚化，后景湿沥青路面倒映着远处的路灯与冷青色招牌光斑。',
+    exif: 'Sony α1 · FE 35mm F1.4 GM · f/1.8 · 1/250s · ISO 400 · 4600K'
+  },
+  {
+    id: 2, label: '02 海风',
+    s1: '[02] 堤岸逆光午后，海风吹起针织开衫衣角，她扶着栏杆回头。50mm 平视 · 焦糖挑染 · 纯白针织 · 浪花空气感前景。',
+    s2: '一张午后海滨自然光人像，中近景微低机位，防波堤粗糙的混凝土护栏斜向切入画面，远处货轮与海面碎金在浅景深中化作柔和光斑；她侧身扶着铁质扶手回头，海风把发丝与米白开衫下摆推向同一方向，锁骨边缘被低角度侧逆光勾出一道暖亮轮廓线。',
+    exif: 'Sony α7R V · FE 50mm F1.2 GM · f/1.6 · 1/1000s · ISO 100 · 5600K'
+  },
+  {
+    id: 3, label: '03 暴雨',
+    s1: '[03] 暴雨海崖上的拉琴瞬间，保留狂风、翻卷浪涛与湿发张力。24mm 低仰角 · 深色斜裁缎面长裙 · 阴云裂开强逆光。',
+    s2: '一张强戏剧张力自然光人像，低机位广角仰拍，厚重乌云在海平面尽头裂开一道暖白强逆光；密集雨幕被强风斜向拉成银线，翻卷的深蓝浪花在礁石后炸开水雾。她稳稳站在风里拉响小提琴，湿透的黑发贴过肩颈，斜裁暗红缎面裙摆随气流绷出流畅弧线——风暴是力量，不是灾难。',
+    exif: 'Sony α1 · FE 24mm F1.4 GM · f/2.0 · 1/640s · ISO 200 · 5000K'
+  }
+];
+
+const SCENES = [
+  {
+    id: 'hero', num: '01', short: '定调 · HERO', lens: '35MM · F/1.4 · ISO 400',
+    enterWith: 'fade', transCode: 0,
+    note: '第一幕（Hero）：雨夜便利店真实光影持续运转。点击右侧取景器可体验「抽走人物轮廓」，感受为何糖水机强调「世界先于人存在」。',
+    render() {
+      return `
+      <section class="s1-wrap">
+        <div>
+          <div class="eyebrow">OPEN-SOURCE AI AESTHETICS SKILL · MIT</div>
+          <p class="s1-brand reveal" style="--d:.14s">Tongseoi Machine <span>·</span> 糖水机</p>
+          <h1 class="display s1-title">
+            <span class="line">${splitChars('把人抽走，', 0)}</span>
+            <span class="line">${splitChars('背后依然是正常运作的世界。', 5)}</span>
+          </h1>
+          <p class="s1-sub reveal" style="--d:.52s">
+            <strong>好看，只是糖水机的起点。</strong><br>
+            一套为 AI 编写的影像美学与叙事系统——让每一帧赏心悦目的画面，都长出真实世界的根。
+          </p>
+          <div class="s1-cta reveal" style="--d:.68s">
+            <a class="btn-primary interactive" href="${REPO_URL}" target="_blank" rel="noopener">
+              <span>前往 GitHub 获取</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            </a>
+            <button class="btn-ghost interactive" data-goto="1">了解它的美学观 ↓</button>
+          </div>
+          <div class="s1-endorse reveal" style="--d:.84s">
+            <span>开源免费</span><i>·</i><span>零安装</span><i>·</i><span>无需 API Key</span><i>·</i><span>导入任意 AI 即用</span>
+          </div>
+        </div>
+        <aside class="s1-vf interactive reveal" style="--d:.62s">
+          <div class="s1-vf-top"><span>AF-C · WORLD CHECK</span><span id="vfBadge">SUBJECT IN</span></div>
+          <div class="s1-vf-frame" id="vfFrame">
+            <div class="s1-sil"></div>
+            <span class="s1-vf-status" id="vfStatus">人物在画框中央 · 世界正在运转</span>
+          </div>
+          <button class="s1-vf-btn" id="btnExtract">试着把人抽走 →</button>
+          <p class="s1-vf-cap">雨还在落，便利店的暖光依然漏在湿沥青上。真正的美，从不靠真空背景板撑起来。</p>
+        </aside>
+      </section>`;
+    }
+  },
+  {
+    id: 'tension', num: '02', short: '共鸣 · TENSION', lens: '50MM · F/1.2 · ISO 100',
+    enterWith: 'shutter', transCode: 1,
+    note: '第二幕（The Tension）：以光学九叶光圈快门转场切入。点击右侧对比实验室，实时打破「悬浮霓虹塑料罩」，看见有物理因果的真实世界。',
+    render() {
+      return `
+      <section class="s2-wrap">
+        <div>
+          <div class="eyebrow">01 / THE STARTING POINT</div>
+          <h2 class="display s2-title">
+            <span class="line" style="display:block">${splitChars('大多数 AI 人像的终点，', 0)}</span>
+            <span class="line" style="display:block">${splitChars('是「极度好看」。', 11)}</span>
+          </h2>
+          <div class="s2-body reveal" style="--d:.45s">
+            <p>这从来不是错。人天生喜欢赏心悦目的画面。</p>
+            <p>真正让人一眼看穿、看过即忘的，从来不是画面太甜、太美——而是它们<strong>悬浮、失重、无根</strong>。整个宇宙像一块为拍照临时搭起的背景板，时间在快门前静止，人被装进一只精美的真空塑料罩里。</p>
+            <p>糖水机把「极度好看」放在起点，去追问后面那一步。</p>
+          </div>
+          <blockquote class="s2-quote reveal" style="--d:.68s">
+            甜而不腻。美得有来处。美得让人信以为真。
+          </blockquote>
+        </div>
+        <div class="s2-lab interactive reveal" style="--d:.55s">
+          <div class="s2-tabs">
+            <button class="s2-tab on-bad" id="tabBad">❌ 真空塑料罩</button>
+            <button class="s2-tab" id="tabGood">✓ 有根的世界</button>
+          </div>
+          <div class="s2-code bad" id="tensionCode">
+            <span class="s2-tag" id="tensionTag">EMPTY BUZZWORDS · 无根的漂亮假人</span>
+            <div id="tensionText">一位美丽的少女，站在雨夜的街道上，霓虹灯映照着她的脸庞，电影感，氛围感拉满。</div>
+          </div>
+          <p class="s2-note" id="tensionNote"><b>结果：</b>模型会给你一个干净的假人，站在一片没有人在用的霓虹色块前。</p>
+        </div>
+      </section>`;
+    }
+  },
+  {
+    id: 'philosophy', num: '03', short: '美学观 · PHILOSOPHY', lens: '24MM · F/2.8 · ISO 200',
+    enterWith: 'wash', transCode: 2,
+    note: '第三幕（Philosophy）：水洗冲刷转场洗去廉价塑料感。悬停或点击三张大留白卡片，底层 WebGL 实时切换三种光学气象：日常微尘光影、精密几何秩序、风暴破晓浪涛。',
+    render() {
+      return `
+      <section class="s3-wrap">
+        <div class="s3-head">
+          <div class="eyebrow">02 / PHILOSOPHY</div>
+          <h2 class="display s3-title">${splitChars('不教你背诵公式，只替你守住三件事。', 0)}</h2>
+        </div>
+        <div class="s3-grid">
+          <article class="p-card interactive selected reveal" style="--d:.34s" data-phil="0" tabindex="0">
+            <div class="p-num"><span>01 · WORLD FIRST</span><span>世界锚点 × 弱前景</span></div>
+            <h3>世界先于人存在</h3>
+            <p>世界不是为了拍照才开始运转的。街道有自己的日常，光有真实的来处，时间不会为任何人暂停。人只是恰好经过这一瞬——也正因如此，那一瞬才真正让人心动。</p>
+            <div class="p-foot">→ 切换光学场：午后尘埃与游走树影</div>
+          </article>
+          <article class="p-card interactive reveal" style="--d:.48s" data-phil="1" tabindex="0">
+            <div class="p-num"><span>02 · ORDER</span><span>单焦点曲线 × 克制色盘</span></div>
+            <h3>秩序，而非盲盒</h3>
+            <p>同样是拍好看的人，运气靠抽卡，作品靠分寸。一帧画面只成全一种焦点，懂得克制与留白，画面才会有呼吸感，经得起停下来细看。</p>
+            <div class="p-foot">→ 切换光学场：镜头几何与斜裁丝光</div>
+          </article>
+          <article class="p-card interactive reveal" style="--d:.62s" data-phil="2" tabindex="0">
+            <div class="p-num"><span>03 · RADIANT FORCE</span><span>保留风暴 · 移除残损</span></div>
+            <h3>有力量，且明亮</h3>
+            <p>世界不必永远晴空万里。风暴、夜色与锋芒都属于美的一部分；但无论画面多具张力，它始终通向向往与愉悦，绝不滑向晦暗与残损。</p>
+            <div class="p-foot">→ 切换光学场：暗海暴雨与金色破晓</div>
+          </article>
+        </div>
+      </section>`;
+    }
+  },
+  {
+    id: 'beyond', num: '04', short: '壁垒 · BEYOND', lens: '85MM · F/1.8 · ISO 100',
+    enterWith: 'flaps', transCode: 3,
+    note: '第四幕（Positioning）：机械翻牌转场切入四层光学棱镜架构。展示仓库真实规模：542 KB 主规范、294 篇参考语料校准、1,407 套穿搭参照、288 组内置体态。',
+    render() {
+      return `
+      <section class="s4-wrap">
+        <div class="eyebrow">03 / BEYOND PROMPTS</div>
+        <h2 class="display s4-title">
+          <span class="line">${splitChars('技巧看一眼就能抄。', 0)}</span>
+          <span class="line">${splitChars('一套审美判断力抄不走。', 9)}</span>
+        </h2>
+        <div class="hair-rule" style="margin-bottom:28px"></div>
+        <div class="s4-grid">
+          <p class="s4-body reveal" style="--d:.42s">
+            市面上不缺能出好看图片的词表，缺的是藏在快门背后的完整判断。<br><br>
+            糖水机将摄影师关于世界、时间、分寸与情绪边界的直觉，编译成了一套可以稳定运行的系统。你不必学摄影理论，也不必记任何术语。
+          </p>
+          <blockquote class="s4-quote reveal" style="--d:.58s">
+            写出令人惊艳的生图提示词，只是这套系统运转时最基础的副产品。
+          </blockquote>
+        </div>
+        <div class="s4-specs reveal" style="--d:.74s">
+          <div class="spec-item"><div class="spec-val">4<em>LAYERS</em></div><div class="spec-lbl">四级门禁与美学判定体系</div></div>
+          <div class="spec-item"><div class="spec-val">5<em>VIBE</em></div><div class="spec-lbl">氛围引擎与视觉补偿协议</div></div>
+          <div class="spec-item"><div class="spec-val">1,407<em>SETS</em></div><div class="spec-lbl">真实穿搭参照库 · 按需轻载</div></div>
+          <div class="spec-item"><div class="spec-val">288<em>POSES</em></div><div class="spec-lbl">内置六槽位体态拓扑库</div></div>
+        </div>
+      </section>`;
+    }
+  },
+  {
+    id: 'flow', num: '05', short: '体验 · FLOW', lens: '35MM · F/2.0 · ISO 200',
+    enterWith: 'line', transCode: 4,
+    note: '第五幕（Experience & Filter）：金色光学刻刀切开画面。右侧内置真实 Stage 1 → Stage 2 交互推演，下方保留克制的逆营销筛选区。',
+    render() {
+      return `
+      <section class="s5-wrap">
+        <div class="s5-top">
+          <div>
+            <div class="eyebrow">04 / EFFORTLESS FLOW</div>
+            <h2 class="display s5-title">${splitChars('复杂留在底层，简单交给你。', 0)}</h2>
+            <div class="s5-steps reveal" style="--d:.42s">
+              <div class="step-row">
+                <span class="step-badge">◉</span>
+                <div>
+                  <h3>01 · 丢一个念头</h3>
+                  <p>给它一个主题、一种情绪，或者什么都不想，让它替你起头。它会先交出一批带场景与机位构想的创意切片。</p>
+                </div>
+              </div>
+              <div class="step-row">
+                <span class="step-badge">◈</span>
+                <div>
+                  <h3>02 · 挑一个编号</h3>
+                  <p>选出打动你的那一瞬。它会直接展开为完整、可直接放进生图模型的摄影脚本。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="s5-sim interactive reveal" style="--d:.56s">
+            <div class="sim-head">
+              <span class="sim-title">LIVE WORKFLOW PREVIEW</span>
+              <div class="sim-pills">
+                ${SIM_SAMPLES.map((s, idx) => `<button class="sim-pill${idx===0?' on':''}" data-sim="${idx}">${s.label}</button>`).join('')}
+              </div>
+            </div>
+            <div class="sim-stage">
+              <span class="k">STAGE 01 · 创意切片（先选方向）</span>
+              <p id="simS1">${esc(SIM_SAMPLES[0].s1)}</p>
+            </div>
+            <div class="sim-stage s2">
+              <span class="k">STAGE 02 · 完整摄影脚本（直出成片）</span>
+              <p id="simS2">${esc(SIM_SAMPLES[0].s2)}</p>
+              <div class="sim-exif" id="simExif">${esc(SIM_SAMPLES[0].exif)}</div>
+            </div>
+          </div>
+        </div>
+        <aside class="s5-filter reveal" style="--d:.72s">
+          <h4>先说清楚，它并不适合所有人</h4>
+          <p>如果你只想输入三个词一秒盲抽，或者偏好极简快餐模板，市面上已有无数更轻快的工具。<br>糖水机是一把刻刀，留给那些<strong>不想再靠运气碰好图</strong>的人。</p>
+        </aside>
+      </section>`;
+    }
+  },
+  {
+    id: 'cta', num: '06', short: '终屏 · SHIP', lens: '50MM · F/1.4 · GOLDEN HOUR',
+    enterWith: 'tear', transCode: 5,
+    note: '第六幕（Final CTA）：3D 撕纸转场将刻板暗房一分为二，迎向明亮温暖的黄金时刻地平线，完成「有力量，且明亮」的终章收口。',
+    render() {
+      return `
+      <section class="s6-wrap">
+        <div class="eyebrow">OPEN SOURCE · FREE FOREVER</div>
+        <h2 class="display s6-title">${splitChars('现在，把这套审美装进你的 AI。', 0)}</h2>
+        <p class="s6-sub reveal" style="--d:.48s">
+          不用搭环境，无需 API Key。下载主文件，导入 Claude、ChatGPT 或 Gemini，三分钟内完成你的第一次出片。
+        </p>
+        <div class="s6-cta reveal" style="--d:.66s">
+          <a class="btn-primary interactive" href="${REPO_URL}" target="_blank" rel="noopener">
+            <span>获取 Tongseoi Machine（GitHub） →</span>
+          </a>
+        </div>
+        <footer class="s6-footer reveal" style="--d:.82s">
+          <div class="s6-brand">🍬 Tongseoi Machine · 糖水机</div>
+          <div class="s6-motto">Take me. Remix me. Build on me. Ship me.</div>
+          <div class="s6-lic">MIT LICENSE</div>
+        </footer>
+      </section>`;
+    }
+  }
+];
+
+/* ============================================================================
+   4. STATE MACHINE, TRANSITIONS & INTERACTIVE BINDINGS
+   ============================================================================ */
+const state = {
+  cur: 0,
+  t: 0,
+  enterT: 0,
+  tr: null,
+  pend: null,
+  auto: false,
+  black: 0,
+  blackTarget: 0,
+  // Interactive shader params
+  heroExtracted: 0, heroExtractedTarget: 0,
+  tensionMode: 0, tensionTarget: 0,
+  philTarget: [1, 0, 0], philW: [1, 0, 0],
+  simPulse: 0,
+  mouse: { x: 0, y: 0, tx: 0, ty: 0 },
+  overEl: null, notesEl: null, helpEl: null
+};
+
+const host = $('#sceneHost');
+const progEl = $('#prog');
+const hudLens = $('#hudLens');
+const hudReel = $('#hudReel');
+const btnPrev = $('#btnPrev');
+const btnNext = $('#btnNext');
+const btnAudio = $('#btnAudio');
+const btnOver = $('#btnOver');
+const reelNav = $('#reelNav');
+
+// Build right-side aperture rail
+reelNav.innerHTML = SCENES.map((sc, i) => `
+  <button class="reel-dot" data-idx="${i}" aria-current="${i===0}">
+    <span class="lbl">${sc.num} · ${sc.short.split('·')[0].trim()}</span>
+    <span class="tick"></span>
+  </button>
+`).join('');
+reelNav.addEventListener('click', e => {
+  const b = e.target.closest('.reel-dot');
+  if (b) { AudioEngine.unlock(); go(+b.dataset.idx); }
+});
+
+let currentLayer = null;
+function mountScene(idx) {
+  const sc = SCENES[idx];
+  const prevLayer = currentLayer;
+  if (prevLayer) {
+    prevLayer.classList.remove('active');
+    prevLayer.classList.add('exiting');
+    setTimeout(() => prevLayer.remove(), 420);
+  }
+  const el = document.createElement('div');
+  el.className = 'scene-layer';
+  el.innerHTML = sc.render();
+  host.append(el);
+  requestAnimationFrame(() => el.classList.add('active'));
+  currentLayer = el;
+
+  // Update HUD
+  progEl.style.width = ((idx + 1) / SCENES.length * 100) + '%';
+  hudLens.textContent = sc.lens;
+  hudReel.innerHTML = `<b>${sc.num}</b> / 0${SCENES.length}`;
+  btnPrev.disabled = idx === 0;
+  btnNext.disabled = idx === SCENES.length - 1;
+  reelNav.querySelectorAll('.reel-dot').forEach((d, i) => d.setAttribute('aria-current', i === idx));
+  try { history.replaceState(null, '', '#' + sc.id); } catch {}
+  updateNotes();
+  bindSceneInteractions(idx, el);
+}
+
+function bindSceneInteractions(idx, el) {
+  el.querySelectorAll('[data-goto]').forEach(b => {
+    b.addEventListener('click', () => { AudioEngine.unlock(); go(+b.dataset.goto); });
+  });
+
+  // Scene 1: Subject Extraction interactive demo
+  if (idx === 0) {
+    const btn = el.querySelector('#btnExtract');
+    const frame = el.querySelector('#vfFrame');
+    const status = el.querySelector('#vfStatus');
+    const badge = el.querySelector('#vfBadge');
+    const sync = () => {
+      const ex = state.heroExtractedTarget > 0.5;
+      frame.classList.toggle('extracted', ex);
+      badge.textContent = ex ? 'WORLD ONLY' : 'SUBJECT IN';
+      status.textContent = ex ? '人物已抽离 · 雨夜与暖光依旧自然运转' : '人物在画框中央 · 世界正在运转';
+      btn.textContent = ex ? '让人物重新走进画面 ↺' : '试着把人抽走 →';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      AudioEngine.unlock();
+      state.heroExtractedTarget = state.heroExtractedTarget > 0.5 ? 0 : 1;
+      AudioEngine.shutter();
+      sync();
+    });
+  }
+
+  // Scene 2: Vacuum dome vs Living World interactive comparison
+  if (idx === 1) {
+    const tBad = el.querySelector('#tabBad');
+    const tGood = el.querySelector('#tabGood');
+    const box = el.querySelector('#tensionCode');
+    const tag = el.querySelector('#tensionTag');
+    const txt = el.querySelector('#tensionText');
+    const note = el.querySelector('#tensionNote');
+    const apply = (good) => {
+      state.tensionTarget = good ? 1 : 0;
+      tBad.className = 's2-tab' + (good ? '' : ' on-bad');
+      tGood.className = 's2-tab' + (good ? ' on-good' : '');
+      box.className = 's2-code ' + (good ? 'good' : 'bad');
+      if (good) {
+        tag.textContent = 'TONGSEOI SCRIPT · 有光源来处、物理接触与时间流动';
+        txt.textContent = '便利店的门开着，暖光从门缝漏到人行道上，她刚把伞收起来，水顺着伞骨滴在鞋尖，视线落在店里的关东煮柜，肩膀还没转过去。';
+        note.innerHTML = '<b>区别不在形容词：</b>在于后者有真实光源、有重力水滴、有一个刚刚发生过的动作。';
+      } else {
+        tag.textContent = 'EMPTY BUZZWORDS · 无根的漂亮假人';
+        txt.textContent = '一位美丽的少女，站在雨夜的街道上，霓虹灯映照着她的脸庞，电影感，氛围感拉满。';
+        note.innerHTML = '<b>结果：</b>模型会给你一个干净的假人，站在一片没有人在用的霓虹色块前。';
+      }
+    };
+    apply(state.tensionTarget > 0.5);
+    tBad.addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.tick(); apply(false); });
+    tGood.addEventListener('click', () => { AudioEngine.unlock(); AudioEngine.chime(); apply(true); });
+  }
+
+  // Scene 3: Philosophy 3 Cards morphing live WebGL world
+  if (idx === 2) {
+    const cards = [...el.querySelectorAll('.p-card')];
+    const pick = (k, sound) => {
+      state.philTarget = [k===0?1:0, k===1?1:0, k===2?1:0];
+      cards.forEach((c, i) => c.classList.toggle('selected', i === k));
+      if (sound) AudioEngine.tick();
+    };
+    cards.forEach((card, k) => {
+      card.addEventListener('mouseenter', () => pick(k, false));
+      card.addEventListener('click', () => { AudioEngine.unlock(); pick(k, true); });
+      card.addEventListener('focus', () => pick(k, false));
+    });
+  }
+
+  // Scene 5: Live Stage 1 -> Stage 2 preview switcher
+  if (idx === 4) {
+    const pills = [...el.querySelectorAll('.sim-pill')];
+    const s1 = el.querySelector('#simS1');
+    const s2 = el.querySelector('#simS2');
+    const exif = el.querySelector('#simExif');
+    pills.forEach((p, k) => {
+      p.addEventListener('click', () => {
+        AudioEngine.unlock(); AudioEngine.chime();
+        pills.forEach((x, i) => x.classList.toggle('on', i === k));
+        s1.textContent = SIM_SAMPLES[k].s1;
+        s2.textContent = SIM_SAMPLES[k].s2;
+        exif.textContent = SIM_SAMPLES[k].exif;
+        state.simPulse = 1.0;
       });
-    })();
-  </script>
+    });
+  }
+}
+
+function go(targetIdx, { instant = false } = {}) {
+  targetIdx = Math.max(0, Math.min(SCENES.length - 1, targetIdx));
+  if (state.tr) {
+    if (state.tr.to !== targetIdx) { state.tr.speed = 3.2; state.pend = targetIdx; }
+    return;
+  }
+  if (targetIdx === state.cur && currentLayer) return;
+  closePopups();
+  if (instant || reduced || !GL_OK) {
+    state.cur = targetIdx;
+    state.enterT = 0;
+    mountScene(targetIdx);
+    return;
+  }
+  const forward = targetIdx > state.cur;
+  const spec = forward ? SCENES[targetIdx] : SCENES[state.cur];
+  const isAdjacent = Math.abs(targetIdx - state.cur) === 1;
+  const kindCode = isAdjacent ? spec.transCode : 0;
+  const kindName = isAdjacent ? spec.enterWith : 'fade';
+  const dur = kindCode === 5 ? 1.55 : kindCode === 0 ? 0.78 : (forward ? 1.25 : 0.95);
+
+  state.tr = { from: state.cur, to: targetIdx, t: 0, p: 0, dur, speed: 1, kind: kindCode, swapped: false };
+  if (currentLayer) { currentLayer.classList.remove('active'); currentLayer.classList.add('exiting'); }
+  AudioEngine.transition(kindName, dur);
+}
+const next = () => { if (state.cur < SCENES.length - 1) go(state.cur + 1); };
+const prev = () => { if (state.cur > 0) go(state.cur - 1); };
+
+/* ============================================================================
+   5. PRESENTER OVERLAYS (Overview O / Notes N / Help ? / Toast)
+   ============================================================================ */
+let toastEl = null, toastTimer = 0;
+function toast(msg) {
+  if (toastEl) toastEl.remove();
+  toastEl = document.createElement('div');
+  toastEl.className = 'toast';
+  toastEl.textContent = msg;
+  $('#ui').append(toastEl);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { if (toastEl) toastEl.style.opacity = '0'; }, 1400);
+  setTimeout(() => { if (toastEl && toastEl.style.opacity === '0') { toastEl.remove(); toastEl = null; } }, 1850);
+}
+
+function toggleOverview() {
+  if (state.overEl) { state.overEl.remove(); state.overEl = null; btnOver.dataset.active = 'false'; return; }
+  if (state.helpEl) toggleHelp();
+  const el = document.createElement('div');
+  el.className = 'overlay-over live';
+  el.innerHTML = `
+    <div class="over-head">
+      <h2>TONGSEOI MACHINE · SIX-REEL DIRECTOR OVERVIEW</h2>
+      <button class="hud-btn" id="closeOver">ESC 关闭</button>
+    </div>
+    <div class="over-grid">
+      ${SCENES.map((sc, i) => `
+        <button class="over-card" data-jump="${i}" aria-current="${i===state.cur}">
+          <div class="oc-top"><span>REEL ${sc.num}</span><span>${sc.lens.split('·')[0].trim()}</span></div>
+          <div class="oc-title">${sc.short}</div>
+          <div class="oc-sub">${sc.note}</div>
+        </button>
+      `).join('')}
+    </div>`;
+  el.addEventListener('click', e => {
+    const c = e.target.closest('[data-jump]');
+    if (c) { toggleOverview(); go(+c.dataset.jump); }
+    else if (e.target.id === 'closeOver' || e.target === el) toggleOverview();
+  });
+  $('#ui').append(el);
+  state.overEl = el;
+  btnOver.dataset.active = 'true';
+  AudioEngine.tick();
+}
+
+function updateNotes() {
+  if (!state.notesEl) return;
+  const sc = SCENES[state.cur];
+  state.notesEl.querySelector('p').textContent = sc.note;
+  state.notesEl.querySelector('.meta').textContent = `REEL ${sc.num} / 0${SCENES.length} · ${sc.lens}`;
+}
+function toggleNotes() {
+  if (state.notesEl) { state.notesEl.remove(); state.notesEl = null; return; }
+  const el = document.createElement('div');
+  el.className = 'notes-bar live';
+  el.innerHTML = '<p></p><div class="meta"></div>';
+  $('#ui').append(el);
+  state.notesEl = el;
+  updateNotes();
+  AudioEngine.tick();
+}
+function toggleHelp() {
+  if (state.helpEl) { state.helpEl.remove(); state.helpEl = null; return; }
+  const el = document.createElement('div');
+  el.className = 'help-box live';
+  el.innerHTML = [
+    ['下一幕', '→ / 空格 / 向下滚轮'],
+    ['上一幕', '← / 向上滚轮'],
+    ['直达第 1–6 幕', '数字键 1 – 6'],
+    ['全片场记总览', 'O'],
+    ['导演注记', 'N'],
+    ['自动放映模式', 'A'],
+    ['音效开关', 'M'],
+    ['全屏观看', 'F'],
+    ['黑屏暂停', '.'],
+    ['关闭浮层', 'Esc']
+  ].map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join('');
+  $('#ui').append(el);
+  state.helpEl = el;
+}
+function closePopups() {
+  if (state.overEl) toggleOverview();
+  if (state.helpEl) toggleHelp();
+}
+
+/* ============================================================================
+   6. INPUT HANDLERS (Keyboard, Wheel, Swipe, HUD buttons)
+   ============================================================================ */
+btnPrev.addEventListener('click', () => { AudioEngine.unlock(); prev(); });
+btnNext.addEventListener('click', () => { AudioEngine.unlock(); next(); });
+btnOver.addEventListener('click', () => { AudioEngine.unlock(); toggleOverview(); });
+btnAudio.addEventListener('click', () => {
+  AudioEngine.unlock();
+  AudioEngine.setMute(!AudioEngine.muted);
+  btnAudio.textContent = AudioEngine.muted ? 'MUTE' : 'SND';
+  btnAudio.dataset.active = (!AudioEngine.muted).toString();
+  toast(AudioEngine.muted ? '音效已静音' : '电影拟音已开启');
+});
+
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  AudioEngine.unlock();
+  const k = e.key;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if ((k === ' ' || k === 'Enter') && (tag === 'button' || tag === 'a')) return;
+  if (k === 'Escape') { closePopups(); return; }
+  if (state.overEl && k !== 'o' && k !== 'O') return;
+  if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(k)) { e.preventDefault(); if (!e.repeat) next(); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); if (!e.repeat) prev(); }
+  else if (k >= '1' && k <= '6') { go(Number(k) - 1); }
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(SCENES.length - 1);
+  else if (k === 'o' || k === 'O') toggleOverview();
+  else if (k === 'n' || k === 'N') toggleNotes();
+  else if (k === '?' || k === '/' || k === 'h' || k === 'H') toggleHelp();
+  else if (k === 'a' || k === 'A') { state.auto = !state.auto; state.enterT = 0; toast(state.auto ? '▶ 自动电影放映已开启' : 'Ⅱ 手动节奏控制'); }
+  else if (k === 'm' || k === 'M') { btnAudio.click(); }
+  else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+  else if (k === '.' || k === 'b' || k === 'B') { state.blackTarget = state.blackTarget ? 0 : 1; }
+});
+
+let wheelLock = 0;
+addEventListener('wheel', e => {
+  if (state.overEl) return;
+  // Allow inner scrollable layer on short mobile screens
+  if (currentLayer && currentLayer.scrollHeight > currentLayer.clientHeight + 24) {
+    const atTop = currentLayer.scrollTop <= 2;
+    const atBot = currentLayer.scrollTop + currentLayer.clientHeight >= currentLayer.scrollHeight - 2;
+    if ((e.deltaY > 0 && !atBot) || (e.deltaY < 0 && !atTop)) return;
+  }
+  const now = performance.now();
+  if (now - wheelLock < 820 || Math.abs(e.deltaY) < 22) return;
+  wheelLock = now;
+  AudioEngine.unlock();
+  e.deltaY > 0 ? next() : prev();
+}, { passive: true });
+
+let touchStart = null;
+addEventListener('touchstart', e => {
+  if (e.touches.length === 1) touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+}, { passive: true });
+addEventListener('touchend', e => {
+  if (!touchStart || state.overEl) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y;
+  touchStart = null;
+  if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) { dx < 0 ? next() : prev(); }
+  else if (Math.abs(dy) > 72 && Math.abs(dy) > Math.abs(dx) * 1.6) { dy < 0 ? next() : prev(); }
+}, { passive: true });
+
+let idleTimer = 0;
+function wakeUI() {
+  document.body.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { if (!state.overEl && !state.helpEl) document.body.classList.add('idle'); }, 3200);
+}
+addEventListener('pointermove', e => {
+  state.mouse.tx = (e.clientX / innerWidth) * 2 - 1;
+  state.mouse.ty = 1 - (e.clientY / innerHeight) * 2;
+  wakeUI();
+});
+addEventListener('resize', resizeGL);
+addEventListener('hashchange', () => {
+  const id = (location.hash || '').slice(1);
+  const idx = SCENES.findIndex(s => s.id === id);
+  if (idx >= 0 && idx !== state.cur) go(idx);
+});
+
+/* ============================================================================
+   7. REAL-TIME RENDER LOOP (HDR Scene -> Bloom Pyramid -> AgX Post)
+   ============================================================================ */
+function renderWorld(idx, rt) {
+  const pr = PROGS['s' + idx];
+  gl.useProgram(pr.p);
+  set2f(pr, 'uRes', rt.w, rt.h);
+  set2f(pr, 'uMouse', state.mouse.x, state.mouse.y);
+  set1f(pr, 'uTime', state.t);
+  if (idx === 0) set1f(pr, 'uFocus', state.heroExtracted);
+  if (idx === 1) set1f(pr, 'uMode', state.tensionMode);
+  if (idx === 2) { set1f(pr, 'uW0', state.philW[0]); set1f(pr, 'uW1', state.philW[1]); set1f(pr, 'uW2', state.philW[2]); }
+  if (idx === 4) set1f(pr, 'uPulse', state.simPulse);
+  drawRT(rt);
+}
+
+function renderBloomAndPost(srcRT, extraCA) {
+  // 3-step downsample bright pass
+  let prev = srcRT;
+  for (let i = 0; i < 3; i++) {
+    const dst = RTs.bd[i];
+    gl.useProgram(PROGS.bDown.p);
+    bindT(0, prev.t); set1i(PROGS.bDown, 'tA', 0);
+    set2f(PROGS.bDown, 'uPx', 1 / prev.w, 1 / prev.h);
+    set1f(PROGS.bDown, 'uFirst', i === 0 ? 1 : 0);
+    set1f(PROGS.bDown, 'uThr', 0.62);
+    drawRT(dst);
+    prev = dst;
+  }
+  // 2-step upsample tent blur
+  gl.useProgram(PROGS.bUp.p);
+  bindT(0, RTs.bd[2].t); bindT(1, RTs.bd[1].t);
+  set1i(PROGS.bUp, 'tSmall', 0); set1i(PROGS.bUp, 'tBig', 1);
+  set2f(PROGS.bUp, 'uPx', 1 / RTs.bd[2].w, 1 / RTs.bd[2].h);
+  drawRT(RTs.bu[1]);
+
+  bindT(0, RTs.bu[1].t); bindT(1, RTs.bd[0].t);
+  set2f(PROGS.bUp, 'uPx', 1 / RTs.bu[1].w, 1 / RTs.bu[1].h);
+  drawRT(RTs.bu[0]);
+
+  // Final AgX Cinema Post Pass to screen
+  gl.useProgram(PROGS.post.p);
+  bindT(0, srcRT.t); bindT(1, RTs.bu[0].t);
+  set1i(PROGS.post, 'tScene', 0); set1i(PROGS.post, 'tBloom', 1);
+  set2f(PROGS.post, 'uRes', canvas.width, canvas.height);
+  set1f(PROGS.post, 'uTime', state.t);
+  set1f(PROGS.post, 'uCA', 0.008 + extraCA);
+  set1f(PROGS.post, 'uBloom', 0.34);
+  set1f(PROGS.post, 'uVig', 0.42);
+  set1f(PROGS.post, 'uGrain', 0.036);
+  set1f(PROGS.post, 'uBlack', state.black);
+  drawRT(null);
+}
+
+let lastT = performance.now(), avgFrame = 16, perfTimer = 0;
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (document.hidden) return;
+  const rawDt = now - lastT; lastT = now;
+  const dt = Math.min(0.05, Math.max(0.001, rawDt / 1000));
+  state.t += dt; state.enterT += dt;
+
+  // Adaptive resolution guard (keeps 60fps smooth)
+  avgFrame = avgFrame * 0.94 + rawDt * 0.06;
+  perfTimer += rawDt;
+  if (perfTimer > 2200 && avgFrame > 25 && Q > 0.68) { Q = Math.max(0.68, Q - 0.14); perfTimer = 0; resizeGL(); }
+
+  // Smooth interactive lerps
+  const k = 1 - Math.exp(-dt * 4.5);
+  state.mouse.x += (state.mouse.tx - state.mouse.x) * k;
+  state.mouse.y += (state.mouse.ty - state.mouse.y) * k;
+  state.heroExtracted += (state.heroExtractedTarget - state.heroExtracted) * (1 - Math.exp(-dt * 3.8));
+  state.tensionMode += (state.tensionTarget - state.tensionMode) * (1 - Math.exp(-dt * 3.2));
+  for (let i = 0; i < 3; i++) state.philW[i] += (state.philTarget[i] - state.philW[i]) * (1 - Math.exp(-dt * 3.6));
+  state.simPulse = Math.max(0, state.simPulse - dt * 1.6);
+  state.black += (state.blackTarget - state.black) * (1 - Math.exp(-dt * 6));
+
+  if (GL_OK) {
+    let extraCA = 0;
+    if (state.tr) {
+      const tr = state.tr;
+      tr.t += dt * tr.speed;
+      tr.p = Math.min(1, tr.t / tr.dur);
+      if (!tr.swapped && tr.p >= 0.44) {
+        tr.swapped = true;
+        state.cur = tr.to;
+        mountScene(tr.to);
+      }
+      renderWorld(tr.from, RTs.a);
+      renderWorld(tr.to, RTs.b);
+      gl.useProgram(PROGS.trans.p);
+      bindT(0, RTs.a.t); bindT(1, RTs.b.t);
+      set1i(PROGS.trans, 'tA', 0); set1i(PROGS.trans, 'tB', 1);
+      set2f(PROGS.trans, 'uRes', RTs.mix.w, RTs.mix.h);
+      set1f(PROGS.trans, 'uP', tr.p);
+      set1f(PROGS.trans, 'uTime', state.t);
+      set1i(PROGS.trans, 'uKind', tr.kind);
+      drawRT(RTs.mix);
+      extraCA = Math.sin(tr.p * Math.PI) * 0.045;
+      renderBloomAndPost(RTs.mix, extraCA);
+      if (tr.p >= 1) {
+        state.cur = tr.to;
+        state.tr = null;
+        state.enterT = 0;
+        if (state.pend !== null) { const p = state.pend; state.pend = null; go(p); }
+      }
+    } else {
+      renderWorld(state.cur, RTs.a);
+      renderBloomAndPost(RTs.a, 0);
+      if (state.auto && !state.overEl && state.enterT > 8.5) {
+        if (state.cur < SCENES.length - 1) next();
+        else { state.auto = false; toast('放映结束'); }
+      }
+    }
+  }
+}
+
+/* ============================================================================
+   8. BOOT & SHADER PRE-WARM (Zero first-frame jank)
+   ============================================================================ */
+(async () => {
+  const bar = $('#bootBar'), boot = $('#boot');
+  const qs = new URLSearchParams(location.search);
+  const quick = qs.has('quick');
+  if (qs.has('settled')) document.body.classList.add('settled');
+  resizeGL();
+  if (GL_OK && !quick) {
+    for (let i = 0; i < SCENES.length; i++) {
+      renderWorld(i, RTs.a);
+      bar.style.width = Math.round(((i + 1) / SCENES.length) * 100) + '%';
+      await new Promise(r => requestAnimationFrame(r));
+    }
+  } else {
+    bar.style.width = '100%';
+  }
+  const initHash = (location.hash || '').slice(1);
+  const startIdx = Math.max(0, SCENES.findIndex(s => s.id === initHash));
+  state.cur = startIdx;
+  if (qs.has('tension')) { state.tensionMode = state.tensionTarget = Number(qs.get('tension')); }
+  if (qs.has('phil')) {
+    const k = Number(qs.get('phil'));
+    state.philTarget = [k===0?1:0, k===1?1:0, k===2?1:0];
+    state.philW = state.philTarget.slice();
+  }
+  mountScene(startIdx);
+  if (quick) { boot.remove(); } else { boot.style.opacity = '0'; setTimeout(() => boot.remove(), 750); }
+  wakeUI();
+  lastT = performance.now();
+  requestAnimationFrame(loop);
+})();
+})();
+</script>
 </body>
 </html>
