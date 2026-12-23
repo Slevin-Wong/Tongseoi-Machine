@@ -1349,23 +1349,19 @@ Some entries in the library were authored before this guard existed and lean tow
 
 ### Category A: Technical stability
 
-#### A1. Render-engine terminology
+#### A1. Non-Photographic Medium, Anime/CGI Triggers & Raw IP Names
 **Forbidden:**
-- ❌ Unreal Engine 5 render
-- ❌ V-Ray render
-- ❌ Octane Render
-- ❌ Blender Cycles
-- ❌ Arnold Renderer
-- ❌ Any 3D rendering software name
+- ❌ Unreal Engine 5 render / V-Ray render / Octane Render / Blender Cycles / Arnold Renderer / any 3D rendering software name
+- ❌ Non-photographic medium & style triggers (Chinese or English): `二次元`, `动漫`, `半写实`, `数字概念`, `概念摄影`, `概念艺术`, `插画`, `漫画`, `立绘`, `CG`, `画卷世界`, `脱离现实物理法则`, `Cowboy shot`, `anime`, `CGI`, `2.5D`, `semi-realistic`, `concept art`, `digital painting`
+- ❌ Raw anime/game IP character names used directly as subject identity (e.g. `《崩坏3》的琪亚娜`, `《明日方舟》的夕`)
 
-**Reason**: these trigger a 3D-render look and destroy the "photorealistic photo" base.
+**Reason**: modern VLM/LLM-backed DiT encoders (such as Qwen-VL / T5) hold strong non-photographic priors for render engines, anime/concept-art labels, and game/anime IP names. In zero-negative or low-CFG distilled pipelines, a single trigger in the opening sentences hijacks the rendering manifold into 2D illustration or 3D CGI even when real camera specs appear at the end.
 
-**Replacements:**
-- ✅ cinematic lighting
-- ✅ photorealistic
-- ✅ hyperdetailed
-- ✅ studio photography
-- ✅ professional DSLR shot
+**Replacements & IP Handling:**
+- ✅ Live-action physical anchors: `实拍人像摄影作品`, `live-action candid photograph`, `natural skin micro-texture (subtle pores, organic sebum sheen)`, `real-world optical physics`, `studio photography`, `professional DSLR shot`
+- ✅ **IP deconstruction (default)**: drop the title and character name; translate hair, costume cut, stitching, and props into real wearable fabrics and physical materials on a real person.
+- ✅ **Explicit Cosplay (only when the user insists on keeping IP recognition)**: frame the subject explicitly as `一位真人亚洲女性 Cosplayer 穿着……材质服装还原……造型`, anchored with wig-fibre texture, garment seams, and real-world lighting.
+- ✅ **Fantasy / mecha / historical / Cosplay skin anchor**: always pair makeup descriptions with camera-visible human skin micro-texture so distilled models do not drift into airbrushed 2.5D/CGI.
 
 ---
 
@@ -1899,7 +1895,8 @@ shallow depth of field."
 ### Pass 1: content safety scan (🔴 level)
 
 ```
-☐ No 3D render terminology (Unreal Engine etc.)
+☐ No 3D render, CGI, anime, semi-realistic, concept-art, or non-photographic medium triggers (Unreal Engine, 二次元, 动漫, 半写实, 数字概念, 概念摄影, 插画, CG, 立绘, 画卷世界, Cowboy shot, anime, CGI, 2.5D, semi-realistic, concept art etc.)
+☐ No raw anime/game IP character names as subject identity (deconstruct into real wardrobe/materials, or explicitly frame as a real-life Cosplayer; fantasy/mecha/historical/cosplay scenes include camera-visible natural skin micro-texture)
 ☐ No distant shots (long shot etc.)
 ☐ No biological anomalies (horns, wings, animal ears etc.)
 ☐ No horror elements (blood, skeletons, spiders etc.)
