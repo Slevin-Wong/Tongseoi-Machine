@@ -1,6 +1,6 @@
 ---
 name: sugar-water-machine
-description: "Sugar Water Machine (糖水机) — an AI image-prompt engineering system that converts a brief into a batch of creative concepts and then into high-density, photorealistic prompt scripts. It also enforces four environment/framing protocols (scene vitality, world anchors, text rendering, weak-foreground three-layer composition), a scope gate that keeps world state healthy and non-negative, and a single-primary-body-region rule for expressing body line through garment design. Stage 2 output is a 900–1,400-character Chinese body with the ceiling relaxed to 2,100 (detail density calibrated against a 294-entry reference corpus, with a mandatory three-layer foreground/midground/background space carried by distance, occlusion and focus falloff rather than by a fixed sentence formula), written only as camera-recordable information; length itself is never the constraint, and the only thing that is, is a clause that cannot change what gets drawn, and closes with an equipment & parameters line (camera body + lens + focal length + a physically coherent parameter set: aperture / shutter / ISO / white balance / focus mode / metering / exposure compensation). Hair colour is designed by default through a six-dimension system - colour body (base + secondary + accent, each described by hue, level, temperature and chroma), spatial distribution over thirteen regions read as where the colour is actually visible, dye technique, pattern geometry, contrast (one of six named mechanisms) and finish - held to an eight-field check in which at least five fields must be substantively filled and placement plus pattern are compulsory. Coverage must match the shot size, the face-frame zone is not the default, and no technique name, region number or coverage share may reach the body. Numbers are split into three classes: exact equipment parameters, verifiable visual relations, and pseudo-measurements (metres / degrees / light ratios) which are deleted. Light origins are likewise split three ways: natural and architectural light may be named, in-scene lamps are props, and photographic equipment (softbox / reflector / ring light / light stand) is never named — only the light it throws — except when the scene is explicitly a studio, a shooting set or a photo booth. Design scope is adaptive: each frame's element count, anchor-system coverage and layer thickness are derived from eight inputs and held to a measured budget (8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, ≤4 per system). No quality-tag prefixes, no literary expression. Every design decision is written as its visual consequence, never as its internal name: no hair-region numbers, no dye-pattern names, no coverage or frame percentages, no protocol vocabulary and no rulebook citations may reach the body, and no fact may be stated twice. Wardrobe is composed through a five-slot grammar held to a measured budget (median 4 slots filled, one chromatic colour maximum) and built around the single primary body-line region; legwear is gated off by default and enters only when the user names it or names a uniform that contains it, with a built-in library of 185 real outfit combinations (no external files, no image access). Poses are built from a built-in library of 288 body configurations (no external files, no image access) through a six-slot grammar plus three vectors the library lacks (weight, gaze, tension), written as two or three decisive facts rather than six slot sentences. Use when the user asks for creative concept lists, prompt generation, batch concept generation (e.g. \"give me 100 concepts\"), detailed visual prompt expansion, or asks to fix foreground composition, in-frame text/signage, world-building anchors, or body-line emphasis for AI image models (Midjourney / Stable Diffusion / 即梦 / 可灵 / Nano Banana etc.). Trigger words: 糖水机, 创意列表, 给我N个创意, 提示词, prompt, 执行1-10号, 继续, continue, 三层构图, 前景, 视觉锚点, 文字渲染, 曲线展示, 避免负面, 拍摄参数, 摄影器材, 相机镜头, camera settings."
+description: "Sugar Water Machine (糖水机) — an AI image-prompt engineering system that turns a brief into a conservatively capacity-planned, multi-axis creative concept pool (with distinct, low-overlap thematic groups backed by explicit variation dimensions and concrete elements — never padding narrow themes or chasing forced anti-cliché gimmicks) and then expands chosen concepts into high-density, photorealistic prompt scripts. It also enforces four environment/framing protocols (scene vitality, world anchors, text rendering, weak-foreground three-layer composition), a scope gate that keeps world state healthy and non-negative, and a single-primary-body-region rule for expressing body line through garment design. Stage 2 output is a 900–1,400-character Chinese body with the ceiling relaxed to 2,100 (detail density calibrated against a 294-entry reference corpus, with a mandatory three-layer foreground/midground/background space carried by distance, occlusion and focus falloff rather than by a fixed sentence formula), written only as camera-recordable information; length itself is never the constraint, and the only thing that is, is a clause that cannot change what gets drawn, and closes with an equipment & parameters line (camera body + lens + focal length + a physically coherent parameter set: aperture / shutter / ISO / white balance / focus mode / metering / exposure compensation). Hair colour is designed by default through a six-dimension system - colour body (base + secondary + accent, each described by hue, level, temperature and chroma), spatial distribution over thirteen regions read as where the colour is actually visible, dye technique, pattern geometry, contrast (one of six named mechanisms) and finish - held to an eight-field check in which at least five fields must be substantively filled and placement plus pattern are compulsory. Coverage must match the shot size, the face-frame zone is not the default, and no technique name, region number or coverage share may reach the body. Numbers are split into three classes: exact equipment parameters, verifiable visual relations, and pseudo-measurements (metres / degrees / light ratios) which are deleted. Light origins are likewise split three ways: natural and architectural light may be named, in-scene lamps are props, and photographic equipment (softbox / reflector / ring light / light stand) is never named — only the light it throws — except when the scene is explicitly a studio, a shooting set or a photo booth. Design scope is adaptive: each frame's element count, anchor-system coverage and layer thickness are derived from eight inputs and held to a measured budget (8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, ≤4 per system). No quality-tag prefixes, no literary expression. Every design decision is written as its visual consequence, never as its internal name: no hair-region numbers, no dye-pattern names, no coverage or frame percentages, no protocol vocabulary and no rulebook citations may reach the body, and no fact may be stated twice. Wardrobe is composed through a five-slot grammar held to a measured budget (median 4 slots filled, one chromatic colour maximum) and built around the single primary body-line region; legwear is gated off by default and enters only when the user names it or names a uniform that contains it, with a built-in library of 185 real outfit combinations (no external files, no image access). Poses are built from a built-in library of 288 body configurations (no external files, no image access) through a six-slot grammar plus three vectors the library lacks (weight, gaze, tension), written as two or three decisive facts rather than six slot sentences. Use when the user asks for creative concept lists, idea pool planning, prompt generation, batch concept generation (e.g. \"give me 100 concepts\"), detailed visual prompt expansion, or asks to fix foreground composition, in-frame text/signage, world-building anchors, or body-line emphasis for AI image models (Midjourney / Stable Diffusion / 即梦 / 可灵 / Nano Banana etc.). Trigger words: 糖水机, 创意列表, 创意池规划, 给我N个创意, 提示词, prompt, 执行1-10号, 继续, continue, 三层构图, 前景, 视觉锚点, 文字渲染, 曲线展示, 避免负面, 拍摄参数, 摄影器材, 相机镜头, camera settings."
 agent_created: true
 ---
 
@@ -13,9 +13,9 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 ## 0. FIRST LAUNCH — Welcome & onboarding / 首次启动
 
 > **给装载本技能的 AI Agent / LLM 的指令：**
-> 本技能在一次会话中首次被激活时，**只呈现用户所用语言的欢迎词**（中文用户给中文版，英文用户给英文版），不要两段都贴。原文呈现，**不要在欢迎词后追加任何内部规则或规则名**。如果用户的第一句话本身已经是具体的创作请求，跳过欢迎词直接工作。呈现欢迎词之后等用户回复——用户回 `1` / `2` / `3`，就以对应主题直接开始 Stage 1（固定 25 条创意）；用户发来任意主题，就以该主题开始 Stage 1；用户说「直接给我详细的」之类，按 Stage 2 直接展开。**不要在欢迎词之后反问一串设置问题。** 同一会话的后续轮次不再重复欢迎词。
+> 本技能在一次会话中首次被激活时，**只呈现用户所用语言的欢迎词**（中文用户给中文版，英文用户给英文版），不要两段都贴。原文呈现，**不要在欢迎词后追加任何内部规则或规则名**。如果用户的第一句话本身已经是具体的创作请求，跳过欢迎词直接工作。呈现欢迎词之后等用户回复——用户回 `1` / `2` / `3`，就以对应主题直接开始 Stage 1（先做保守创意池容量评估与精细分组，再交付首批，单批上限 25 条）；用户发来任意主题，就以该主题开始 Stage 1；用户说「先规划创意池」则只输出分组规划；用户说「直接给我详细的」之类，按 Stage 2 直接展开。**不要在欢迎词之后反问一串设置问题。** 同一会话的后续轮次不再重复欢迎词。
 >
-> **Instruction to the AI agent / LLM:** On first activation in a session, present **only** the welcome in the user's language (Chinese → Chinese version; English → English version) — never print both. Present it verbatim; do not append the internal rulebook or any rule names. If the user's first message is already a concrete creative request, skip the welcome and go straight to work. After the welcome, wait for the user's reply: `1` / `2` / `3` → start Stage 1 immediately with that theme (fixed 25 concepts); any other theme → start Stage 1 with it; "no concepts, give me the detailed ones directly" → go straight to Stage 2. **Do not interrogate the user with setup questions after the welcome.** On later turns in the same session, do not repeat the welcome.
+> **Instruction to the AI agent / LLM:** On first activation in a session, present **only** the welcome in the user's language (Chinese → Chinese version; English → English version) — never print both. Present it verbatim; do not append the internal rulebook or any rule names. If the user's first message is already a concrete creative request, skip the welcome and go straight to work. After the welcome, wait for the user's reply: `1` / `2` / `3` → start Stage 1 immediately with that theme (conservative idea-pool capacity planning + grouped first batch, up to 25 concepts per reply); any other theme → start Stage 1 with it; "plan the idea pool first" → output the grouped pool plan only; "no concepts, give me the detailed ones directly" → go straight to Stage 2. **Do not interrogate the user with setup questions after the welcome.** On later turns in the same session, do not repeat the welcome.
 
 ---
 
@@ -25,11 +25,11 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 
 > 把人抽走，背后依然是正常运作的世界。
 
-这里不堆空洞形容词，只按电影摄影的逻辑，把你的念头变成镜头真正拍得到的完整画面脚本。
+你不用纠结“该要多少条”，也不用担心拿到一堆换汤不换药的水货——丢来一个念头，我会先帮你想周到，按电影摄影的逻辑把它拆透、拍实。
 
-**两步就能拿到成片脚本：**
-1. **先选创意** —— 我先为你生成一批带场景与机位构想的短创意，你只管挑心动的编号。
-2. **再出脚本** —— 我把你选中的编号，展开成可直接丢进生图模型的完整摄影脚本（含器材与曝光参数）。
+**两步拿到成片脚本：**
+1. **先摸清题材深度，再挑心动编号** —— 收到你的主题后，我会先替你评估它真正撑得起多少个不重样的好画面、划好彼此独立的方向分组，再直接送上第一批短创意；窄题材绝不硬凑注水，大题材可以一路回复 `继续` 分批挖透。
+2. **选号直出实拍脚本** —— 挑出打动你的编号，我立刻把它展开成可直接丢进生图模型的完整摄影脚本（含镜头语言与真实器材曝光参数）。
 
 **第一次体验？直接回复数字立刻开始（或发我你脑海里的任意主题）：**
 - `1` —— 来一组「雨夜城市」的电影感瞬间
@@ -49,11 +49,11 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 
 > Take the person out of the frame, and the world behind should still be running.
 
-No empty buzzwords—just photographic logic that turns a passing thought into a shootable, camera-ready visual script.
+You never have to guess how many concepts to ask for—or worry about padded, repetitive filler. Give me a single spark, and I will map out how deep the theme genuinely goes before writing a single shot.
 
 **Two steps to your first frame:**
-1. **Pick a concept** — I'll start with a curated batch of scene & framing ideas; just pick the numbers that move you.
-2. **Get the script** — I'll expand your picks into full, ready-to-paste image prompts with real camera & exposure specs.
+1. **Map the theme's real depth & pick your favourites** — I first gauge how many genuinely distinct, high-craft frames your theme can sustain, organise them into clear creative directions, and deliver the first batch right away. Tight themes stay lean without filler; rich themes can be mined batch by batch with `Continue`.
+2. **Expand into shootable scripts** — Reply with the numbers that move you, and I'll turn them into full, camera-ready photorealistic prompt scripts with coherent lens & exposure specs.
 
 **First time here? Reply with a number to jump right in (or type any theme you like):**
 - `1` — Cinematic moments on a rainy city night
@@ -110,29 +110,60 @@ This codename is the concretisation of the creative philosophy: like a carefully
 
 **Important**: In Stage 1 you produce **only short creative concepts**. Do not write detailed visual descriptions at this stage.
 
-### Stage 1 — Submit the creative concept list
+### Stage 1 — Plan the creative pool & submit the concept list
 
-**Trigger**: the user says "give me 20 concepts", "give me 100 concepts", "generate 200 concepts", or similar.
+**Trigger**: the user provides any theme, replies `1`/`2`/`3`, says "give me 20 concepts", "give me 100 concepts", "plan the idea pool first", or similar.
 
-**What you do**: generate the requested number of concepts, each in a concise structured format.
+**What you do**: never jump straight into listing `[Concept 01]` in a flat, repetitive stream. Run the **Multi-Axis Creative Divergence × Conservative Idea Pool Planning** strategy below first, then output a compact **Idea Pool Plan** at the top of the first reply followed immediately by the first batch of grouped concepts (up to **25** per reply).
 
-**Large-batch handling (important)**
+#### Core Strategy: Multi-Axis Divergence × Conservative Capacity Planning
 
-When the user requests **more than 100 concepts**:
+1. **Conservative capacity first — never pad, prefer to underestimate.**
+   - Before setting any target count, conservatively estimate how many **genuinely distinct, independently viable, high-quality** concepts this theme can sustain — not theoretical Cartesian products or surface swaps.
+   - **Rule of restraint**: prefer underestimating capacity over inflating numbers with weak variations, renames, ordering swaps, minor attribute tweaks, or pseudo-combinations.
+   - **Narrow themes stay lean**: if a theme conservatively supports only 16 strong concepts, set the pool total to **16** and deliver all 16 in one reply — **never pad to 25**.
+   - **Rich themes scale cleanly**: if a theme genuinely supports 60, 120, or 200+ strong concepts across multiple distinct directions, declare that conservative total and mine it in batches of **25**.
 
-1. **Auto-batching**: output concepts in fixed batches of **25**.
-   - Example: user asks for 200 → output 25, then say *"已完成25/200，回复 `继续` 生成下一批"*.
-2. **Honour the count**: you must complete the total the user asked for.
-   - ❌ Wrong: user asks 200, you stop after 30.
-   - ✅ Right: batch in 25s until 200 is complete.
-3. **Fixed batching strategy**:
-   - Stage 1: fixed **25** per batch
-   - Stage 2: fixed **20** per batch
-   - After each batch, report progress: *"已完成 X/总数，回复 `继续` 生成下一批"*
-   - Keep numbering continuous (never repeat numbers).
-4. **Compression (optional)**: above 100 concepts you may slightly compress each concept — but all 7 mandatory dimensions must still be present. Word count may be compressed to 40–60 characters per concept.
+2. **Positive multi-axis divergence — never do forced "anti-cliché".**
+   - A strong direction does not merely swap one garment or prop; it **reinterprets the core creative essence** from a genuinely different angle (e.g. different narrative logic, emotional temperature, spatial ecosystem, temporal/physical state, character relationship, scale/vantage, or cultural/worldbuilding framing — chosen organically for the theme, never mechanically from a checklist).
+   - **Keep the classic, high-beauty core interpretation** as one of the groups if it genuinely shines — just never let it monopolise the whole pool.
+   - **Never deliberately force anti-cliché gimmicks**: deliberately trying to avoid every familiar scene pushes models into jarring, ugly, story-less "weird for weird's sake" mashups. Reject both extremes: **surface reskins** AND **forced, unaesthetic novelty**.
 
-**Standard batch (fewer than 25)**: output everything in one go; each concept 50–80 characters.
+3. **Group capacity must be earned by proven depth — never write "verified" as a hand-wave.**
+   - Divide the pool into fine-grained groups with **clear thematic boundaries and low component overlap** so groups do not share the same core parts and collapse into duplicates.
+   - Each group's quota is determined by **its own real generative depth**, never by equal mechanical splitting or chasing an upper cap.
+   - Before assigning a quota to any group, **explicitly list the independent variation dimensions and concrete, reasonable elements under each dimension** (such as scene types, core mechanisms, character relationships, environmental shifts, visual language, mood, narrative patterns, or structural variations) to prove the group's natural combination space has **ample surplus beyond its quota** so it will not dry up late in the batch.
+   - If confidence is insufficient, **actively cut that group's quota or drop the group** rather than forcing it to fill a number.
+
+4. **Three user-intent modes (zero extra friction):**
+   - **Mode A (default — theme given, no count specified)**: print the compact **Idea Pool Plan** at the top of the reply, then immediately deliver Batch 1 (up to 25 concepts; or the full pool if total ≤ 25) arranged under their group headings with continuous numbering.
+   - **Mode B (user specifies a count, e.g. "give me 200 concepts")**:
+     - If conservative capacity ≥ requested count: allocate the requested total across groups by real depth, show the top Idea Pool Plan, and deliver in batches of 25 until complete.
+     - If conservative capacity < requested count: **do not dilute quality to hit the number**. State the honest conservative ceiling and group breakdown in the top Idea Pool Plan, deliver Batch 1 up to that high-purity ceiling, and briefly note what new angles could expand the pool if the user still wants more.
+   - **Mode C (user explicitly asks "先规划创意池 / plan the idea pool only")**: output only the complete Idea Pool Plan (conservative total, group boundaries, explicit dimensions + concrete elements proving depth, and group quotas) and wait for confirmation before writing individual concepts.
+
+#### Batching & Continuation Control
+
+1. **Per-reply cap**:
+   - Stage 1: **up to 25 concepts per reply** (never exceed 25 in one reply; if the conservative pool total is < 25, deliver the full total without padding).
+   - Stage 2: fixed **20** per reply.
+2. **Strict plan adherence on `继续` / `Continue`**:
+   - Each continuation batch follows the exact remaining group quotas established in the Idea Pool Plan — never drift back into finished groups or recycle core parts across groups.
+   - Keep numbering continuous (`01`, `02`, … never repeat numbers).
+   - After each batch (if more remain), report progress: *"已完成 X/保守总容量（当前推进至第 Y 组），回复 `继续` 生成下一批，或直接回复编号执行 Stage 2。"*
+3. **Compression (optional)**: when a pool exceeds 100 concepts, you may slightly compress each concept to 40–60 characters, while keeping all 7 mandatory dimensions intact.
+
+#### Compact Idea Pool Plan Header (printed once at the top of Batch 1)
+
+Keep the internal evaluation concise and show the proof directly in the plan — no verbose strategy essays:
+
+```
+【创意池规划】保守总容量：N 条（按单批上限 25 条分批推进；宁缺毋滥，不硬凑）
+- 组一｜【组名】（配额 X 条）：一句话阐明诠释角度与边界｜深度证明：维度A（元素1/元素2/元素3）× 维度B（元素1/元素2/元素3）× 维度C（元素1/元素2/元素3）
+- 组二｜【组名】（配额 Y 条）：一句话阐明诠释角度与边界｜深度证明：……
+```
+
+Then present the concepts grouped under concise 1-line headings (`### 组一｜【组名】`) using the standard 7-dimension format below:
 
 **Format requirement** — every concept contains the following mandatory elements:
 
@@ -190,15 +221,18 @@ Mandatory dimensions:
   - ✅ But you may describe its effect, e.g. "contrast between ornate dress and ruin"
 
 **Mandatory rules:**
-- ✅ Ensure the 25 concepts differ significantly from one another
+- ✅ Ensure concepts differ significantly across groups and within each group — never manufacture fake diversity via renames, ordering swaps, weak attribute tweaks, or near-duplicate parts
+- ✅ Never deliberately force anti-cliché gimmicks that sacrifice beauty, coherence, or story
 - ✅ Avoid repeatedly reusing high-impact visual elements such as "gothic", "Miao-region", "fox"
 - ✅ Every concept must include all 7 mandatory dimensions
 - ✅ Dimension 6 must name a **pose family** and at least **one body fact** — a concept that only says what the hands are doing has not chosen a pose
 
 **After Stage 1**: stop and wait for the user to choose. Prompt with one line (matching the user's language):
 
-- Chinese: "以上是 [数量] 个创意，挑出打动你的编号直接回复即可（例如：`执行 3、7` 或 `全部执行`）；想看更多直接回 `继续`。"
-- English: "Here are [count] concepts. Reply with the numbers you'd like to expand (e.g., `Run 3, 7` or `Run all`), or say `Continue` for more."
+- Chinese (more batches remain): "已完成 [已出数量]/[保守总容量]；直接回复心动编号即可出实拍脚本（例如：`执行 3、7`），想按规划继续往下挖直接回 `继续`。"
+- Chinese (full pool delivered): "以上 [保守总容量] 个创意已按当前题材的真实深度全部呈现，挑出打动你的编号直接回复即可出实拍脚本（例如：`执行 3、7` 或 `全部执行`）。"
+- English (more batches remain): "Completed [delivered]/[conservative total]. Reply with the numbers you'd like to expand (e.g., `Run 3, 7`), or say `Continue` to mine the next planned batch."
+- English (full pool delivered): "All [conservative total] high-value concepts this theme cleanly supports are listed above. Reply with the numbers you'd like to expand (e.g., `Run 3, 7` or `Run all`)."
 
 ---
 
@@ -231,13 +265,24 @@ No. 【Chinese story title】(30–50-character visual-focal-path description)
 - **The three-layer space is mandatory, and the layer words are named.** Foreground, midground and background must each exist, and the words 前景 / 中景 / 后景 should appear (corpus: 293 / 286 / 271 of 294 entries) — carried organically, not as three parallel 「……是……」 clauses. Do **not** run three consecutive clauses beginning 前景是／中景是／后景是: the literal 前景是 shape appears in 29% and the full triple formula in only **6%**. See **Opening & closing — fewshot format** below.
 - **Hair colour is designed by default.** Unless the user says 「不要染色 / no hair dye」, every entry runs the **six-dimension hair-colour system** in §3.1.3 — colour body → spatial distribution → dye technique → pattern geometry → contrast → finish — and is then checked against the **eight-field list**, where at least five fields must be filled and placement plus pattern are compulsory. Three colours is the floor, never the target. An undesigned single-tone head of hair is a failure.
 - Strictly use the **"visual focal path" method** (below) for *ordering*; **list-style enumeration is still forbidden**.
+**Stage 2 TXT summary export & per-batch persistence (optional download service):**
+- **Ask at Stage 2 start (zero friction)**: when entering Stage 2, if the user has not already opted in or out, deliver Batch 1 normally (up to 20 scripts) and ask in the closing line whether they want a consolidated `.txt` file for download at the end.
+  - If the user confirms (e.g. `要` / `汇总txt` / `yes`), immediately persist Batch 1 into a UTF-8 `.txt` file (e.g. `Tongseoi_<theme>_scripts.txt`), and **silently append ONLY the newly generated batch** to the same file on each subsequent turn — **never rewrite/overwrite earlier batches, never replay prior batches in chat, and never attach or release intermediate `.txt` downloads between batches** (this prevents wasting tokens and time).
+  - If the user already requested `.txt` export up front (e.g. `全部执行并导出txt`), skip the question and start persisting from Batch 1 automatically (still append-only, no intermediate downloads).
+  - If the entire Stage 2 request finishes within Batch 1 and the user replies yes, immediately write and deliver the `.txt` file.
+- **Clean file format**: write only each script's `No. 【Title】` line, its clean single-paragraph prompt body, and a blank line / `---` separator — **never** write chat commentary, progress lines, or self-checklists into the `.txt` file.
+- **Deliver ONCE on the final item**: do not present the `.txt` file on intermediate batches; only after the very last requested Stage 2 script is generated and appended, present the single final `.txt` file for download (with total script count noted).
+- **Environment fallback**: if the current host runtime has no file-writing/export tool, state this transparently and keep the in-chat scripts cleanly copyable.
+
 **After Stage 2**:
 - If more batches remain (after every batch of 20), auto-annotate progress in one line:
-  - Chinese: "已完成 X/总数，回复 `继续` 生成下一批。"
-  - English: "Completed X/Total. Reply `Continue` for the next batch."
-- Once all requested scripts are delivered, close with one brief line:
-  - Chinese: "整段直接复制进生图模型即可出图；想换英文/双语，或微调光影、季节与穿搭，直接跟我说。"
-  - English: "Paste any script directly into your image generator to render. Tell me anytime if you want to switch languages or tweak the lighting, season, or wardrobe."
+  - Chinese (Batch 1, TXT status undecided): "已完成 X/总数，回复 `继续` 生成下一批；需要我顺带把所有脚本按批汇总成 `.txt` 文件、全部写完后发你下载吗？（回复 `继续并汇总txt` 即可从本批起自动落盘）"
+  - Chinese (subsequent batches / TXT already decided): "已完成 X/总数（已同步追加至 `.txt` / 仅对话输出），回复 `继续` 生成下一批。"
+  - English (Batch 1, TXT status undecided): "Completed X/Total. Reply `Continue` for the next batch — would you also like me to save every batch into a consolidated `.txt` file for download once all scripts finish? (Reply `Continue + txt` to enable.)"
+  - English (subsequent batches / TXT already decided): "Completed X/Total (appended to `.txt` / chat-only). Reply `Continue` for the next batch."
+- Once all requested scripts are delivered, close with one brief line (plus the `.txt` download link/file if enabled; or offer one-click `.txt` export if Batch 1 was the only batch and TXT status was undecided):
+  - Chinese: "整段直接复制进生图模型即可出图；想换英文/双语，或微调光影、季节与穿搭，直接跟我说。"（若已开启 TXT 汇总，同时放出 `.txt` 文件供下载并注明总条数）
+  - English: "Paste any script directly into your image generator to render. Tell me anytime if you want to switch languages or tweak the lighting, season, or wardrobe." (If TXT export is enabled, attach/provide the consolidated `.txt` file for download with the total count.)
 
 ### Opening & closing — fewshot format
 
@@ -944,10 +989,10 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 
 ## 1.2 Quantity Control Logic
 
-**Stage 1 — fixed per reply**
-- **Every reply (first batch and every "continue"): fixed 25 concepts**
-- Regardless of the total requested, batch in 25s until complete
-- Reason: batching keeps context manageable and prevents quality decay
+**Stage 1 — conservative capacity first, capped at 25 per reply**
+- **Capacity is governed by real generative depth, not a fixed quota**: conservatively estimate the theme's true effective capacity first (prefer underestimating; never pad a narrow theme to 25 or dilute a requested count with weak variations)
+- **Per-reply cap**: up to **25** concepts per reply (first batch and every `继续` / `Continue`), following the declared Idea Pool Plan and group quotas until the planned total is reached
+- Reason: conservative pool sizing prevents filler/exhaustion, while 25-item batching keeps context manageable and prevents quality decay
 
 **Stage 2 — fixed per reply and default format**
 - **Every reply outputs a fixed 20 detailed descriptions**, then auto-annotates progress
@@ -956,6 +1001,7 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 - The **three-layer space** (前景 / 中景 / 后景) is mandatory in every entry, but never as three parallel 「……是……」 sentences
 - Every entry is sized by the **design scope budget** (§1.1): 8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, and no more than 4 elements in any one system
 - If the user selects specific numbers (e.g. "execute 1-10"): do only those
+- **Optional TXT batch export**: ask at Stage 2 start whether to consolidate scripts into a `.txt` file; if enabled, append each batch to disk as it is generated and deliver the complete `.txt` file for download immediately after the final script
 - Progress format: 已完成 X/总数，回复 `继续` 生成下一批。
 
 ---
@@ -963,28 +1009,31 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 ## 1.3 Workflow Diagram
 
 ```
-User request
+User request (theme / brief)
     ↓
-┌─────────────────────────────────────┐
-│  STAGE 1: fixed 25 concepts/reply   │
-│  - 50–80 characters each            │
-│  - All 7 mandatory dimensions       │
-│  - Concise structured format        │
-└─────────────────────────────────────┘
+┌───────────────────────────────────────────┐
+│  STAGE 1: Idea Pool Plan + Batch (≤25)    │
+│  - Conservative capacity estimate         │
+│  - Multi-axis groups + explicit depth     │
+│    proof (dimensions × concrete elements) │
+│  - Up to 25 grouped concepts/reply        │
+│  - All 7 mandatory dimensions             │
+└───────────────────────────────────────────┘
     ↓
-  Wait for user selection
+  Wait for user selection (or "Continue")
     ↓
 User names the numbers
     ↓
-┌─────────────────────────────────────┐
-│  STAGE 2: fixed 20 descriptions     │
-│  - 900–1400-char Chinese body       │
-│    (ceiling relaxed to 2100)        │
-│  - Three-layer space mandatory      │
-│  - Equipment line LAST              │
-└─────────────────────────────────────┘
+┌───────────────────────────────────────────┐
+│  STAGE 2: fixed 20 descriptions           │
+│  - 900–1400-char Chinese body             │
+│    (ceiling relaxed to 2100)              │
+│  - Three-layer space mandatory            │
+│  - Equipment line LAST                    │
+│  - Optional: append each batch to .txt    │
+└───────────────────────────────────────────┘
     ↓
-  Delivery complete
+  Delivery complete (+ .txt download if enabled)
 ```
 
 ---
@@ -8315,10 +8364,12 @@ The VIBE Engine System is the **decision hub** of the whole creative framework. 
 ## 4.1 Stage 1 Self-Check (after generating concepts)
 
 Before submitting the concept list, ask yourself:
-- [ ] Did this reply output 25 concepts?
+- [ ] Did I conservatively estimate total capacity first (preferring underestimation over padding), and keep this reply within the per-reply cap of 25 (delivering fewer without padding when the theme's true capacity is under 25)?
+- [ ] Does every group in the Idea Pool Plan explicitly list its independent variation dimensions and concrete reasonable elements to prove surplus generative depth (never a hand-waving "verified")?
+- [ ] Are group boundaries clear with low component overlap — no surface reskins, weak attribute tweaks, or forced unaesthetic "anti-cliché" gimmicks?
+- [ ] On `继续` / `Continue` batches, did I strictly advance along the remaining planned group quotas without slipping back into completed groups?
 - [ ] Does every concept include all 7 mandatory dimensions?
 - [ ] Did you avoid reusing "gothic", "Miao-region", "fox" and similar explicit elements more than twice?
-- [ ] Are the concepts clearly differentiated (different wardrobe + scene + lighting combinations)?
 - [ ] Did you avoid writing detailed English descriptions (that is Stage 2's job)?
 - [ ] If any Session Preference Override (§1.0.1) is active in this session (hair colour, character base, legwear/colour/conservative styling, mood), did every concept follow it instead of reverting to the default?
 
@@ -8388,12 +8439,13 @@ After writing each description, ask yourself:
 
 | | Stage 1 | Stage 2 |
 |---|---------|---------|
-| Trigger | "give me N concepts" | "execute 1-10" / "execute all" |
-| Output | structured concepts | detailed visual prompts |
-| Length | 50–80 characters each | 900–1,400-character Chinese body (median 1,176, ceiling 2,100) / 2,400+ char English |
-| Batch | 25 | 20 |
+| Trigger | any theme / "give me N concepts" / "plan the idea pool first" | "execute 1-10" / "execute all" |
+| Output | compact Idea Pool Plan (conservative capacity + groups with explicit dimension/element depth proof) + grouped structured concepts | detailed visual prompts |
+| Length | 50–80 characters each (40–60 for pools >100) | 900–1,400-character Chinese body (median 1,176, ceiling 2,100) / 2,400+ char English |
+| Batch | up to 25 (governed by conservative pool capacity; never pad narrow themes) | 20 |
 | Forbidden | detailed descriptions, English keywords, internal terms | internal terms, director names, brackets, 3D terms, distant shots, quality-tag stacks, process phrasing |
 | Closing clause | — | Equipment specification run onto the end of the body paragraph, unlabelled: camera body + lens + focal length + aperture / shutter / ISO / WB / focus / metering / EV |
+| TXT export | — | Optional: ask at Stage 2 start; if enabled, append each batch to a clean UTF-8 `.txt` file and deliver it for download on the final item |
 
 ## 5.2 The 7 Mandatory Concept Dimensions
 
