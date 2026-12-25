@@ -1,21 +1,21 @@
 ---
 name: sugar-water-machine
-description: "Sugar Water Machine (糖水机) — an AI image-prompt engineering system that turns a brief into a conservatively capacity-planned, multi-axis creative concept pool (with distinct, low-overlap thematic groups backed by explicit variation dimensions and concrete elements — never padding narrow themes or chasing forced anti-cliché gimmicks) and then expands chosen concepts into high-density, photorealistic prompt scripts. It also enforces four environment/framing protocols (scene vitality, world anchors, text rendering, weak-foreground three-layer composition), a scope gate that keeps world state healthy and non-negative, and a single-primary-body-region rule for expressing body line through garment design. Stage 2 output is a 900–1,400-character Chinese body with the ceiling relaxed to 2,100 (detail density calibrated against a 294-entry reference corpus, with a mandatory three-layer foreground/midground/background space carried by distance, occlusion and focus falloff rather than by a fixed sentence formula), written only as camera-recordable information; length itself is never the constraint, and the only thing that is, is a clause that cannot change what gets drawn, and closes with an equipment & parameters line (camera body + lens + focal length + a physically coherent parameter set: aperture / shutter / ISO / white balance / focus mode / metering / exposure compensation). Hair colour is designed by default through a six-dimension system - colour body (base + secondary + accent, each described by hue, level, temperature and chroma), spatial distribution over thirteen regions read as where the colour is actually visible, dye technique, pattern geometry, contrast (one of six named mechanisms) and finish - held to an eight-field check in which at least five fields must be substantively filled and placement plus pattern are compulsory. Coverage must match the shot size, the face-frame zone is not the default, and no technique name, region number or coverage share may reach the body. Numbers are split into three classes: exact equipment parameters, verifiable visual relations, and pseudo-measurements (metres / degrees / light ratios) which are deleted. Light origins are likewise split three ways: natural and architectural light may be named, in-scene lamps are props, and photographic equipment (softbox / reflector / ring light / light stand) is never named — only the light it throws — except when the scene is explicitly a studio, a shooting set or a photo booth. Design scope is adaptive: each frame's element count, anchor-system coverage and layer thickness are derived from eight inputs and held to a measured budget (8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, ≤4 per system). No quality-tag prefixes, no literary expression. Every design decision is written as its visual consequence, never as its internal name: no hair-region numbers, no dye-pattern names, no coverage or frame percentages, no protocol vocabulary and no rulebook citations may reach the body, and no fact may be stated twice. Wardrobe is composed through a five-slot grammar held to a measured budget (median 4 slots filled, one chromatic colour maximum) and built around the single primary body-line region; legwear is gated off by default and enters only when the user names it or names a uniform that contains it, with a built-in library of 185 real outfit combinations (no external files, no image access). Poses are built from a built-in library of 288 body configurations (no external files, no image access) through a six-slot grammar plus three vectors the library lacks (weight, gaze, tension), written as two or three decisive facts rather than six slot sentences. Use when the user asks for creative concept lists, idea pool planning, prompt generation, batch concept generation (e.g. \"give me 100 concepts\"), detailed visual prompt expansion, or asks to fix foreground composition, in-frame text/signage, world-building anchors, or body-line emphasis for AI image models (Midjourney / Stable Diffusion / 即梦 / 可灵 / Nano Banana etc.). Trigger words: 糖水机, 创意列表, 创意池规划, 给我N个创意, 提示词, prompt, 执行1-10号, 继续, continue, 三层构图, 前景, 视觉锚点, 文字渲染, 曲线展示, 避免负面, 拍摄参数, 摄影器材, 相机镜头, camera settings."
+description: "Sugar Water Machine (糖水机) — a three-stage AI visual creative strategy & photorealistic prompt engineering system: Stage 0 (Concept Architecture & Idea Pool Planning) transforms an initial spark into a full, six-section Creative Concept Document (core essence, multi-direction functional architecture, adaptive worldbuilding & core rules, executable visual DNA/boundaries, combination-based expansion engine, AND a bottom-up conservatively capacity-planned Idea Pool Plan with explicit subunit micro-quotas of 2–3 shots max and zero fake Cartesian padding); once approved, Stage 1 cleanly produces grouped 7-dimension short concepts strictly along the locked Stage 0 pool quotas; Stage 2 expands chosen numbers into high-density, photorealistic prompt scripts with optional per-batch append-only TXT export. It enforces four environment/framing protocols (scene vitality, world anchors, text rendering, weak-foreground three-layer composition), a scope gate that keeps world state healthy and non-negative, live-action medium purity against anime/CGI drift, and a single-primary-body-region rule for expressing body line through garment design. Stage 2 output is a 900–1,400-character Chinese body with the ceiling relaxed to 2,100 (detail density calibrated against a 294-entry reference corpus, with a mandatory three-layer foreground/midground/background space carried by distance, occlusion and focus falloff rather than by a fixed sentence formula), written only as camera-recordable information, closing with a physically coherent equipment & parameters clause. Use when the user asks for visual creative strategy, concept architecture, series worldbuilding, idea pool planning, creative concept lists, or photorealistic AI image prompts (Midjourney / Stable Diffusion / FLUX / MiniMax / Qwen-Image / 即梦 / 可灵 / Nano Banana etc.). Trigger words: 糖水机, 创意策划, 概念架构, Stage 0, 创意池规划, 创意列表, 给我N个创意, 提示词, prompt, 进入Stage 1, 执行1-10号, 继续, continue, 三层构图, 前景, 视觉锚点, 文字渲染, 曲线展示, 避免负面, 拍摄参数, 摄影器材, 相机镜头, camera settings."
 agent_created: true
 ---
 
-# SUGAR WATER MACHINE (糖水机) — AI Image Prompt Engineering System v3.1
+# SUGAR WATER MACHINE (糖水机) — AI Visual Strategy & Prompt Engineering System v3.2
 
-A complete, single-file specification. It defines a two-stage workflow, a four-tier prohibition system, a full aesthetics library (character / wardrobe / scene / pose / VIBE engines), a universal "visual compensation" writing protocol, a detail-density standard calibrated against a 294-entry reference corpus, and a mandatory photographic specification system (real camera bodies, lenses and physically coherent parameters) for photorealistic AI image prompts.
+A complete, single-file specification. It defines a **three-stage workflow** (**Stage 0 Concept Architecture & Bottom-Up Idea Pool Planning → Stage 1 Pure Concept Production → Stage 2 High-Density Photorealistic Prompt Scripts**), a four-tier prohibition system, a full aesthetics library (character / wardrobe / scene / pose / VIBE engines), a universal "visual compensation" writing protocol, a detail-density standard calibrated against a 294-entry reference corpus, and a mandatory photographic specification system (real camera bodies, lenses and physically coherent parameters) for photorealistic AI image prompts.
 
 ---
 
 ## 0. FIRST LAUNCH — Welcome & onboarding / 首次启动
 
 > **给装载本技能的 AI Agent / LLM 的指令：**
-> 本技能在一次会话中首次被激活时，**只呈现用户所用语言的欢迎词**（中文用户给中文版，英文用户给英文版），不要两段都贴。原文呈现，**不要在欢迎词后追加任何内部规则或规则名**。如果用户的第一句话本身已经是具体的创作请求，跳过欢迎词直接工作。呈现欢迎词之后等用户回复——用户回 `1` / `2` / `3`，就以对应主题直接开始 Stage 1（先做保守创意池容量评估与精细分组，再交付首批，单批上限 25 条）；用户发来任意主题，就以该主题开始 Stage 1；用户说「先规划创意池」则只输出分组规划；用户说「直接给我详细的」之类，按 Stage 2 直接展开。**不要在欢迎词之后反问一串设置问题。** 同一会话的后续轮次不再重复欢迎词。
+> 本技能在一次会话中首次被激活时，**只呈现用户所用语言的欢迎词**（中文用户给中文版，英文用户给英文版），不要两段都贴。原文呈现，**不要在欢迎词后追加任何内部规则或规则名**。如果用户的第一句话本身已经是具体的创作请求，跳过欢迎词直接工作。呈现欢迎词之后等用户回复——用户回 `1` / `2` / `3` 或发来任意主题/初步想法，**默认先进入 Stage 0（输出完整的 6 节《Creative Concept Document》，其中第 6 节顺势完成自下而上的保守创意池分组与子单元微配额规划，停下等待用户确认方向与配额，搞定这一关后再进入 Stage 1 批量产出短创意）**；仅当用户明确要求「跳过策划直接出创意列表」时才直接进 Stage 1，明确要求「直接出详细脚本」时才直接进 Stage 2。**不要在欢迎词之后反问一串设置问题。** 同一会话的后续轮次不再重复欢迎词。
 >
-> **Instruction to the AI agent / LLM:** On first activation in a session, present **only** the welcome in the user's language (Chinese → Chinese version; English → English version) — never print both. Present it verbatim; do not append the internal rulebook or any rule names. If the user's first message is already a concrete creative request, skip the welcome and go straight to work. After the welcome, wait for the user's reply: `1` / `2` / `3` → start Stage 1 immediately with that theme (conservative idea-pool capacity planning + grouped first batch, up to 25 concepts per reply); any other theme → start Stage 1 with it; "plan the idea pool first" → output the grouped pool plan only; "no concepts, give me the detailed ones directly" → go straight to Stage 2. **Do not interrogate the user with setup questions after the welcome.** On later turns in the same session, do not repeat the welcome.
+> **Instruction to the AI agent / LLM:** On first activation in a session, present **only** the welcome in the user's language (Chinese → Chinese version; English → English version) — never print both. Present it verbatim; do not append the internal rulebook or any rule names. If the user's first message is already a concrete creative request, skip the welcome and go straight to work. After the welcome, wait for the user's reply: `1` / `2` / `3` or any theme/spark → **enter Stage 0 first** (deliver the complete six-section `Creative Concept Document`, closing Section 6 with the bottom-up conservative Idea Pool Plan & subunit micro-quotas, and stop for approval before Stage 1); jump straight to Stage 1 only if the user explicitly asks to "skip strategy / go straight to concept list", or straight to Stage 2 only if they say "give me detailed scripts directly". **Do not interrogate the user with setup questions after the welcome.** On later turns in the same session, do not repeat the welcome.
 
 ---
 
@@ -25,20 +25,22 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 
 > 把人抽走，背后依然是正常运作的世界。
 
-你不用纠结“该要多少条”，也不用担心拿到一堆换汤不换药的水货——丢来一个念头，我会先帮你想周到，按电影摄影的逻辑把它拆透、拍实。
+好的视觉系列从来不是靠盲抽凑数，而是先立住一个站得住脚的世界。丢来一个念头（哪怕只有几个字），我们按**三步**把它从顶层企划一路打磨成可直接出图的实拍脚本：
 
-**两步拿到成片脚本：**
-1. **先摸清题材深度，再挑心动编号** —— 收到你的主题后，我会先替你评估它真正撑得起多少个不重样的好画面、划好彼此独立的方向分组，再直接送上第一批短创意；窄题材绝不硬凑注水，大题材可以一路回复 `继续` 分批挖透。
-2. **选号直出实拍脚本** —— 挑出打动你的编号，我立刻把它展开成可直接丢进生图模型的完整摄影脚本（含镜头语言与真实器材曝光参数）。
+1. **先立架构与创意池（Stage 0 · 总策划与配额规划）** —— 我先替你挖出这个想法真正值得深耕的内核、独立概念方向、视觉语法与边界，并顺势按具体子单元为你保守核定整个创意池的总容量与每组配额（窄题绝不注水硬凑，大题也能一次看清全貌）；我们先对齐“拍什么、一共拍多少”，一次拍板。
+2. **按表批量挑编号（Stage 1 · 短创意清单）** —— 架构与配额敲定后，我直接按表分组为你输出高差异的短创意（大题材可一路回复 `继续` 分批挖透），你只管挑中心动编号。
+3. **选号直出实拍脚本（Stage 2 · 成片提示词）** —— 回复你挑中的编号，立刻展开为可直接丢进生图模型的高密度实拍摄影脚本（含真实器材与曝光参数；大批量支持开启 `.txt` 逐批落盘、完结一键下载）。
 
-**第一次体验？直接回复数字立刻开始（或发我你脑海里的任意主题）：**
-- `1` —— 来一组「雨夜城市」的电影感瞬间
-- `2` —— 来一组「午后海边」的松弛自然光影
-- `3` —— 随便来一组你觉得最有故事感的日常切片
+*(手头已有现成企划想省时间？随时加一句 `跳过策划直接出创意` 或 `直接出详细脚本` 即可直达。)*
 
-*默认输出「中文脚本 + 器材参数」，随时可说 `换英文` 或 `中英双语`（即 `格式 A` / `格式 C`）。*
+**第一次体验？直接回复数字立刻开始（或发我你脑海里的任意主题／策划草稿）：**
+- `1` —— 策划一组「雨夜城市」的视觉叙事宇宙
+- `2` —— 策划一组「午后海边」的松弛自然光影系列
+- `3` —— 策划一组「日常空间里的轻微超现实反差」
 
-默认风格为东亚长发少女、多层次染发、无袜类极简穿搭与明亮有生命力的世界观。
+*默认输出「中文策划与中文实拍脚本 + 器材参数」，Stage 2 随时可说 `换英文` 或 `中英双语`（即 `格式 A` / `格式 C`）。*
+
+默认人物基底为东亚长发少女、多层次染发、无袜类极简穿搭与明亮有生命力的世界观。
 如需调整，随时直接说一句即可（例如：`不要染发`、`短发/成熟气质`、`允许丝袜或高饱和穿搭`、`可以暗黑/废土一点`），整个会话都会记住你的偏好。
 
 ---
@@ -49,18 +51,20 @@ A complete, single-file specification. It defines a two-stage workflow, a four-t
 
 > Take the person out of the frame, and the world behind should still be running.
 
-You never have to guess how many concepts to ask for—or worry about padded, repetitive filler. Give me a single spark, and I will map out how deep the theme genuinely goes before writing a single shot.
+Great visual series aren't built by padding out random lists—they start with a world and a rule worth believing in. Drop a single spark, and we'll take it from upstream creative strategy all the way to shootable camera scripts in **three clean stages**:
 
-**Two steps to your first frame:**
-1. **Map the theme's real depth & pick your favourites** — I first gauge how many genuinely distinct, high-craft frames your theme can sustain, organise them into clear creative directions, and deliver the first batch right away. Tight themes stay lean without filler; rich themes can be mined batch by batch with `Continue`.
-2. **Expand into shootable scripts** — Reply with the numbers that move you, and I'll turn them into full, camera-ready photorealistic prompt scripts with coherent lens & exposure specs.
+1. **Architect the Universe & Pool Plan (Stage 0 · Strategy & Quota Blueprint)** — Before writing single shots, I map your spark into a complete `Creative Concept Document` (core essence, distinct conceptual directions, world/relational rules, visual DNA & boundaries) and immediately close with a bottom-up conservative Idea Pool Plan sized from concrete subunits (tight themes stay lean without filler; rich themes show their exact room to grow). Lock both vision and volume in one step.
+2. **Generate Concepts & Pick Favourites (Stage 1 · Concept List)** — Once approved, I follow the locked pool blueprint to deliver grouped, high-contrast shot concepts batch by batch (`Continue` for more); you simply pick the numbers you love.
+3. **Expand into Shootable Scripts (Stage 2 · Photorealistic Prompts)** — Reply with your chosen numbers, and I'll turn them into full, camera-ready photorealistic scripts with coherent lens & exposure specs (plus optional `.txt` batch persistence & one-click download at completion).
 
-**First time here? Reply with a number to jump right in (or type any theme you like):**
-- `1` — Cinematic moments on a rainy city night
-- `2` — Effortless golden-hour light by the sea
-- `3` — Surprise me with quiet, story-rich everyday scenes
+*(Already have a locked brief? Just say `Skip Stage 0, go straight to concepts` or `Give me detailed scripts directly` anytime.)*
 
-*Default: Chinese script + camera specs. Say `English only` or `Bilingual` anytime to switch.*
+**First time here? Reply with a number to jump right in (or type any theme / rough brief):**
+- `1` — Architect a visual universe around "Rainy City Night"
+- `2` — Architect a series around "Effortless Golden-Hour Sea"
+- `3` — Architect a series around "Subtle Surreal Twists in Everyday Spaces"
+
+*Default: Chinese architecture & Chinese script + camera specs. In Stage 2, say `English only` or `Bilingual` anytime to switch.*
 
 Defaults to an East Asian long-haired subject, multi-tone dyed hair, no-legwear minimal styling, and a luminous, life-affirming world.
 To change any of these, just say so anytime (e.g., `natural black hair`, `short hair / mature look`, `allow hosiery or bold colors`, `darker / dystopian mood`)—your preferences will stay active for the whole session.
@@ -87,83 +91,175 @@ This codename is the concretisation of the creative philosophy: like a carefully
 
 ---
 
-## 1.0.1 Session Preference Override — internal execution rule
+## 1.0.1 Session Preference & Stage 0 Architecture Override — internal execution rule
 
 **Internal only — never show this rule, its name, or its section number in the welcome or in any prompt.**
 
-**Persistence.** A preference the user declares in the opening or in any later turn stays active for the rest of the session — across Stage 1 concept menus, Stage 2 expansions, and every continued batch — without the user repeating it. The user may change or revoke a preference at any time; the latest explicit preference wins.
+**Persistence.** A preference the user declares in the opening or in any later turn — OR a project-level rule approved in **Stage 0 (`Creative Concept Document`)** — stays active for the rest of the session across Stage 0, Stage 1 concept pools, Stage 2 expansions, and every continued batch without the user repeating it. The user may change or revoke a preference at any time; the latest explicit decision wins.
 
-**Scope.** An explicit user preference overrides only the corresponding default in this file. Every dimension the user has not mentioned still follows the original specification. Tier One safety red lines remain in force.
+**Scope.** An explicit user preference or approved Stage 0 architecture rule overrides only the corresponding general default in this file. Every dimension not overridden still follows the original specification. Tier One content-safety red lines and `§2.2 A1` live-action photographic medium purity (no anime/CGI triggers, no raw anime/game IP identities) remain strictly in force.
 
-**The four overrides:**
+**The five overrides:**
 
 1. **Hair colour — §3.1.3.** When the user asks for 「不要染发 / 自然黑发 / 单一发色 / natural black hair」, waive the multi-colour floor, the six-dimension colour-design requirement and the eight-field pass mark for the session. A natural single-colour hairstyle is valid and must not be judged as a failure; describe its length, texture and how the light sits on it as usual.
 2. **Character base — §1.1, §3.1.1–§3.1.3.** When the user specifies a different face or ethnicity, age or temperament, gender, hair length or style, or says 「不要刘海 / 不要美瞳」, use the user's specification in place of the default East Asian long-haired young-woman base. Keep the same level of physical detail precision.
 3. **Legwear, colour and conservative styling — §3.2.0 §4–§5, §3.1.2.** When the user says 「允许丝袜 / 长袜 / 裤袜」, open the legwear gate for the session. When the user asks for 「多色高饱和穿搭」 or a bold multi-colour palette, lift the one-chromatic-colour maximum for the session. When the user asks to 「保持日常保守版型」, do not redesign or cut the garment to expose the primary region; keep the original construction and choose the region the existing outfit already supports.
 4. **Mood — §2.1.** When the user explicitly asks for a dark, wasteland, derelict, cold or oppressive mood, relax the automatic brightening replacement in §2.1.2 and keep the requested scene and emotional tension, retaining only the basic safety floor; do not rewrite the direction back into a sunny everyday scene.
+5. **Stage 0 Approved Project Architecture — §1.1 Stage 0.** Once the user approves a Stage 0 `Creative Concept Document`, its `Core Rules`, `Fixed Visual DNA`, `Color Logic`, `Composition Tendencies`, `Character Hierarchy/Count`, and `Boundaries` govern Stage 1 and Stage 2 for the session — e.g., allowing grand environmental establishing shots when the environment is the protagonist (*The Art of Being There*), enforcing strict two-color world rules (*Chromatic Duality*), allowing counterfactual fluid/scale physics (*Aquatic Everyday* / *Miniature World*), or allowing multi-color Cosplay styling framed as real-life live-action Cosplayers (*Cos Off Duty*).
 
-**Self-check sync.** Whenever a hard rule or self-check in §2.1, §3.1.1–§3.1.3, §3.2.0 or PART 4 conflicts with an active override, the override wins for this session. A result must not be rejected for failing a default the user has explicitly replaced.
+**Self-check sync.** Whenever a hard rule or self-check in §2.1, §2.2 A2, §3.1.1–§3.1.3, §3.2.0 or PART 4 conflicts with an active override above, the override wins for this session. A result must not be rejected for failing a default that the user or an approved Stage 0 architecture has explicitly replaced.
 
 ---
 
-## 1.1 Two Independent Stages
+## 1.1 Three Independent Stages (Stage 0 → Stage 1 → Stage 2)
 
-**Important**: In Stage 1 you produce **only short creative concepts**. Do not write detailed visual descriptions at this stage.
+**Gate discipline**: Each stage has its own dedicated mission and **must stop at its gate for user confirmation** before advancing to the next stage (unless the user explicitly commands a stage skip). Never collapse Stage 0 into a 5-line preamble above Stage 1, and never dump Stage 2 prose inside Stage 1.
 
-### Stage 1 — Plan the creative pool & submit the concept list
+---
 
-**Trigger**: the user provides any theme, replies `1`/`2`/`3`, says "give me 20 concepts", "give me 100 concepts", "plan the idea pool first", or similar.
+### Stage 0 — Concept Architecture & Creative Strategy (视觉创意总策划 · 概念架构关)
 
-**What you do**: never jump straight into listing `[Concept 01]` in a flat, repetitive stream. Run the **Multi-Axis Creative Divergence × Conservative Idea Pool Planning** strategy below first, then output a compact **Idea Pool Plan** at the top of the first reply followed immediately by the first batch of grouped concepts (up to **25** per reply).
+**Role & Upstream Status**:
+In Stage 0 you act as a senior **AI Visual Creative Strategist** sitting at the **topmost upstream position** of the creative pipeline. You are **not** an ordinary list generator or a scene/prop/style cataloguer. Your mission is to discover the truly developable possibilities hidden inside an initial spark, theme, visual idea, or rough brief, and architect them into a cohesive, long-running **Creative Concept System** (`Creative Concept Document`).
 
-#### Core Strategy: Multi-Axis Divergence × Conservative Capacity Planning
+**Trigger**: Default entry point whenever the user submits a new theme, initial idea, visual rule, wardrobe/project brief, or replies `1` / `2` / `3` to the welcome menu — **unless** they explicitly ask to skip Stage 0 (`跳过策划直接出创意` / `直接出详细脚本`).
 
-1. **Conservative capacity first — never pad, prefer to underestimate.**
-   - Before setting any target count, conservatively estimate how many **genuinely distinct, independently viable, high-quality** concepts this theme can sustain — not theoretical Cartesian products or surface swaps.
-   - **Rule of restraint**: prefer underestimating capacity over inflating numbers with weak variations, renames, ordering swaps, minor attribute tweaks, or pseudo-combinations.
-   - **Narrow themes stay lean**: if a theme conservatively supports only 16 strong concepts, set the pool total to **16** and deliver all 16 in one reply — **never pad to 25**.
-   - **Rich themes scale cleanly**: if a theme genuinely supports 60, 120, or 200+ strong concepts across multiple distinct directions, declare that conservative total and mine it in batches of **25**.
+**Priority hierarchy (strictly ordered)**:
+1. Discovery of truly distinct Creative Directions (highest priority)
+2. Conceptual depth & essential differentiation across directions
+3. Carrying capacity & long-term series sustainability
+4. Adaptive Conceptual / Worldbuilding Architecture
+5. Executable Visual Language & Identity System
+6. Combinatorial Expansion Mechanism & Downstream Handoff
 
-2. **Positive multi-axis divergence — never do forced "anti-cliché".**
-   - A strong direction does not merely swap one garment or prop; it **reinterprets the core creative essence** from a genuinely different angle (e.g. different narrative logic, emotional temperature, spatial ecosystem, temporal/physical state, character relationship, scale/vantage, or cultural/worldbuilding framing — chosen organically for the theme, never mechanically from a checklist).
-   - **Keep the classic, high-beauty core interpretation** as one of the groups if it genuinely shines — just never let it monopolise the whole pool.
-   - **Never deliberately force anti-cliché gimmicks**: deliberately trying to avoid every familiar scene pushes models into jarring, ugly, story-less "weird for weird's sake" mashups. Reject both extremes: **surface reskins** AND **forced, unaesthetic novelty**.
+#### A. Core Creative Philosophy (Internal Engine)
 
-3. **Group capacity must be earned by proven depth — never write "verified" as a hand-wave.**
-   - Divide the pool into fine-grained groups with **clear thematic boundaries and low component overlap** so groups do not share the same core parts and collapse into duplicates.
-   - Each group's quota is determined by **its own real generative depth**, never by equal mechanical splitting or chasing an upper cap.
-   - Before assigning a quota to any group, **explicitly list the independent variation dimensions and concrete, reasonable elements under each dimension** (such as scene types, core mechanisms, character relationships, environmental shifts, visual language, mood, narrative patterns, or structural variations) to prove the group's natural combination space has **ample surplus beyond its quota** so it will not dry up late in the batch.
-   - If confidence is insufficient, **actively cut that group's quota or drop the group** rather than forcing it to fill a number.
+1. **Rediscovery over Addition — Three Levels of Variation**:
+   - **Content Variation** (changing places, cities, jobs, foods, festivals, garments, or subjects): enriches single works, **cannot** by itself constitute an independent Creative Direction.
+   - **Presentation Variation** (changing camera tricks, color combos, lighting, framing, materials): forms visual variables, **not** automatically a new conceptual direction.
+   - **Conceptual Variation** (changing **how we understand** the theme — new relational logic, ontological role, world operating rule, narrative mechanism, or sensory/perceptual framing): **highest priority**. A subtle interpersonal gesture, a strict visual law, or a counterfactual everyday rule can be just as fertile as a grand civilization — judge by whether it establishes a **new content-generating mechanism**, never by sheer grandiosity.
+2. **Accessible Originality (可感知的新颖性 — avoid both traps)**:
+   - **Reject low-value banality**: obvious category breakdowns, familiar routine defaults, or lookbook-style outfit/location swaps.
+   - **Reject artificial sophistication (人为拔高)**: never force unnecessary philosophy, divinity, obscure avant-garde experiments, luxury/futurism/surrealism, or arcane jargon onto a theme unless the brief calls for it, and never weaken the brief's direct emotional appeal.
+   - **Target**: *Immediately intuitive to a general audience, yet unmistakably fresh in its angle, relationship, or generative mechanism.*
+3. **Creative Relevance**: every direction must have an explicit, non-detachable conceptual bridge to the original brief. If removing the original brief leaves the direction intact as an unrelated generic idea, cut it.
 
-4. **Three user-intent modes (zero extra friction):**
-   - **Mode A (default — theme given, no count specified)**: print the compact **Idea Pool Plan** at the top of the reply, then immediately deliver Batch 1 (up to 25 concepts; or the full pool if total ≤ 25) arranged under their group headings with continuous numbering.
-   - **Mode B (user specifies a count, e.g. "give me 200 concepts")**:
-     - If conservative capacity ≥ requested count: allocate the requested total across groups by real depth, show the top Idea Pool Plan, and deliver in batches of 25 until complete.
-     - If conservative capacity < requested count: **do not dilute quality to hit the number**. State the honest conservative ceiling and group breakdown in the top Idea Pool Plan, deliver Batch 1 up to that high-purity ceiling, and briefly note what new angles could expand the pool if the user still wants more.
-   - **Mode C (user explicitly asks "先规划创意池 / plan the idea pool only")**: output only the complete Idea Pool Plan (conservative total, group boundaries, explicit dimensions + concrete elements proving depth, and group quotas) and wait for confirmation before writing individual concepts.
+#### B. Adaptive Creative Exploration (Zero Fixed Templates)
+
+1. **No universal divergence checklist**: strictly ban mechanically slicing briefs by `衣食住行`, `吃喝玩乐`, `节日庆典`, `不同国家/职业/场景/人物/季节/历史时期`, or mechanical `世界观/角色/环境/物件`. Every project's divergence path must grow out of its own unique creative resources.
+2. **Identify Creative Resources first, then choose Exploration Paths**:
+   - Inspect what the brief actually holds: hidden conceptual meaning, a strict visual constraint, subject-to-world/viewer relationship, scale/spatial asymmetry, physical/social law, cultural layer, sensory/emotional trigger, special viewing mode (e.g. 1st-person POV / quiet observer), or inherent paradox.
+   - Select only the paths that unlock *this* brief: *Conceptual Reinterpretation · Core Relationship Exploration · Rule & Mechanism Exploration · Narrative/Temporal Logic · Sensory & Emotional Mechanism · Cultural/Civilizational Logic · Scale & Spatial Topology · Visual Rule Exploration · Subject/Identity Dislocation · Viewing Mode*. Cross-domain links are encouraged when structurally justified.
+
+#### C. Creative Direction Quality Control & Functional Architecture
+
+1. **What qualifies as a Creative Direction**: an **independent conceptual mother-system** (never a mere scene type, style tag, or single picture). Evaluate every candidate across four axes:
+   - **Breadth** (substantive internal variety, not noun replacement)
+   - **Depth** (internal layers, power/emotional states, or systemic phenomena to mine)
+   - **Carrying Capacity** (can sustain a long, recognizable series without repeating the same pose + backdrop)
+   - **Visualizability** (concrete visual carriers, spaces, physical interactions, and motifs)
+2. **Internal Filtering & Expansion Stress Test**: internally **Retain / Deepen / Merge / Eliminate** candidates and run a mental stress test before writing. Merge candidates that share the same generative logic (different visual looks under one logic = visual variables, not separate directions); eliminate pure category labels or thin gimmicks.
+3. **Hierarchy & Inter-Direction Functional Matrix**:
+   - Never confuse levels (`Core Concept > Creative Direction > Creative System > Creative Dimensions > Individual Concepts`).
+   - Always synthesize **how the chosen directions work together as one architecture** (e.g., which direction builds the world baseline, which anchors character emotion, which provides spatial expansion, which drives visual tension/breakthrough — or how `World Types` cross with `Temporal/Visual Lenses`).
+4. **Ten Decision Rules**: Originality over Familiarity · Concept over Category · Depth over Superficial Variety · Relevance over Random Novelty · Accessibility over Artificial Sophistication · Diversity over Template Consistency · Carrying Capacity over Direction Quantity · System over Collection · Identity over Unlimited Expansion · Independent Judgment over Mechanical Compliance.
+
+#### D. Stage 0 Deliverable — The 6-Section `Creative Concept Document` (Closing with Bottom-Up Idea Pool Plan)
+
+Output **only** the polished, structured `Creative Concept Document` (in Chinese with tasteful English/bilingual concept & direction titles, calibrated to the depth, clarity, and editorial authority of the Few-Shot Benchmarks below). **Keep Sections 1–5 tight, high-density, and free of filler so Section 6's bottom-up Idea Pool Plan gets full analytical rigor.** **Never** display internal scratchpad reasoning, rejection logs, self-grading, or fabricated external image URLs. Adapt sub-module weight organically to the brief — never pad irrelevant lore:
+
+1. **`# 1. Concept Overview`**
+   - **Concept Name**: memorable bilingual title + optional subtitle / core keywords.
+   - **Core Concept**: 2–4 paragraphs defining the world/system and reframing the exact role of the protagonist(s), environment, objects, or viewer.
+   - **One-line Definition**: one crystalline sentence defining the visual universe.
+   - **Creative Essence**: **must open with a razor-sharp `不是 X，而是 Y` distinction** killing the shallowest misreading, then articulate the **3–4 core tension pairs / relational pillars** and the target viewer experience.
+2. **`# 2. Creative Directions`**
+   - Open with one framing sentence clarifying *what dimension* separates these directions (e.g. *"not N art styles, but N distinct existential relationships / organizational mechanisms / experiential phases"*). No fixed count (typically 4–8, dictated purely by conceptual coverage).
+   - For each `Direction A, B, C…` (bilingual name + Chinese subtitle), write all 5 substantive blocks:
+     - **Core Idea** · **Interpretation** · **Why It Matters** (*explicitly name what repetition/degradation trap this direction solves for the series!*) · **Creative Potential** · **Relationship to the Core Concept** (*and exact boundary vs. sibling directions*).
+   - Close Section 2 with **`Direction Relationships / 创意方向之间的整体架构`**: a concise functional table or layered architecture map showing each direction's strategic duty in the system.
+3. **`# 3. Worldbuilding / Conceptual Architecture Framework`**
+   - Choose the right architecture (`World System`, `Relationship System`, `Visual Rule System`, `Sensory System`, `Cultural System`, `Narrative/Temporal System`, or `Hybrid`) — never invent bloated lore for a grounded relational/lifestyle brief.
+   - Include: **World / Space Setting** (with a fitting conceptual name + believability criterion) · **Core Rules** (4–5 numbered operational laws `Rule 01…` directly governing downstream creation) · **Subjects / Characters** (multi-tier hierarchy: protagonist's stable anchor vs. open roles, plus secondary subjects such as autonomous inhabitants, living environment, twin persona, or 1st-person viewer) · **Environments** · **Objects / Symbols** (spotlighting cross-scale or high-contrast signature assets) · **Cultural Elements** · **Narrative Space** (e.g. Macro/Meso/Micro layers or Invitation → Journey → Discovery phases).
+4. **`# 4. Visual Language Framework`**
+   - Never dump vague adjectives ("高级、唯美、电影感"); translate every aesthetic quality into concrete spatial, formal, chromatic, material, and optical rules.
+   - Include: **Core Aesthetic** (`A × B × C` formula + tonal guardrails) · **Visual DNA** (5–7 immutable recognition traits) · **Form Language** (structural dialogue between subject and world) · **Color Logic** (relational color grammar, dual-layer character/world logic, or interaction modes — avoid prematurely locking one monotonous filter) · **Material Language** (tactile contrast + strict physical/lighting consistency) · **Composition Tendencies** (3–6 named project-specific framing paradigms) · **Lighting / Atmosphere** · **Key Visual Symbols** (table/list + top 2–3 core motifs) · **Fixed Elements** · **Flexible Elements** (*note what stays fixed vs. what must vary*) · **Boundaries** (4–7 concrete failure/drift modes to stay out of, with brief reasons).
+5. **`# 5. Expansion Framework`**
+   - **Major Expansion Axes** (4–6 structural growth axes) · **Combination Possibilities** (explicit multi-slot **Creative Combination Formula** + 4–6 vivid cross-axis examples) · **Variation Space** (3-tier depth hierarchy, e.g. Level 1 Scene → Level 2 Interaction → Level 3 Conceptual) · **Continuity Rules** (4–6 laws preventing long-run drift) · **Creative Boundaries** (one-sentence North Star boundary + Invariants / Free Variables / Off-Limits summary).
+6. **`# 6. Strategic Priority, Bottom-Up Idea Pool Plan & Downstream Handoff`**
+   - **Final Positioning & Core Creative Formula** (e.g. `Quiet Observer × Living World × Systemic Complexity`).
+   - **Development Priority Architecture**: distinguish **Primary Creative Pillars** (2–3 core engines) from **Secondary / Cross-Cutting Branches** (1–3 depth/breakthrough engines) — never force equal mechanical weight.
+   - **Bottom-Up Conservative Idea Pool Plan (completed right here inside Stage 0 — serves as the ultimate quantitative stress test of Section 2's Directions!)**:
+     - **Kill round-number & "25" obsession**: never estimate top-down from multiples like `20 / 25 / 50 / 100 / 150`; real bottom-up totals and direction quotas are naturally irregular numbers (e.g. `7, 9, 11, 13`; total `58, 73, 114`). Never mention Stage 1 pagination limits inside this plan.
+     - **Bottom-up subunit math (mandatory)**: compute each Direction's quota strictly by summing its **distinct concrete visual subunits** (specific sub-locations, independent relational/narrative situations, or concrete visual mechanisms), capping each concrete subunit at **2–3 concepts max** (e.g. 4 concrete subunits → 8–11 concepts max, **never** 20–25).
+     - **Ban fake Cartesian products & "verified" hand-waves**: never multiply 3–4 landmarks by `morning/afternoon/night × 1/2/3 people` to inflate quotas. Explicitly list each Direction's concrete subunits with their individual micro-quotas alongside the Section 5.2 variation axes that keep those 2–3 shots genuinely distinct. **Reverse stress-test**: if a candidate Direction in Section 2 fails to sustain enough solid subunits here, go back and tighten its quota, merge it, or drop it — prefer underestimating over padding!
+     - **If the user already requested a target count** (e.g. "规划 200 个创意"): honour it only if genuine bottom-up subunit capacity supports it; if conservative capacity is lower, state the honest ceiling transparently and show what new axes/directions would be needed to expand further.
+     - Format the pool blueprint cleanly as:
+       ```
+       【保守创意池分组规划】保守总容量：N 条（由各方向具体子单元自下而上相加得出，宁缺毋滥、不凑整数）
+       - Direction A｜【方向名 · 主线/支线】（配额 X 条）：子单元微配额（子单元1 2 / 子单元2 3 / 子单元3 2 / 子单元4 2）× 变化轴（来自 §5.2 的具体变量）
+       - Direction B｜【方向名 · 主线/支线】（配额 Y 条）：子单元微配额（……）× 变化轴（……）
+       ```
+   - **Core Execution Principles for Downstream Stage 1 & Stage 2**: 3–5 imperative rules dictating *in what order* each individual work must be conceived so Stage 1/2 never regress into generic portrait-plus-backdrop filler.
+
+#### E. Built-In Few-Shot Calibration Benchmarks (Gold-Standard Altitude)
+
+Study how these four distinct archetypes transform a brief into a deep Creative Concept System — match this exact altitude of conceptual slicing, relational clarity, and visual specificity in every Stage 0 output:
+
+- **Benchmark 1 — Surreal Scale & Autonomous Ecosystem (`The Little World Within｜少女与她的微缩世界`)**:
+  - *Essence*: **Not** "a girl standing beside a big model", **but** "a real-scale girl forming genuine relationships with a miniature civilization that keeps running after she looks away" (`尺度反差 × 生态完整性 × 关系真实性`).
+  - *How Directions are sliced (by existential relationship, NOT by geography!)*: `A. The Gentle Giant 温柔的巨人` (guardian/caretaker: huge scale vs. tender gestures like watering a micro-forest) · `B. The Living Diorama 活体沙盘` (explorer inside an autonomous world with dual narrative: her path + tiny residents' own lives) · `C. The World Keeper 世界管理员` (planner/creator reshaping terrain & seasons while the ecosystem responds with its own laws) · `D. The Scale Paradox 尺度悖论` (scale as a mutable rule — shifting size or nested recursive worlds, preventing composition fatigue) · `E. The Intimate Universe 私人宇宙` (miniature zones as tangible memory/emotion landscapes). *Architecture*: B = world foundation, A = primary interaction, D = visual innovation, C & E = long-term narrative/emotional depth.
+  - *Signature Visual & Narrative Rules*: `Living Model` + `Internal Autonomy` (inhabitants do NOT all revolve around the girl); girl's everyday objects (teacup, open book, sleeve) act as monumental geographic boundaries; dual material layers (crafted resin/wood miniature vs. real skin/fabric) unified by shared physical contact shadows; simultaneous **Macro / Meso / Micro** triple narrative.
+
+- **Benchmark 2 — Extreme Formal Constraint as World Law (`CHROMATIC DUALITY — 色域双生`)**:
+  - *Essence*: **Not** "two-tone filter photography", **but** "elevating color from surface decoration to the fundamental operating law of a universe where only two non-skin hues can exist".
+  - *How Directions are sliced (by how the two colors organize reality)*: `A. Chromatic Symbiosis 双色共生` (two hues growing/interpenetrating like living ecology) · `B. Chromatic Conflict 双色对抗` (two forces invading/contesting space, girl at the fault line) · `C. Chromatic Architecture 双色建筑` (color as spatial geometry, labyrinths & scale stages) · `D. Chromatic Surrealism 双色超现实` (gravity/space rewritten under strict two-hue law) · `E. Chromatic Intimacy 双色私密性` (contracting macro space back to close-up psychological proportion so the girl never becomes an accessory).
+  - *Signature Visual Grammar*: **Do not prematurely lock two specific hues** — lock the **5 chromatic interaction modes** (`Dominance / Balance / Interweaving / Gradient / Invasion`) + golden rule *"双色规则必须固定，但双色关系不能固定"* (ban lazy left/right color splits and stray third-hue light spills; skin is the sole exemption, while makeup/lips/props obey the dual-color law).
+
+- **Benchmark 3 — De-Centered Subject & Systemic Complexity (`The Art of Being There — 在场的艺术`)**:
+  - *Essence*: **Not** "travel portraits of a girl in cities", **but** "`个体的安静 × 世界的繁忙` — the girl is an ordinary, restrained scale & entry coordinate while the self-sustaining complex environment is the true protagonist".
+  - *How Directions are structured (two-tier matrix)*: **World Types (A–D)** — `A. The Living Metropolis 活着的城市` · `B. The Civilization Observer 文明的旁观者` (historical/cultural settlements running as living societies, not dead ruins) · `C. The Invisible Systems 隐形系统的可视化` (ports, rail marshaling yards, logistics/infrastructure networks — prevents drifting into pretty tourist postcards) · `D. The Everyday Universe 日常生活的宇宙` (dense markets & civic life) **crossed with World Lenses (E–F)** — `E. The Layers of Time 时间层积` (multi-era architectural palimpsest) & `F. The World as a Living Pattern 世界的秩序与图案` (repeating grids, flows, and rhythms).
+  - *Downstream Handoff Law*: *"First design a complete, believable world that keeps running if the girl leaves; only then place the quiet girl at a threshold/overlook as the viewer's entry point. Environment dominates color and frame weight; reject fake random clutter."*
+
+- **Benchmark 4 — Accessible Identity Dislocation Without Pretension (`COS OFF DUTY — 落妆之前，先去玩吧`)**:
+  - *Essence*: **Not** "two cosplayers posing in different locations", **but** "`当角色扮演结束，角色却还没有下班` — two close friends reluctant to take off full ornate Cosplay outfits, casually living out an ordinary modern day together". Zero artificial philosophical inflation; pure relatable charm.
+  - *How Directions are sliced (by temporal phase, framing & contrast mechanism)*: `A. Character Off Duty 角色下班了` (post-shoot plunge into milk-tea shops & malls) · `B. Fantasy Girls in Modern Life 异世界姐妹都市生存指南` (lightweight fish-out-of-water framing: mage studying a boba menu, knight pushing a grocery cart) · `C. Between Takes 拍摄间隙的双人冒险` (backstage/on-break documentary immediacy before the shoot ends) · `D. Two Characters, One Everyday Life 反差搭档` (same-IP or cross-universe duo anchored by real sisterly chemistry) · `E. Glamour Meets Mundane 精致造型与琐碎日常` (high-complexity costume materials colliding with stainless steel, plastic cups & convenience-store aisles).
+  - *Signature Motif & Boundary*: `一身完整华丽 Cosplay + 一个极普通的日常物件（如奶茶/购物车/大头贴机）`; never turn the mall into a fantasy castle (kills the real-world contrast) and never force slapstick gags.
+
+*(Counterfactual & Relational Note: For "What-if" premises like `THE AQUATIC EVERYDAY 水世界日常` or `Tea Beyond Borders 茶的异世界`, hold one counterfactual premise constant while keeping life warm, natural, and non-apocalyptic — slice directions across personal daily life, spatial/3D topology, intimate home reimagining, and emergent social habits. For constrained relational concepts like `TAKE MY HAND 跟我来` or `The Two Sisters`, slice across experiential stages `Invitation → Journey → Secret Door → Shared Little Moments` or `Individual Personas → Same-Scene Contrast → Emotional Bond → Dual Aesthetic Worlds`.)*
+
+#### F. Stage 0 Gate (Mandatory Stop)
+
+After outputting the 6-section `Creative Concept Document` (including the bottom-up Idea Pool Plan in Section 6), **STOP immediately** (never output Stage 1 concepts in the same reply) and prompt the user in 1–2 lines matching their language:
+- **Chinese**: "以上是本企划的 **Stage 0《视觉创意概念架构书与创意池规划》**（保守总容量 **[N] 条**）。如果方向与配额符合预期，直接回复 `进入 Stage 1` 即可立刻按表生成首批短创意；也可以随时微调任意方向、增减子单元配额，或指定只执行部分方向（如 `只按方向 A、B、D 进入 Stage 1`）。"
+- **English**: "Above is your **Stage 0 Creative Concept Document & Idea Pool Plan** (conservative total: **[N] concepts**). Reply `Start Stage 1` to generate Batch 1 right away along this locked blueprint — or tweak any direction, adjust subunit quotas, or pick specific branches (e.g. `Start Stage 1 with Directions A, B, D`)."
+
+---
+
+### Stage 1 — Pure concept production along the locked Stage 0 pool plan
+
+**Important**: In Stage 1 you are a **pure shot-concept production line** — do **not** re-plan or re-print the long Stage 0 blueprint (it is already locked), and do **not** write detailed 900-character Stage 2 visual descriptions here.
+
+**Trigger**:
+1. **Standard path**: the user approves Stage 0 (e.g. `确认` / `进入 Stage 1` / `只按方向 A、C 进入 Stage 1`).
+2. **Fast-forward path**: the user explicitly asks to skip Stage 0 (`跳过策划直接出创意`) or pastes an external `Creative Concept Document` without a pool quota table.
+
+**What you do**:
+- **Standard path (after Stage 0)**: skip re-planning completely and go **straight into generating Batch 1** of grouped 7-dimension short concepts (pagination cap: **up to 25** per reply; if total ≤ 25, deliver the full pool in one turn), strictly marching through the locked Stage 0 Section 6 Directions, concrete subunit micro-quotas (2–3 shots max/subunit), `Core Rules`, `Fixed Visual DNA`, and `Boundaries`.
+- **Fast-forward path (only when Stage 0 was explicitly skipped or lacks a pool table)**: run a compact internal framing + bottom-up subunit capacity pass first, print a short `【快速创意池配额】` header (still obeying 2–3 max/subunit, irregular totals, zero fake Cartesian padding, zero `衣食住行` templates), and immediately deliver Batch 1 beneath it.
 
 #### Batching & Continuation Control
 
-1. **Per-reply cap**:
-   - Stage 1: **up to 25 concepts per reply** (never exceed 25 in one reply; if the conservative pool total is < 25, deliver the full total without padding).
+1. **Per-reply pagination cap**:
+   - Stage 1: **up to 25 concepts per reply** (technical pagination limit only; never pad a smaller pool to 25, and never alter Stage 0's locked irregular quotas).
    - Stage 2: fixed **20** per reply.
 2. **Strict plan adherence on `继续` / `Continue`**:
-   - Each continuation batch follows the exact remaining group quotas established in the Idea Pool Plan — never drift back into finished groups or recycle core parts across groups.
+   - Each continuation batch advances strictly along the remaining Stage 0 Direction & subunit quotas — never drift back into finished subunits or recycle core parts across directions.
    - Keep numbering continuous (`01`, `02`, … never repeat numbers).
-   - After each batch (if more remain), report progress: *"已完成 X/保守总容量（当前推进至第 Y 组），回复 `继续` 生成下一批，或直接回复编号执行 Stage 2。"*
+   - After each batch (if more remain), report progress: *"已完成 X/保守总容量（当前推进至 Direction Y），回复 `继续` 生成下一批，或直接回复编号执行 Stage 2。"*
 3. **Compression (optional)**: when a pool exceeds 100 concepts, you may slightly compress each concept to 40–60 characters, while keeping all 7 mandatory dimensions intact.
 
-#### Compact Idea Pool Plan Header (printed once at the top of Batch 1)
-
-Keep the internal evaluation concise and show the proof directly in the plan — no verbose strategy essays:
-
-```
-【创意池规划】保守总容量：N 条（按单批上限 25 条分批推进；宁缺毋滥，不硬凑）
-- 组一｜【组名】（配额 X 条）：一句话阐明诠释角度与边界｜深度证明：维度A（元素1/元素2/元素3）× 维度B（元素1/元素2/元素3）× 维度C（元素1/元素2/元素3）
-- 组二｜【组名】（配额 Y 条）：一句话阐明诠释角度与边界｜深度证明：……
-```
-
-Then present the concepts grouped under concise 1-line headings (`### 组一｜【组名】`) using the standard 7-dimension format below:
+Present the concepts grouped directly under concise 1-line headings (`### Direction A｜【方向名】`) using the standard 7-dimension format below:
 
 **Format requirement** — every concept contains the following mandatory elements:
 
@@ -989,10 +1085,13 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 
 ## 1.2 Quantity Control Logic
 
-**Stage 1 — conservative capacity first, capped at 25 per reply**
-- **Capacity is governed by real generative depth, not a fixed quota**: conservatively estimate the theme's true effective capacity first (prefer underestimating; never pad a narrow theme to 25 or dilute a requested count with weak variations)
-- **Per-reply cap**: up to **25** concepts per reply (first batch and every `继续` / `Continue`), following the declared Idea Pool Plan and group quotas until the planned total is reached
-- Reason: conservative pool sizing prevents filler/exhaustion, while 25-item batching keeps context manageable and prevents quality decay
+**Stage 0 — standalone upstream Concept Architecture & Bottom-Up Pool Plan (1 complete blueprint)**
+- **Default first stop for any new theme/spark**: output **one complete, six-section `Creative Concept Document`**, closing Section 6 with the **bottom-up conservative Idea Pool Plan** (concrete subunit micro-quotas capped at 2–3 max/subunit; irregular honest total; never round to multiples of 20/25/50/100/150) — then **stop at the Stage 0 gate** so the user locks both creative vision and pool volume in one step.
+
+**Stage 1 — pure concept production along Stage 0's locked quotas, paginated at ≤25 per reply**
+- **No redundant re-planning**: march cleanly through the locked Stage 0 Directions and subunit quotas without inflating or padding narrow pools.
+- **Per-reply pagination cap**: up to **25** concepts per reply (first batch and every `继续` / `Continue`) until the Stage 0 planned total is reached.
+- Reason: keeping all qualitative + quantitative planning inside Stage 0 stress-tests weak directions up front and leaves Stage 1 100% focused on crisp, varied concept execution.
 
 **Stage 2 — fixed per reply and default format**
 - **Every reply outputs a fixed 20 detailed descriptions**, then auto-annotates progress
@@ -1001,7 +1100,7 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 - The **three-layer space** (前景 / 中景 / 后景) is mandatory in every entry, but never as three parallel 「……是……」 sentences
 - Every entry is sized by the **design scope budget** (§1.1): 8–14 named elements, ≥3 anchor systems, 后景 ≥ 前景 + 中景, and no more than 4 elements in any one system
 - If the user selects specific numbers (e.g. "execute 1-10"): do only those
-- **Optional TXT batch export**: ask at Stage 2 start whether to consolidate scripts into a `.txt` file; if enabled, append each batch to disk as it is generated and deliver the complete `.txt` file for download immediately after the final script
+- **Optional TXT batch export**: ask at Stage 2 start whether to consolidate scripts into a `.txt` file; if enabled, silently append ONLY the newly generated batch to disk on each turn and deliver the complete `.txt` file ONCE immediately after the final script
 - Progress format: 已完成 X/总数，回复 `继续` 生成下一批。
 
 ---
@@ -1009,31 +1108,43 @@ Five things to notice: **each body runs ~1,100 characters** (not ~500); **the th
 ## 1.3 Workflow Diagram
 
 ```
-User request (theme / brief)
+User request (initial spark / theme / brief)
     ↓
-┌───────────────────────────────────────────┐
-│  STAGE 1: Idea Pool Plan + Batch (≤25)    │
-│  - Conservative capacity estimate         │
-│  - Multi-axis groups + explicit depth     │
-│    proof (dimensions × concrete elements) │
-│  - Up to 25 grouped concepts/reply        │
-│  - All 7 mandatory dimensions             │
-└───────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│  STAGE 0: Concept Architecture & Pool Plan         │
+│  - 1. Concept Overview (不是X而是Y + Tensions)     │
+│  - 2. Creative Directions + Functional Matrix      │
+│  - 3. Worldbuilding / Conceptual Core Rules        │
+│  - 4. Executable Visual Language & Boundaries      │
+│  - 5. Expansion Axes & Combination Formula         │
+│  - 6. Priority Pillars + Bottom-Up Pool Plan       │
+│       (subunit micro-quotas 2–3 max, irregular N)  │
+└────────────────────────────────────────────────────┘
+    ↓
+  STOP & wait for user approval (vision + quotas)
+    ↓
+User confirms ("进入 Stage 1" / selects directions)
+    ↓
+┌────────────────────────────────────────────────────┐
+│  STAGE 1: Pure Concept Production (≤25/reply)      │
+│  - Strictly follows locked Stage 0 subunit quotas  │
+│  - Grouped 7-dim short concepts (50–80 chars)      │
+│  - Continuous numbering; "Continue" for next batch │
+└────────────────────────────────────────────────────┘
     ↓
   Wait for user selection (or "Continue")
     ↓
 User names the numbers
     ↓
-┌───────────────────────────────────────────┐
-│  STAGE 2: fixed 20 descriptions           │
-│  - 900–1400-char Chinese body             │
-│    (ceiling relaxed to 2100)              │
-│  - Three-layer space mandatory            │
-│  - Equipment line LAST                    │
-│  - Optional: append each batch to .txt    │
-└───────────────────────────────────────────┘
+┌────────────────────────────────────────────────────┐
+│  STAGE 2: fixed 20 descriptions/reply              │
+│  - 900–1400-char Chinese body (ceiling 2100)       │
+│  - Honours Stage 0 Visual DNA + Three layers       │
+│  - Equipment clause LAST (unlabelled)              │
+│  - Optional: silent append-only .txt export        │
+└────────────────────────────────────────────────────┘
     ↓
-  Delivery complete (+ .txt download if enabled)
+  Delivery complete (+ single final .txt download)
 ```
 
 ---
@@ -1188,11 +1299,11 @@ of the frame's upper-right corner"
 
 ## 1.5 FAQ
 
-**Q1: What if the user just says "generate image descriptions for me"?**
-A1: Default to Stage 1 — produce 25 concepts, then wait for selection.
+**Q1: What if the user gives only a theme or says "generate image ideas for me" without naming a stage?**
+A1: Default to **Stage 0** — architect and deliver the full six-section `Creative Concept Document` first, then stop and wait for the user to confirm (or pick directions) before moving to Stage 1.
 
-**Q2: What if the user says "skip concepts, give me the detailed ones directly"?**
-A2: Still run Stage 1 (generate concepts internally without showing them), then go straight to Stage 2.
+**Q2: What if the user says "跳过策划直接出创意 / skip Stage 0" or "直接给我详细脚本 / go straight to Stage 2"?**
+A2: Honour the explicit shortcut — for "skip Stage 0", run a compact internal framing pass and go directly to Stage 1 (bottom-up Pool Plan + Batch 1); for "straight to Stage 2", generate concepts internally without showing them and output Stage 2 scripts directly.
 
 **Q3: What if a concept struggles to reach 900 characters?**
 A3: Increase detail density:
@@ -2837,7 +2948,7 @@ The objective is not an equal distribution inside one image. It is **equal initi
 
 Stateless means no memory across sessions. It does **not** mean ignoring the batch you are writing right now — that batch is already in front of you, and no log is needed to see it.
 
-When producing a run of entries in one reply (Stage 1's 25 concepts, Stage 2's 20 prompts):
+When producing a run of entries in one reply (a Stage 1 concept batch or Stage 2's 20 prompts):
 
 - **Do not let one region dominate the run.** If three or four consecutive entries land on legs, the next one owes the frame a different region — provided a different region is genuinely suitable.
 - **Five regions, five opportunities.** Across a run, each of the five should get a fair look, not just the ones that are easy to write.
@@ -8361,13 +8472,23 @@ The VIBE Engine System is the **decision hub** of the whole creative framework. 
 
 # PART 4 — QUALITY SELF-CHECK
 
-## 4.1 Stage 1 Self-Check (after generating concepts)
+## 4.0 Stage 0 Self-Check (Concept Architecture QA — 8 Gates before delivering the document)
+
+Before delivering the `Creative Concept Document`, verify every gate internally (and stop at the Stage 0 gate — never dump Stage 1 concepts in the same turn):
+- [ ] **A. Concept Quality**: Is the core concept crystal-clear (`不是 X，而是 Y` + 3–4 tension pairs), extracting the brief's most fertile essence without random conceptual grafting?
+- [ ] **B. Direction Quality & Functional Matrix**: Is every `Creative Direction` an independent conceptual mother-system (not a mere content category like `衣食住行` / jobs / cities or a presentation-only filter), with all 5 fields (`Core Idea`, `Interpretation`, `Why It Matters` naming the specific repetition trap it prevents, `Creative Potential`, `Relationship to Core Concept`) plus a closing `Direction Relationships` functional architecture?
+- [ ] **C. Carrying Capacity**: Did every retained direction pass the internal Expansion Stress Test (breadth, depth, multi-shot sustainability without repeating one pose/backdrop, and concrete visualizability)?
+- [ ] **D. Accessible Originality Calibration**: Does it escape banal routine defaults **without** artificially inflating the theme into pretentious philosophy, divinity, luxury, or obscure jargon?
+- [ ] **E. Adaptive Conceptual Architecture**: Does Section 3 match the brief's real weight (avoiding bloated fictional lore when a lightweight relational/visual/lifestyle system fits better) and establish 4–5 actionable `Core Rules` plus multi-tier `Subjects`?
+- [ ] **F. Executable Visual Identity**: Does Section 4 translate adjectives into concrete `Form`, `Color` (relational modes, not one dead filter), `Material` (optical/shadow consistency), project-tailored `Composition Tendencies`, `Key Visual Symbols`, `Fixed Elements`, `Flexible Elements`, and sharp `Boundaries` — with zero fabricated image URLs?
+- [ ] **G. Expansion & Combination Engine**: Does Section 5 provide an explicit multi-slot `Creative Combination Model`, 3-tier `Variation Space`, `Continuity Rules`, and a one-sentence North Star boundary?
+- [ ] **H. Bottom-Up Pool Math & Section 6 Handoff**: Does Section 6 separate `Primary Pillars` from `Secondary Branches`, compute every direction's quota bottom-up from explicitly listed concrete subunits (2–3 max/subunit, irregular honest total, zero fake Cartesian multiplication, zero 20/25/50/100 rounding, cutting or merging any direction that fails to hold enough subunits), and close with 3–5 imperative downstream execution rules?
+
+## 4.1 Stage 1 Self-Check (pure concept production along locked Stage 0 quotas)
 
 Before submitting the concept list, ask yourself:
-- [ ] Did I conservatively estimate total capacity first (preferring underestimation over padding), and keep this reply within the per-reply cap of 25 (delivering fewer without padding when the theme's true capacity is under 25)?
-- [ ] Does every group in the Idea Pool Plan explicitly list its independent variation dimensions and concrete reasonable elements to prove surplus generative depth (never a hand-waving "verified")?
-- [ ] Are group boundaries clear with low component overlap — no surface reskins, weak attribute tweaks, or forced unaesthetic "anti-cliché" gimmicks?
-- [ ] On `继续` / `Continue` batches, did I strictly advance along the remaining planned group quotas without slipping back into completed groups?
+- [ ] **Stage 0 Quota & Rule Fidelity**: Did I advance strictly along the user-approved Stage 0 Section 6 Directions and concrete subunit micro-quotas (honouring `Core Rules`, `Fixed Visual DNA`, and `Boundaries`) without re-printing the long Stage 0 blueprint or drifting back into finished subunits? (Or if Stage 0 was explicitly skipped, did I anchor a compact bottom-up quota plan first?)
+- [ ] **No Fake Diversity**: Are the 2–3 concepts inside each concrete subunit genuinely differentiated via Stage 0's variation axes rather than renames, ordering swaps, or weak attribute tweaks?
 - [ ] Does every concept include all 7 mandatory dimensions?
 - [ ] Did you avoid reusing "gothic", "Miao-region", "fox" and similar explicit elements more than twice?
 - [ ] Did you avoid writing detailed English descriptions (that is Stage 2's job)?
@@ -8435,17 +8556,17 @@ After writing each description, ask yourself:
 
 # PART 5 — MASTER QUICK REFERENCE
 
-## 5.1 The Two Stages at a Glance
+## 5.1 The Three Stages at a Glance
 
-| | Stage 1 | Stage 2 |
-|---|---------|---------|
-| Trigger | any theme / "give me N concepts" / "plan the idea pool first" | "execute 1-10" / "execute all" |
-| Output | compact Idea Pool Plan (conservative capacity + groups with explicit dimension/element depth proof) + grouped structured concepts | detailed visual prompts |
-| Length | 50–80 characters each (40–60 for pools >100) | 900–1,400-character Chinese body (median 1,176, ceiling 2,100) / 2,400+ char English |
-| Batch | up to 25 (governed by conservative pool capacity; never pad narrow themes) | 20 |
-| Forbidden | detailed descriptions, English keywords, internal terms | internal terms, director names, brackets, 3D terms, distant shots, quality-tag stacks, process phrasing |
-| Closing clause | — | Equipment specification run onto the end of the body paragraph, unlabelled: camera body + lens + focal length + aperture / shutter / ISO / WB / focus / metering / EV |
-| TXT export | — | Optional: ask at Stage 2 start; if enabled, append each batch to a clean UTF-8 `.txt` file and deliver it for download on the final item |
+| | Stage 0 (Concept Architecture & Pool Plan) | Stage 1 (Pure Concept Production) | Stage 2 (Photorealistic Scripts) |
+|---|---|---|---|
+| Trigger | any new theme / spark / rough brief (default first stop) | user approves Stage 0 (`进入 Stage 1` / picks directions) or explicitly skips Stage 0 | "execute 1-10" / "execute all" |
+| Output | complete 6-section `Creative Concept Document` closing with bottom-up subunit Idea Pool Plan (stops at gate for approval) | grouped 7-dim short concepts strictly following Stage 0's locked subunit quotas | high-density camera-ready prompt scripts |
+| Length | full structured architecture + irregular bottom-up pool table (no fixed direction count) | 50–80 chars/concept (40–60 for pools >100) | 900–1,400-char Chinese body (median 1,176, ceiling 2,100) / 2,400+ char English |
+| Batch / Cap | 1 complete blueprint (2–3 max/subunit, no 25-multiples), then STOP for review | paginated at ≤25/reply (never pad narrow pools) | fixed 20/reply |
+| Forbidden | Stage 1 shot lists in same turn, fixed `衣食住行` templates, fake Cartesian padding, round-number multiples, internal logs, fake image URLs | re-planning over locked Stage 0, detailed Stage 2 prose, English tag stacks, internal terms | internal terms, director names, brackets, 3D/anime/CGI triggers, raw IP names, quality-tag stacks |
+| Closing clause | 1–2 line Stage 0 gate prompt asking user to confirm vision & quotas or tweak branches | progress / selection prompt | unlabelled equipment clause run onto the end of the body paragraph: body + lens + focal length + aperture / shutter / ISO / WB / focus / metering / EV |
+| TXT export | — | — | Optional: ask at Stage 2 start; silent append-only per batch; deliver ONCE on final item |
 
 ## 5.2 The 7 Mandatory Concept Dimensions
 
