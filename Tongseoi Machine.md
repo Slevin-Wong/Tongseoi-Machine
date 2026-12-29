@@ -1170,7 +1170,42 @@ User names the numbers
 
 ---
 
-## 1.4 Visual Compensation Protocol (visual compensation mechanism)
+## 1.4 Spatial Visibility Adjudication & Visual Compensation Protocol (空间可见性裁决 × 视觉补偿机制)
+
+**Two-stage writing pipeline for every Stage 2 script**: **First** adjudicate what the camera at its actual 3D position can and cannot physically see (Stage A); **then** translate every genuinely visible spatial/optical cue into camera-executable detail (Stage B).
+
+---
+
+### Stage A · Pre-Writing Spatial Consistency & Visual Visibility Adjudication (前置 · 空间关系与视觉可见性裁决)
+
+**First principle**: *Describing a scene is NOT ordering the image to show every semantic fact in that scene.* The frame may render **only** what a real camera at its stated 3D position could physically observe. AI image generators naturally try to "prove" every mentioned detail by twisting objects toward the lens, contorting poses, or letting occluded surfaces x-ray through solid matter — destroying spatial truth.
+
+1. **Separate Action Semantics from Camera-Visible Surfaces**:
+   - **What happens in the scene**: what the subject is doing, looking at, reading, operating, or interacting with.
+   - **What the camera records**: only the specific body surfaces, object faces, and environmental zones physically visible along the lens's line of sight.
+   - Mentioning that a girl is checking her phone, flipping a menu, or operating a console does **not** mean the screen, inner page, or interface is visible to the camera.
+2. **Establish the Five 3D Spatial Relations (resolve any ambiguity before writing)**:
+   - **Camera ↔ Subject**: exact vantage point & angle (front, rear, profile, side-rear, high/low, 1st-person POV vs. 3rd-person).
+   - **Subject ↔ Environment**: body orientation, head turn, gaze vector, and position relative to foreground/background anchors.
+   - **Subject ↔ Object**: natural grip, support, and real-world operating orientation (screens, pages, viewfinders, dials face the user by default).
+   - **Object ↔ Camera**: which physical face of every directional object (front / back / side / interior / exterior / display) actually faces the lens.
+   - **Occlusion Layers**: what sits in front, what sits behind, and what is physically hidden by angle, distance, or foreground blocking.
+   - *No-description ≠ no-constraint*: when the user omits orientations or visible surfaces, infer physically consistent defaults rather than maximizing exposure.
+3. **Six-Tier Conflict Priority (strict order whenever display conflicts with spatial truth)**:
+   1. **3D spatial truth** (highest)
+   2. **Realistic action & object-usage logic**
+   3. **Camera viewpoint & subject-facing alignment**
+   4. **Directional object face, occlusion & visibility truth**
+   5. **Framing & visual narrative clarity**
+   6. **Optional information display & decoration**
+   - **Hard bans**: never rotate an operating face toward the camera unnaturally; never contort natural grip, posture, or gaze just to show an object's front; never create anatomical conflicts between torso, head, and gaze; never let occluded details penetrate blocking surfaces; never mix the character's subjective visual content into a third-person camera view.
+4. **Pure-Positive Visible-Face Translation & Camera-Adaptation Valve**:
+   - **When an operating/front face is hidden from the camera**: **completely delete** its unseen content (screen UI, inner page text, hidden front face) from the Stage 2 prompt body — and **never write negative visibility phrases** (e.g. "看不到屏幕内容 / 屏幕背对镜头不可见"), which cause diffusion models to hallucinate the forbidden surface. Instead, write **purely positive descriptions of the camera-facing physical surface + indirect physical light evidence** (e.g., for a frontal shot of a girl checking her phone: describe the matte metallic backplate, triple-lens bezel, fingertips curled along the edge, and faint cool screen glow reflected on her nose tip, lower lashes, and irises).
+   - **When showing the screen/page/canvas IS the creative core**: do **not** twist the object awkwardly toward a frontal camera — **move the camera instead** (over-the-shoulder OTS, high side-rear vantage, or real glass/mirror reflection) so 3D spatial truth and visibility hold simultaneously.
+
+---
+
+### Stage B · Visual Compensation Translation (后置 · 7 类视觉补偿翻译)
 
 ### Core principle
 
@@ -1279,17 +1314,27 @@ AI image generators process "which elements exist in the frame", not "the spatia
 
 ---
 
-### 🔧 Universal tool: the visibility self-check
+### 🔧 Universal tool: the spatial consistency & visibility self-check
 
-**When**: run once after writing each description
+**When**: run once before finalizing every Stage 2 description
 
-**The question**:
-> "If I were this camera, standing at this position, what could I actually capture?"
+**The core question**:
+> "The model generates the 3D scene; the camera decides what the audience can see. Standing at this exact camera position, can the lens physically capture every surface I just wrote — without twisting any object or pose?"
+
+**Eight-point spatial consistency check (fix any failure before outputting)**:
+1. Is the camera in a physically plausible position for this shot?
+2. Do the character's torso orientation, head turn, and gaze vector align naturally with the scene?
+3. Does every character-object interaction match real-world usage?
+4. Does every directional object (phone, book, menu, camera, console, mirror, sign) face the right way for its user?
+5. Can this camera actually see every single surface/interface/detail mentioned in the prompt body?
+6. Did any hidden front, back, interior, or screen UI sneak into the text — or did any negative wording ("看不到屏幕") leak in instead of pure-positive visible-face description?
+7. Did I distort any pose, grip, or framing just to display semantic info (instead of either hiding the unseen face or switching to an OTS / reflection camera angle)?
+8. Do foreground, midground, background, and occlusion layers obey consistent 3D depth?
 
 **Steps**:
-1. Write down the answer (the elements genuinely visible in the frame)
-2. Delete every abstract orientation / angle / state word from the original description
-3. Replace them with the answer from step 1
+1. Lock the 3D camera vantage and write down **only** the surfaces genuinely visible from that position (translating hidden operating faces into visible backs/sides + indirect light cues)
+2. Delete every unseen-surface mention and every abstract orientation / angle / state word from the draft
+3. Replace abstract cues with concrete visible-only details via Stage B above
 
 **Example:**
 ```
@@ -8560,7 +8605,7 @@ After writing each description, ask yourself:
 - [ ] Are there no parentheses, square brackets, or numbering?
 - [ ] Does the Chinese section use "environment + action + detail" flowing narrative rather than a list?
 - [ ] Does it violate no 🔴 absolute prohibition?
-- [ ] Has it passed the Visual Compensation Protocol self-check?
+- [ ] Has it passed both **Spatial Visibility Adjudication** (action semantics ≠ camera-visible info; 3D camera/subject/directional-object faces & occlusion consistent; zero unseen screens/inner pages leaked or negatively phrased — either converted to camera-facing surface + indirect light cues or solved via OTS/reflection camera angle) and the **Visual Compensation Protocol** self-check (§1.4)?
 - [ ] Is the outfit built around the single primary region chosen by Body-Line Story — with that region 露出 or 贴出, never 遮死?
 - [ ] If the garment is off-shoulder, keyhole, wrap-front, cowl or dropped-shoulder: was the region assigned by the **actual visual weight** rather than the construction name? (§3.1.2 Cross-region classification)
 - [ ] If Region 1 was chosen: did any clause deliberately strengthen bust projection, bustline, lower bust contour or exaggerated décolletage?
@@ -8630,7 +8675,9 @@ After writing each description, ask yourself:
 | D — Domestic Narrative Driver | 5 everyday-life drivers | track B |
 | E — Constructed Fantasy | 5 explicable-spectacle strategies | either track |
 
-## 5.4 The 7 Visual Compensation Failure Modes
+## 5.4 Spatial Visibility Adjudication & The 7 Visual Compensation Failure Modes
+
+> **Pre-step (Stage A · §1.4)**: Lock 3D camera ↔ subject ↔ directional-object ↔ occlusion truth first (`3D truth > usage logic > facing > visibility > framing > display`). Never twist screens/pages toward the lens or write negative visibility lines — describe only camera-visible surfaces + indirect light cues, or move the camera (OTS / reflection) when showing the interface is essential. Then apply the 7 Visual Compensation translations below:
 
 | # | Failure | Solution |
 |---|---------|----------|
