@@ -5408,85 +5408,69 @@ For drones, robot vacuums, service robots, cleaning robots, robotic arms, automa
 
 ---
 
-### 3.3.0.3 Text Rendering System
+### 3.3.0.3 Real-World Text Carrier System (真实世界文字载体系统)
 
-**Core principle**: the in-frame text system must follow real-world spatial scale, physical carrier, layout design and regional language ecology.
+**Core principle**: real-world text in a photograph is shaped by **physical carrier boundaries, viewing distance, update cost, and local social habits** — not by artificial graphic-design templates. Never invent text where a real place would have none, never mash unrelated store info onto one signboard, and never write more micro-text than an image model can cleanly render.
 
-**Step 1 — infer the hierarchy from the frame.** From field of view, viewing distance, subject scale and visible area, the model infers the text system's hierarchy, information density, block count and physical size, so that text matches the environmental perspective, reading distance and real-life experience — not an even distribution or a mechanical stack.
+#### Step 1 — Three-Tier Trigger Gate (decide whether text belongs in the frame at all)
 
-| Scene scale | Maximum text scale allowed | Composition |
-|-------------|---------------------------|-------------|
-| Macro / distant / wide angle (city skyline, commercial district, transit hub) | a very small number of **large composite typography blocks** as visual anchors | medium blocks carry the main information layer; small blocks form environmental detail |
-| Meso / medium shot / interior (office, residence, mall, train car) | **medium composite typography block** at most | plus a small number of small detail blocks |
-| Micro close-up / tiny object (product packaging, electronic device, desktop still life, receipt) | **small composite typography block** and micro print detail only | the whole text system must scale down in sync; no medium or large text without spatial basis |
+- **Tier 0 · Text-Free (default)**: pure nature, wilderness, minimal emotional close-ups, dream/abstract/epic mood studies, or any frame where readable text would dilute purity or visual tension. Treat "no text at all" as a high-priority valid design choice.
+- **Tier 1 · Sparse Natural Carriers (1–2 organic anchors)**:
+  - *Living traditional streets & heritage spaces* (teahouses, taverns, market alleys, temple gates, izakaya): allow 1–2 single-language traditional carriers (carved wooden plaques, lanterns, cloth noren/banners, hanging wooden slats) in authentic brushwork — **never** tack on modern English subtitles, and keep pure architectural silhouettes or quiet garden portraits text-free.
+  - *Grounded interiors & urban portraits*: 1–2 natural focal or mid-ground anchors (book cover, coffee bag, shop door sticker, taped memo, one primary background shop sign) while distant signage falls softly out of focus.
+- **Tier 2 · Full Real-World Text Ecology**: commercial streets, night markets, hawker centres, cha chaan teng, subway/rail stations, airports, supermarkets, convenience stores, bookstores, or exhibition halls — build a spatially decoupled network of distinct physical carriers matched to distance and function.
 
-The largest-scale block should always be very few in number and serve only as a visual anchor; medium blocks form the main information layer; small blocks provide local detail. As viewing distance increases, the amount of legible text should gradually decrease and information density should drop; as viewing distance decreases, density may rise, but the physical size of each individual block must shrink correspondingly. The overall result should form an information network consistent with a real environment, not a uniformly scattered set of text.
+#### Step 2 — Spatial Decoupling & Natural Block Boundaries (kill the "forced composite" fallacy)
 
-**Step 2 — organise everything as Typography Blocks.** All text must use the **Typography Block** as its minimum organisational unit. Isolated single characters, single sentences, or single-language text scattered at random are not allowed.
+- **Physical boundaries override semantic belonging**: information belonging to the same shop or product is **spatially separated** in real life — the brand name sits on the top fascia, opening hours sit at eye level on the glass door, promotions sit along the upper window or sidewalk A-frame, and payment/QR/license details sit in a small corner. **Never** cram a shop name, opening hours, phone number, promo slogan, and fake serial number onto one signboard.
+- **Single-line & single-language carriers are normal and welcome**: drop any habit of forcing every sign into a "multi-layer bilingual composite". Clean standalone brand signs, neon single words, floor numbers (`B1`), cloth noren, lanterns, and local single-language shopfronts are the real-world norm — add secondary lines or a second language **only** when that specific carrier genuinely has them.
+- **Three eye-verifiable grouping rules**:
+  1. Different physical plates, stickers, or folded surfaces are always separate units.
+  2. Explicit borders, solid colour strips, or reverse-contrast bars (e.g., yellow-on-black `Way out` exit strips, red-on-white promo tags) form crisp self-contained units.
+  3. On unframed surfaces, elements belonging together sit tight, while separate groups break apart via a **clearly wider blank gap** (roughly twice the normal line gap) or a clear alignment shift.
+- **Alignment follows carrier function**: centre alignment is completely natural on standalone shopfront fascias, vertical bilingual plaques, and station nameplates; **avoid** centring two-column menus, opening-hours tables, directional wayfinding, or multi-line notices.
 
-> **The words 组块 / 排版组块 / Typography Block never appear in the prompt.** The block is your unit of construction; the body gets the text itself and its size relation — 「场记板上一行大字『贵妃醉酒』，下面一行小字『ROLL 04』」. A batch that writes 「构成了双层排版的中英文组块」 147 times has described this document instead of the sign, and the model draws a grey rectangle.
+#### Step 3 — Thirteen High-Frequency Real-World Carrier Blueprints (what real carriers actually look like)
 
-Every block must be a unified layout-design unit, and must contain **at least two or more visual hierarchy levels** of text elements, forming a clear primary/secondary relationship through size, weight, colour, spacing or position — for example a large main title paired with medium/small subtitles, captions, numbering, dates, prices or notes.
+Choose the physical layout that matches the actual carrier in the frame (always describe these as camera-visible features, never as rule labels):
 
-Functional multilingual or multi-text collaboration within a single block is allowed — for example "美心月餅" above "MAXIM'S CAKES", or a main title combined with functional description, numbering or business information. All text inside a block must share a unified typographic logic, visual style and physical carrier, so that the observer naturally reads it as one information unit.
+| Carrier | Authentic Real-World Visual Structure | Grounding Real-Life Cues |
+|---------|---------------------------------------|--------------------------|
+| **1. Shopfront Signage** | Dominant brand name centred or left-aligned with generous breathing room (tighter or vertical in dense East Asian streets); optional smaller trade subtitle beneath; operational & license details peeled off to door glass or tiny corner text | Traditional East Asian shops favour bold brush/calligraphic strokes, projecting box signs, or vertical column signs; modern cafés favour clean minimal metal/wood lettering |
+| **2. Shop Windows** | **Framed perimeter, clear centre**: brand name or bold promo hook along upper glass, high-contrast vinyl cut-out hours & payment icons at eye level on the entrance door, middle glass kept transparent for interior display | Exterior street reflections layered over interior merchandise; never wallpaper the whole pane with text |
+| **3. Menus & Menu Boards** | **Three real-world tiers**: ① *Sit-down*: bold category header + left dish name (optional finer description below) + right-aligned price; ② *Fast-food / Hawker lightbox*: top store-name bar over an even grid of food-photo cards with bilingual/dialect dish names & high-contrast price badges; ③ *Street stall / Cha chaan teng board*: no rigid grid — colour-coded bold marker handwriting (e.g., red headers, black dish names, pink/red prices) | Occasional tilted red-on-white `售罄 / 沽清` stickers over sold-out items; Japanese menus naturally mix kanji headers, katakana loanwords, and `¥` prices |
+| **4. Opening Hours Signs** | Bold top heading + tidy two-column `day (left) | hours (right)` matrix (24h in Europe/East Asia, AM/PM common in US/UK/SE Asia) + bottom closed-day / last-order note (closed day often in red) | Very frequently carries a **taped handwritten note or printed A4 slip** temporarily covering holiday hours |
+| **5. Price Tags & Promo Displays** | Three-tier visual funnel: vivid top hook (`SALE` / discount) → oversized current price paired with a struck-through old price → small unit price / fine-print conditions at bottom | Low-shelf retail tags tilt slightly upward toward the shopper's eye; current price dwarfs surrounding copy |
+| **6. Public Wayfinding & Transit** | Crisp matte sans-serif / hei-ti (never decorative script); **arrow-anchored alignment** (left/straight/down arrows on the left with left-aligned text; right arrows on the right with right-aligned text); wide blank break between opposite directions; exit blocks often reverse-contrast (e.g., yellow on black) | Line-colour roundels/badges and pictograms sit ahead of text for instant scanning |
+| **7. Safety & Industrial Signs** | Standard geometric frame (octagon / red slash circle / yellow triangle) + top coloured signal header + pictogram + clean short instruction on white ground | Matte metal or industrial vinyl with light mounting rivets or subtle edge wear |
+| **8. Retail Product Packaging** | **Front display face separated from back info panel**: front carries brand, real product name, and net weight; back carries neutral-ground black-ruled nutrition table, dense ingredient lines, stamped expiry date, and clean white-margined barcode | Cylindrical cans often rotate the barcode sideways ("ladder" orientation) along the curve |
+| **9. Informal & Temporary Street Signs** | Wet-market cardboard price stakes, sidewalk chalkboards, hanging wooden menu slats, handwritten notices, taped price patches — loose hand-lettering with visible marker ink density, tape edges, and hand-altered price stickers | Real street texture beats sterile vector perfection every time |
+| **10. Dynamic Digital Screens** | Subway LED dot-matrix arrival displays, mall freestanding lightboxes/DOOH screens, self-order kiosks — concise large hero copy per frame, keeping the easily occluded lower edge clear of text | Subtle LED pixel matrix or glossy screen reflections catching ambient lights |
+| **11. Vehicles & Mobile Carriers** | Bus destination boards, taxi roof signs, commercial van side lettering, delivery boxes — high-contrast single-line route numbers or brand names following body curvature | Matches car-paint reflections, light road dust, or natural motion blur |
+| **12. Community Service Price Lists** | Barbershops, laundromats, nail salons, repair shops, clinics — tiered rows split by conditions (gender, hair length, session duration) or cross-table grids | Permanent printed base board with small local paper patches covering updated prices |
+| **13. Architectural & Room Plaques** | Building nameplates, street numbers, floor directories, classroom/office/hotel door plates — self-contained metal, acrylic, or carved-stone plaques with restrained single-purpose text | Material and patina echo the surrounding wall, door frame, or masonry |
 
-**Step 3 — write the final text literally.** Any text that appears in the frame must be given as the **final visible text, wrapped in double quotes** — for example `"秋葉原駅"`, `"C'est la vie"`.
+#### Step 4 — Regional Language Ecology, Cross-Script Balance & Commercial Formats
 
-Descriptive placeholders, abstract instructions and language-category descriptions are **forbidden**. Never write "a Chinese signboard", "a line of English text", "a French advertising slogan", "some country's script" — write out the final rendered content directly.
+- **Separate Top-Down official signage from Bottom-Up local commerce**:
+  - *Official transit, airports & public wayfinding* follow authentic local multilingual norms (e.g., Mainland China: bold Simplified Chinese hei-ti above smaller English; Tokyo: Japanese above smaller English + occasional Chinese/Korean; Seoul: large Korean centred above smaller English/Han/Japanese; Hong Kong: balanced Traditional Chinese + English; Brussels: French + Dutch; Switzerland: German/French/Italian columns; Dubai: Arabic strictly above English).
+  - *Local shops, cafés & street food* obey commercial economy and target clientele — **converging naturally on single-language or bilingual signs** (three or four languages on an ordinary storefront are rare). In Mainland China street scenes, shops commonly feature horizontal uniform fascias plus tabletop/counter acrylic QR ordering or payment stands/stickers (render QR stands by their physical appearance and colour block rather than inventing URL strings). Never slap English subtitles onto a local Hong Kong cha chaan teng, a Tokyo back-alley izakaya, or a neighbourhood Parisian bakery unless tourist-oriented.
+  - *Local language-law regions* (apply only in those real locales): Quebec outdoor signs give French markedly larger space; Malaysian shopfronts make Malay larger than other scripts; Dubai public signs keep Arabic on top.
+- **Stack short multilinguals, split long ones**: short labels (1–2 lines: station/shop name, single direction) stack tightly inside one area; longer multi-line notices (3+ lines: museum placards, public rules) split into parallel side-by-side or top-bottom columns — never interleave line by line.
+- **Cross-script visual & directional behaviour**:
+  - CJK characters paired with Latin appear slightly taller/heavier so dense strokes stay legible.
+  - Arabic runs right-to-left in unbroken cursive (never spaced apart), visually slightly larger than companion Latin, while embedded phone numbers, dates, and prices still read left-to-right.
+  - Thai and Devanagari stack multiple vertical vowel/tone marks above and below the main line, so real signs naturally show noticeably airier, taller line spacing.
+  - Traditional East Asian vertical signs read top-to-bottom, right-to-left, with two-digit numbers and short tags set horizontally inside the column (e.g., `24`, `8番`).
+- **Authentic currency & pricing formats**: English / East Asian / Indian symbols prefix without a space (`$12.50`, `£50`, `¥500`, `500円`, `15元`); Continental European symbols follow with a space and comma decimal (`12,50 €`); Swiss prices use apostrophe thousands (`1'234.50 CHF`); Japanese retail/menus routinely show tax-included totals (`1,100円（税込）`).
+- **Real content priority & anti-placeholder law**: favour high-frequency real content (brand/shop/dish names, prices, transit directions, opening hours, ordinary public notices). **Ban** sci-fi/abstract filler codes (`SECTOR`, `ZONE`, `AREA`, `BLOCK`, `UNIT`, `DISTRICT` + digits) unless the scene is genuinely an industrial/military/sci-fi facility. When unsure, omit text rather than inventing filler.
 
-**Step 4 — respect the real language ecology.** All text content must match not only the story background, but also the real language ecology, official language system and public-space habits of the corresponding region, era and culture.
+#### Step 5 — AI Rendering Readability Tiers & Pure-Positive Phrasing
 
-The model should preferentially simulate the multilingual coexistence that actually exists in the real world, rather than simply choosing a single language or arranging languages in mechanical equal weight. For example:
-
-| Region | Realistic language coexistence |
-|--------|-------------------------------|
-| Belgium | Dutch, French and local English may coexist; priority by district determines the order |
-| Finland | public facilities commonly use Finnish and Swedish together |
-| Canada | English, French, or English-French bilingual depending on region |
-| Switzerland | German, French, Italian and English may appear |
-| Hong Kong, China | Traditional Chinese commonly coexists with English |
-| Singapore | English, Chinese, Malay and Tamil commonly coexist |
-| Japan | transport systems commonly present Japanese and English together |
-
-Different languages should differ in font size, position, information completeness and priority according to genuine local habits — not a mechanically symmetrical arrangement. Refer to real public spaces, commercial environments and daily-life language distribution so that the coexistence relationship matches real social structure. **When uncertain what language combination a region, era or fictional world should use, refer to the public-space language habits of a similar real region, stay restrained, and prefer reducing the number of languages over inventing a multilingual combination that lacks a real-world basis.**
-
-**Step 5 — attach text to a physical carrier.** All text must attach to a reasonable and explicit physical carrier: building signage, light box, poster, menu, electronic screen, product packaging, street sign, notice board, vehicle livery, receipt, nameplate, etc., matched to the carrier's material, installation method, viewing distance, perspective and use environment. Text size, layout density, material texture, reflective behaviour, wear and ageing must match the real behaviour of that carrier.
-
-**Forbidden**: floating text detached from any physical carrier; HUD-style overlay text; baseless flat-design artwork composited directly onto the frame; default centred alignment.
-
-The text system should read like an information network naturally existing in a real environment, not a post-composited visual element. Every block must have a clear position, function and reason to exist; its count, scale and information density should adapt to spatial scale and viewing distance, maintaining readability while preserving real-world perspective, spatial proportion, visual order and regional cultural character — so the overall effect approaches real photography, film scenes and daily-life environments rather than a flat design layout or a deliberate pile-up of text.
-
-**Step 6 — choose content by real-world information value.** Text content should follow real-world information value and usage frequency, not abstract numbering or placeholder information.
-
-Prefer generating high-frequency, clearly-purposed, genuinely-motivated information that exists in real life:
-
-```
-Priority 1 (high frequency — may appear naturally):
-  brand names · shop names · product names · functional descriptions
-  price information · menu content · warnings · business status
-  service information · traffic directions · floor markers · common public notices
-
-Priority 2 (secondary — auxiliary only, when a clear event / operational /
-            management need exists):
-  dates · times · activity periods · numbering · code-type information
-  → must not be used frequently by default, and must never repeatedly serve
-    as subtitles or main content
-
-Priority 3 (lowest — avoid):
-  pure numeric numbering · codes · serial numbers · management numbers
-  coordinate numbers · experiment numbers · equipment numbers
-  semantically empty abbreviations
-```
-
-For place, district or venue names, infer a reasonable name from the story background, regional culture and scene type. When the specific place cannot be determined, refer to the naming habits of similar real environments, or construct a plausible fictional place name — rather than relying on abstract numbering. If there is insufficient basis, **omitting the place name entirely is permitted** rather than forcing a filler.
-
-**Default prohibition**: using "SECTOR", "ZONE", "AREA", "BLOCK", "UNIT", "DISTRICT" combined with numeric or alphabetic numbering, or similar forms, as the main text content or as a default venue name. Also avoid heavy use of pure numeric numbering, codes, serial numbers, management numbers, coordinate numbers, experiment numbers, equipment numbers and semantically empty abbreviations to fill the frame. Unless the plot explicitly involves military facilities, industrial parks, research bases, warehousing systems, space stations, underground facilities, future city management systems or other environments genuinely dependent on numbering management, do not default to these expressions.
-
-**"Better absent than filler."** When you cannot determine what to write, prefer brand, function, service, price, warning and living information; then date and time information; abstract numbering and code information always sit at the lowest priority. If any text lacks a clear reason to exist, reduce the text content or omit it entirely, rather than filling empty space with numbering, codes or placeholder information. Text should feel like an information network naturally formed by a real living environment — not an artificially added labelling system or a sci-fi asset-numbering system.
-
-**Scope precondition — when to abandon the text system entirely.** All of the above presupposes that the scene genuinely has a real text need. When the frame's core goal is artistic expression, emotional atmosphere, epic feel, pure visual impact, minimalist composition, natural landscape, dream imagery, sacredness, abstract expression, or otherwise not primarily about conveying real-world information — prioritise overall visual integrity rather than forcing real-world text density.
-
-If any text would noticeably weaken the frame's purity, unity, emotional expression, spatial tension, epic atmosphere or visual impact, then reduce text blocks or abandon the text system entirely, designing no readable text or information carrier at all. Pursue the frame's own artistic goal rather than mechanically satisfying real-world information completeness. For scenes that do not emphasise real-life correspondence, have no clear text need, or lack sufficient reason for text, **default to a text-free state, and treat "no text appears" as a reasonable and high-priority design choice rather than a gap that must be filled.**
+- **Focal hero carriers → literal text in double quotes**: every legible focal text must give the exact final visible string in double quotes (e.g., `"秋葉原駅"`, `"燒臘飯 $48"`, `"OPEN"`). Never write descriptive placeholders ("a Chinese signboard", "some French text").
+- **Mid/distant secondary signs → 1–2 bold hero words only**: write only the dominant big-type anchor (store name, station name, exit strip) and let secondary copy soften naturally with optical depth of field.
+- **Physically tiny dense text zones → describe visual layout, never stuff 100 words**: for corner license numbers, back-of-pack nutrition tables, fine-print ingredient blocks, or multi-row small menus, **do not** invent long blocks of tiny copy that collapse into AI gibberish — describe their real physical appearance instead (e.g., 「牌面右下角印着两行极细小字」「包装背面纯白黑框表格里排着细密行列与底部留白条码」).
+- **Zero internal terms, zero pseudo-measurements, zero negative phrasing**: never put `组块 / 复合文字组块 / Typography Block / PDP / x-height` or raw `mm / pt / %` numbers into the Stage 2 prompt body — translate every layout choice into camera-visible carrier material, placement, relative size/weight, colour contrast, ageing/wear, and quoted visible text (e.g., 「深蓝木匾上居中刻着大字『茶寮』」「门玻璃视线高处贴着白色细字营业时间，右下角斜贴着一张手写临时休息便利贴」).
 
 ---
 
@@ -8606,6 +8590,7 @@ After writing each description, ask yourself:
 - [ ] Does the Chinese section use "environment + action + detail" flowing narrative rather than a list?
 - [ ] Does it violate no 🔴 absolute prohibition?
 - [ ] Has it passed both **Spatial Visibility Adjudication** (action semantics ≠ camera-visible info; 3D camera/subject/directional-object faces & occlusion consistent; zero unseen screens/inner pages leaked or negatively phrased — either converted to camera-facing surface + indirect light cues or solved via OTS/reflection camera angle) and the **Visual Compensation Protocol** self-check (§1.4)?
+- [ ] **Real-World Text Carrier check (§3.3.0.3)**: if text appears, does it obey the three-tier trigger gate (text-free when unmotivated), spatial decoupling (no store-name + hours + promo mashed onto one board; clean single-line/single-language signs allowed), carrier-authentic layout & local language/currency habits, focal-quoted vs. micro-text layout layering, and zero leaked terms (`组块` / `Typography Block` / `mm` / `pt`)?
 - [ ] Is the outfit built around the single primary region chosen by Body-Line Story — with that region 露出 or 贴出, never 遮死?
 - [ ] If the garment is off-shoulder, keyhole, wrap-front, cowl or dropped-shoulder: was the region assigned by the **actual visual weight** rather than the construction name? (§3.1.2 Cross-region classification)
 - [ ] If Region 1 was chosen: did any clause deliberately strengthen bust projection, bustline, lower bust contour or exaggerated décolletage?
@@ -8704,7 +8689,7 @@ After writing each description, ask yourself:
 |----------|----------|---------------|
 | **Scene Vitality** | §3.3.0.1 | A scene is a space that has been used — fill it with traces of activity, time or natural force. |
 | **World Anchor System** | §3.3.0.2 | Imply the world's order with "few strong anchors + many weak anchors" made of ordinary, high-frequency things. |
-| **Text Rendering System** | §3.3.0.3 | Text lives in Typography Blocks on real carriers, in the region's real language ecology; when in doubt, no text. |
+| **Real-World Text Carrier System** | §3.3.0.3 | Decouple text across real physical carriers (no forced composite mash-ups; single-line/single-language signs welcome), match local script & currency habits, quote focal hero text while rendering tiny copy as visual layout; text-free by default when unmotivated. |
 | **Three-Layer / Weak Foreground** | §3.3.0.4 | The foreground is atmosphere, never subject; when unsure, reduce or omit it. |
 
 ## 5.7 The Detail Density Quick Reference
@@ -8759,7 +8744,7 @@ Measured from the 294-entry reference corpus.
 12. **One frame tells one body-line story.** Choose exactly one of the five primary regions — and when several women share a frame, do not hand them the same one unless the user asks. **Shoulder & clavicle and bust & décolletage are mutually exclusive**: classify by where the visual weight actually falls, never by the garment's name, and never strengthen one while claiming the other.
 13. **Redesign the garment; never damage it.** The original outfit is a creative starting point, not a fixed boundary — necklines, hems, backs, cutouts and waistlines may all be rebuilt to serve the selected region. What is banned is arbitrary fabric removal, underwear/swimwear conversion, and anything structurally incoherent. Unless the user has asked for a daily conservative silhouette in this session — then keep the original garment (§1.0.1).
 14. **Build the world from ordinary things.** Few strong anchors, many weak ones, high real-world frequency.
-15. **Text is a Typography Block on a real carrier, in the region's real language.** No placeholders, no "SECTOR 7", and no text at all is a valid choice.
+15. **Text obeys real-world physical carriers, spatial decoupling, and local script/currency habits.** Never cram unrelated store info onto one board, never force fake bilingual subtitles or "SECTOR 7" codes, keep tiny dense copy described as visual layout rather than gibberish text, and treat no text at all as the default when unmotivated.
 16. **Close with a real shooting specification.** Camera body + lens + focal length + a physically coherent parameter set, written as the last clause of the body paragraph — never a labelled line, never a separate block, never a quality-tag stack.
 17. **Write only what a camera can record.** Appearance, wardrobe, pose, action, expression, gaze, composition, shot size, angle, spatial relations, texture, light source and direction, light ratio, colour temperature, depth of field, motion state, layering. If a camera cannot record it, it does not belong in the prompt.
 18. **Keep the world healthy, tidy, safe, open and alive.** Negative valence is a scope problem, not a style preference — unless the user has explicitly requested a dark, wasteland, derelict, cold or oppressive mood in this session, in which case keep that mood and tension within the basic safety floor (§1.0.1).
